@@ -10,7 +10,7 @@ const APP_HANDLE = "dekalo";
 // Planes sin comisión: Básico (clave "free"), Pro y Master. Todos con 14 días gratis en Shopify App Pricing.
 const RATES = { free: 0, pro: 0, taller: 0 }, PRO_FREE_ORDERS = 0;
 // Hojas que se pueden descargar por mes en cada plan.
-const LIMITS = { free: 150, pro: 500, taller: Infinity };
+const LIMITS = { none: 0, free: 150, pro: 500, taller: Infinity };
 // Ponlo en true cuando los planes estén creados en el Partner Dashboard: sin plan activo no se descarga.
 const PLANS_LIVE = true;
 // Dirección del puente de cobro por uso (App Events API). Vacío = solo se registra en el panel.
@@ -47,7 +47,7 @@ const L = {
     q4: "¿Qué formato es el archivo de impresión?", a4: "PNG con fondo transparente a 300 DPI, del tamaño exacto de la hoja, listo para tu software RIP.",
     q5: "¿Dekalo cobra comisión por orden?", a5: "No. Pagas solo tu plan, mensual o anual, y cada plan empieza con 14 días gratis. 0% de comisión en todos los planes. Shopify lo cobra en tu factura de siempre.",
     planT: "Planes", planS: "Shopify cobra en tu factura de siempre. Cambia o cancela cuando quieras.", current: "Tu plan", choose: "Ver y cambiar planes", month: "/mes", year: "/año", save2: "2 meses gratis", trial: "14 días gratis", best: "Más popular",
-    payAsYouSell: "Paga solo cuando vendes", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master",
+    payAsYouSell: "Paga solo cuando vendes", nm_none: "Sin plan", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Escoge tu plan para empezar", noPlanS: "Todavía no tienes un plan activo. Escoge uno en Shopify: todos tienen 14 días gratis y puedes cancelar cuando quieras.", noPlanB: "Escoger plan",
     f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Quitar fondo con un clic", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin marca de agua", f_custom: "Tu logo y tus colores en el builder", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
@@ -76,7 +76,7 @@ const L = {
     q4: "What format is the print file?", a4: "Transparent PNG at 300 DPI, at the exact sheet size, ready for your RIP software.",
     q5: "Does Dekalo charge a fee per order?", a5: "No. You only pay your plan, monthly or yearly, and every plan starts with a 14-day free trial. 0% fees on every plan. Shopify bills it on your usual invoice.",
     planT: "Plans", planS: "Shopify bills you on your usual invoice. Change or cancel anytime.", current: "Your plan", choose: "View and change plans", month: "/mo", year: "/yr", save2: "2 months free", trial: "14-day free trial", best: "Most popular",
-    payAsYouSell: "Pay only when you sell", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master",
+    payAsYouSell: "Pay only when you sell", nm_none: "No plan", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Choose your plan to get started", noPlanS: "You don\u2019t have an active plan yet. Pick one in Shopify: every plan has a 14-day free trial and you can cancel anytime.", noPlanB: "Choose plan",
     f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "One-click background removal", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No watermark", f_custom: "Your logo and colors in the builder", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
@@ -108,7 +108,7 @@ const money = (v, cur) => { try { return new Intl.NumberFormat(lang === "es" ? "
 const DEF_SIZES = [{ w: 22, h: 12, p: 7 }, { w: 22, h: 24, p: 12 }, { w: 22, h: 36, p: 17 }, { w: 22, h: 48, p: 22 }, { w: 22, h: 60, p: 27 }, { w: 22, h: 120, p: 50 }];
 let sizes = DEF_SIZES.map((s) => ({ ...s }));
 let product = null, currency = "USD", shopName = "", ownerName = "", themeDone = false;
-let plan = "free", instId = null, billed = {}, subActive = false;
+let plan = "none", instId = null, billed = {}, subActive = false;
 
 /* ---------- bienvenida ---------- */
 function greeting() { const h = new Date().getHours(); return h < 12 ? t("hiM") : h < 19 ? t("hiA") : t("hiN"); }
@@ -213,13 +213,22 @@ async function loadPlan() {
     const sub = (inst.activeSubscriptions || []).find((s) => s.status === "ACTIVE");
     subActive = !!sub;
     const n = (sub?.name || "").toLowerCase();
-    plan = /taller|shop|studio|master/.test(n) ? "taller" : /pro/.test(n) ? "pro" : "free";
+    plan = !sub ? "none" : /taller|shop|studio|master/.test(n) ? "taller" : /pro/.test(n) ? "pro" : "free";
     // Guarda el plan en un dato oculto de la app (app-data metafield) que el tema lee para la marca de agua.
     const r = await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`,
       { m: [{ ownerId: inst.id, namespace: "dekalo", key: "plan", type: "single_line_text_field", value: plan }] });
     if (r.metafieldsSet.userErrors.length) throw new Error(r.metafieldsSet.userErrors.map((e) => e.message).join("; "));
   } catch (e) { showErr(e); }
-  renderPlan(); renderWelcome(); renderOrders(false);
+  renderPlan(); renderWelcome(); renderOrders(false); renderNoPlan();
+  // Sin plan activo: se lleva al comerciante a la página de planes de Shopify (una vez por sesión).
+  if (PLANS_LIVE && !subActive && instId) { let seen = false; try { seen = sessionStorage.getItem("dekalo_pp") === "1"; sessionStorage.setItem("dekalo_pp", "1"); } catch (e) {} if (!seen) openPricing(); }
+}
+const pricingUrl = () => `https://admin.shopify.com/store/${shopDomain().replace(".myshopify.com", "")}/charges/${APP_HANDLE}/pricing_plans`;
+const openPricing = () => window.open(pricingUrl(), "_top");
+function renderNoPlan() {
+  const el = $("noplan"); if (!el) return;
+  el.innerHTML = PLANS_LIVE && !subActive && instId ? `<div class="banner warn"><b>${t("noPlanT")}</b> ${t("noPlanS")} <button class="btn pri" id="noPlanBtn" style="margin-left:8px">${t("noPlanB")}</button></div>` : "";
+  const b = $("noPlanBtn"); if (b) b.onclick = openPricing;
 }
 function renderPlan() {
   const store = shopDomain().replace(".myshopify.com", "");
@@ -229,9 +238,8 @@ function renderPlan() {
      <div class="pl-p">${p.m ? `<span class="big">$${p.m}</span>${t("month")}<div class="mu">$${p.y}${t("year")} · ${t("save2")}</div>` : `<span class="big">$0</span>${t("month")}<div class="mu">${t("payAsYouSell")}</div>`}</div>
      <div class="tag" style="margin-bottom:10px">${t("trial")}</div>
      <ul>${p.feats.map((f) => `<li class="${f === "wm" || f === "fee" ? "neg" : ""}">${t("f_" + f)}</li>`).join("")}</ul></div>`).join("")}</div>
-   <div class="compare">${t("compare")}</div>
    <div class="row" style="margin-top:12px"><button class="btn pri" id="changePlan">${t("choose")}</button></div>`;
-  $("changePlan").onclick = () => window.open(`https://admin.shopify.com/store/${store}/charges/${APP_HANDLE}/pricing_plans`, "_top");
+  $("changePlan").onclick = openPricing;
 }
 async function exportAll(btn) {
   if (plan !== "taller") { toast(t("batchOnly"), true); return; }
@@ -456,13 +464,13 @@ async function exportSheet(i, btn) {
 /* ---------- ayuda ---------- */
 function renderHelp() {
   $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[1, 2, 3, 4, 5].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
-   <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><a class="btn" href="https://dekalo-4aqstoyt.myshopify.com/pages/support" target="_blank" rel="noopener">${t("contactB")}</a></div></div>`;
+   <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><a class="btn" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener">${t("contactB")}</a></div></div>`;
 }
 function showErr(e) { $("banner").innerHTML = `<div class="banner err">${t("apiErr")} ${esc(e.message || e)}</div>`; }
 const LOGO = document.querySelector(".logo")?.innerHTML || "";
 
 /* ---------- inicio ---------- */
-function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderSetup(); renderOrders(false); renderHelp(); }
+function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); }
 $("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; try { LS.setItem("dekalo_lang", lang); } catch (e) {} renderAll(); };
 renderHelp(); renderWelcome(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
 loadPlan(); loadSetup(); loadOrders();
