@@ -80,6 +80,7 @@ td input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .empty-ic{width:52px;height:52px;border-radius:14px;background:#efefed;color:var(--tx);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .empty b{display:block;color:var(--tx);font-size:15px;margin-bottom:4px;font-family:"Space Grotesk",sans-serif}
 .banner{padding:12px 14px;border-radius:12px;background:#f4f4f4;border:1px solid var(--ln);margin-bottom:16px;font-size:13px}
+.banner.warn{background:#fff8e6;border-color:#f1d48a;color:#4a3500;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .banner.err{background:#fdecea;border-color:#f5c2bd;color:#6b1a14}
 .err{color:var(--ba);font-size:12px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
@@ -132,13 +133,14 @@ details p{color:var(--mu);margin:8px 0 0}
     <button class="btn" id="langBtn">EN</button>
   </div>
   <section class="hero fade" id="welcome"></section>
+  <div id="noplan"></div>
   <div id="banner"></div>
   <section class="card fade" id="setup"></section>
   <section class="card fade" id="orders"></section>
   <section class="card fade" id="plan"></section>
   <section class="card fade" id="help"></section>
-  <div class="made"><svg viewBox="0 0 159 159" width="14" height="14" aria-hidden="true"><path fill="#6b6b6b" d="M21 0L97 0C108.6 0 118 9.4 118 21L118 55L145 55C152.73 55 159 61.27 159 69L159 145C159 152.73 152.73 159 145 159L69 159C61.27 159 55 152.73 55 145L55 118L21 118C9.4 118 0 108.6 0 97L0 21C0 9.4 9.4 0 21 0ZM21 14C17.13 14 14 17.13 14 21L14 97C14 100.87 17.13 104 21 104L55 104L55 69C55 61.27 61.27 55 69 55L104 55L104 21C104 17.13 100.87 14 97 14ZM55 104L55 118L118 118L118 55L104 55L104 104Z"/></svg> <span><b>DEKALO</b> · Preparado por Nero Illusion</span></div>
+  <div class="made"><svg viewBox="0 0 159 159" width="14" height="14" aria-hidden="true"><path fill="#6b6b6b" d="M21 0L97 0C108.6 0 118 9.4 118 21L118 55L145 55C152.73 55 159 61.27 159 69L159 145C159 152.73 152.73 159 145 159L69 159C61.27 159 55 152.73 55 145L55 118L21 118C9.4 118 0 108.6 0 97L0 21C0 9.4 9.4 0 21 0ZM21 14C17.13 14 14 17.13 14 21L14 97C14 100.87 17.13 104 21 104L55 104L55 69C55 61.27 61.27 55 69 55L104 55L104 21C104 17.13 100.87 14 97 14ZM55 104L55 118L118 118L118 55L104 55L104 104Z"/></svg> <span><b>DEKALO</b></span></div>
 </div>
-<script type="module" src="./app.js?v=13"></script>
+<script type="module" src="./app.js?v=14"></script>
 </body>
 </html>
