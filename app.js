@@ -379,7 +379,7 @@ function sheetCard(s, i) {
   const [w, h] = s.lay.s; const b = billed[s.li.id]; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${w}×${h} in</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
    <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="tag ${st[0]}">${st[1]}</span></div>
-   <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}${b ? ` · ${t("charged")} ${money(b.f)}` : ""}</div>
+   <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}</div>
    ${thumbs(s)}
    <div class="prog" id="pg${i}"><i></i></div><div class="err" id="er${i}"></div>${saveLink(s)}
    <div class="acts"><button class="btn pri grow" data-dl="${i}">${ICO.dl} ${t("download")}</button><button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button><button class="btn icon" data-order="${numId(s.ord.id)}" title="${t("openOrder")}" aria-label="${t("openOrder")}">${ICO.ext}</button></div></div></div>`;
