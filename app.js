@@ -16,7 +16,7 @@ const PLANS_LIVE = true;
 // Dirección del puente de cobro por uso (App Events API). Vacío = solo se registra en el panel.
 const USAGE_ENDPOINT = "";
 const PLANS = [
-  { key: "free", m: 9.99, y: 99, feats: ["builder", "arrange", "dpi", "png", "sizesU", "bg", "text", "lim150", "nofee", "wm"] },
+  { key: "free", m: 12.99, y: 129, feats: ["builder", "arrange", "dpi", "png", "sizesU", "bg", "text", "lim150", "nofee", "wm"] },
   { key: "pro", m: 29.99, y: 299, best: true, feats: ["allBasic", "lim500", "nowm", "custom", "support"] },
   { key: "taller", m: 59.99, y: 599, feats: ["all", "limU", "white", "batch", "priority"] },
 ];
@@ -51,7 +51,7 @@ const L = {
     f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Quitar fondo con un clic", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin marca de agua", f_custom: "Tu logo y tus colores en el builder", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
-    compare: "La competencia cobra 3% a 5% por pedido o más de $100 al mes. Dekalo: 0% de comisión y planes desde $9.99.",
+    compare: "La competencia cobra 3% a 5% por pedido o más de $100 al mes. Dekalo: 0% de comisión y planes desde $12.99.",
     batch: "Descargar todas", batchOnly: "Descarga en lote: plan Master", contactT: "¿Necesitas ayuda?", contactS: "Escríbenos y te ayudamos con lo que necesites.", contactB: "Escribir a soporte",
   },
   en: {
@@ -80,7 +80,7 @@ const L = {
     f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "One-click background removal", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No watermark", f_custom: "Your logo and colors in the builder", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
-    compare: "Other apps charge 3% to 5% per order or over $100 a month. Dekalo: 0% fees and plans from $9.99.",
+    compare: "Other apps charge 3% to 5% per order or over $100 a month. Dekalo: 0% fees and plans from $12.99.",
     batch: "Download all", batchOnly: "Batch download: Master plan", contactT: "Need help?", contactS: "Write to us and we'll help with anything you need.", contactB: "Contact support",
   },
 };
