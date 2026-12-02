@@ -36,6 +36,7 @@ const L = {
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
+    tabHome: "Inicio", tabProd: "Producción", tabPlan: "Planes", tabHelp: "Ayuda", goProd: "Ir a Producción",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
     modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
     pickT: "Escoge los productos que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
@@ -79,6 +80,7 @@ const L = {
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
+    tabHome: "Home", tabProd: "Production", tabPlan: "Plans", tabHelp: "Help", goProd: "Go to Production",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
     modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
     pickT: "Pick the products you already sell as gang sheets. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
@@ -158,7 +160,7 @@ function renderWelcome() {
       <p>${done === 3 ? t("welcomeDone") : t("welcome")}</p></div>
     <div class="ring" style="--p:${pct}"><div><b>${done}/3</b><span>${t("progress")}</span></div></div></div>
    <div class="stats">
-    <div class="stat"><span>${t("stPend")}</span><b>${pend}</b></div>
+    <div class="stat go" data-tab-go="prod" title="${t("tabProd")}"><span>${t("stPend")}</span><b>${pend}</b><i>${t("goProd")} →</i></div>
     <div class="stat"><span>${t("stSold")}</span><b>${money(sold)}</b></div>
     <div class="stat"><span>${t("stFee")}</span><b>${usedThisMonth()}${isFinite(LIMITS[plan]) ? " / " + LIMITS[plan] : ""}</b><i>${isFinite(LIMITS[plan]) ? t("noFee") : t("unl") + " · " + t("noFee")}</i></div>
     <div class="stat"><span>${t("stPlan")}</span><b>${t("nm_" + plan)}</b><a href="#plan" class="lnk" id="seePlans">${t("choose")} →</a></div>
@@ -448,6 +450,20 @@ async function chargeSheet(s) {
 const ready = {};
 let focusOrder = null, focusLi = null, autoDone = false;
 try { const u = new URLSearchParams(location.search); focusOrder = u.get("order"); focusLi = u.get("li"); } catch (e) {}
+/* ---------- pestañas: Inicio, Producción, Planes, Ayuda ---------- */
+const TABS = ["home", "prod", "plan", "help"];
+let tab = (() => { const h = (location.hash || "").slice(1); if (focusOrder) return "prod"; if (TABS.includes(h)) return h; try { const s = sessionStorage.getItem("dekalo_tab"); if (TABS.includes(s)) return s; } catch (e) {} return "home"; })();
+function setTab(k) {
+  if (!TABS.includes(k)) return; tab = k;
+  try { sessionStorage.setItem("dekalo_tab", k); history.replaceState(null, "", location.pathname + location.search + "#" + k); } catch (e) {}
+  renderTabs(); window.scrollTo({ top: 0 });
+}
+function renderTabs() {
+  const pend = sheets.filter(isPending).length;
+  const lbl = { home: t("tabHome"), prod: t("tabProd"), plan: t("tabPlan"), help: t("tabHelp") };
+  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}</button>`).join("");
+  document.querySelectorAll("[data-tab]").forEach((el) => el.classList.toggle("tab-on", el.dataset.tab === tab));
+}
 let filter = "todo", cursor = null, sheets = [], view = "grid", query = "", prod = {}, prodLoaded = false;
 const isPrinted = (s) => !!(prod[s.li.id] && prod[s.li.id].p) || s.ord.displayFulfillmentStatus === "FULFILLED";
 const isPending = (s) => !isPrinted(s);
@@ -498,13 +514,13 @@ async function loadOrders(reset = true) {
     }
     cursor = o.pageInfo.hasNextPage ? o.pageInfo.endCursor : null;
   } catch (e) { showErr(e); }
-  renderOrders(false); renderWelcome(); renderSetup(); autoFocus();
+  renderOrders(false); renderWelcome(); renderSetup(); renderTabs(); autoFocus();
 }
 function autoFocus() {
   if (!focusOrder || autoDone) return;
   const idx = sheets.map((s, i) => [s, i]).filter(([s]) => numId(s.ord.id) === focusOrder && (!focusLi || numId(s.li.id) === focusLi)).map(([, i]) => i);
   if (!idx.length) { if (cursor) loadOrders(false); return; }
-  autoDone = true; $("orders").scrollIntoView({ behavior: "smooth", block: "start" });
+  autoDone = true; setTab("prod");
   (async () => { for (const i of idx) { const b = document.querySelector(`[data-dl="${i}"]`); if (b) await exportSheet(i, b); } })();
 }
 function statusOf(s) {
@@ -572,7 +588,8 @@ document.addEventListener("click", (e) => {
   const o = e.target.closest("[data-order]"); if (o) { e.preventDefault(); goAdmin(`orders/${o.dataset.order}`); return; }
   const d = e.target.closest("[data-dl]"); if (d) { exportSheet(+d.dataset.dl, d); return; }
   const p = e.target.closest("[data-pr]"); if (p) { const s = sheets[+p.dataset.pr]; markProd(s, "p", !(prod[s.li.id] && prod[s.li.id].p)); return; }
-  if (e.target.closest("#seePlans")) { e.preventDefault(); $("plan").scrollIntoView({ behavior: "smooth" }); }
+  if (e.target.closest("#seePlans")) { e.preventDefault(); setTab("plan"); return; }
+  const tg = e.target.closest("[data-tab-go]"); if (tg) { e.preventDefault(); setTab(tg.dataset.tabGo); return; }
 });
 try { view = LS.getItem("dekalo_view") || "grid"; } catch (e) {}
 
@@ -644,9 +661,9 @@ function showErr(e) { $("banner").innerHTML = `<div class="banner err">${t("apiE
 const LOGO = document.querySelector(".logo")?.innerHTML || "";
 
 /* ---------- inicio ---------- */
-function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); }
+function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); renderTabs(); }
 $("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; try { LS.setItem("dekalo_lang", lang); } catch (e) {} renderAll(); };
-renderHelp(); renderWelcome(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
+renderHelp(); renderWelcome(); renderTabs(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
 loadPlan(); loadSetup(); loadOrders();
 
 /* ---------- sesión verificada (session token -> backend) ---------- */
