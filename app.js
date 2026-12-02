@@ -35,9 +35,10 @@ const L = {
     s1: "Escoge tu producto Gang Sheet", s1t: "Cada variante es un tamaño de hoja con su precio. Puedes cambiar los precios después en Shopify.", s1done: "Producto listo:",
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
+    selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
     modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
-    pickT: "Escoge el producto que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
+    pickT: "Escoge los productos que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
     pickPh: "Buscar por nombre", pickSearch: "Buscar", pickLoading: "Buscando productos…", pickNone: "No encontramos productos con ese nombre.", variants: "variantes", variant1: "variante", withSize: "con medida", noSizes: "sin medidas en el nombre",
     linked: "Ya conectado", choose1: "Escoger", change: "Cambiar", variant: "Variante", sizeIn: "Medida (in)", noSize1: "Sin medida",
     fixHelp: "Algunas variantes no tienen la medida en el nombre. Escribe ancho × largo y Dekalo les cambia el nombre a «ancho x largo». Las que dejes vacías no aparecerán en el builder.",
@@ -77,9 +78,10 @@ const L = {
     s1: "Choose your Gang Sheet product", s1t: "Each variant is a sheet size with its price. You can change prices later in Shopify.", s1done: "Product ready:",
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
+    selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
     modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
-    pickT: "Pick the product you already sell as a gang sheet. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
+    pickT: "Pick the products you already sell as gang sheets. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
     pickPh: "Search by name", pickSearch: "Search", pickLoading: "Searching products…", pickNone: "No products found with that name.", variants: "variants", variant1: "variant", withSize: "with size", noSizes: "no sizes in the name",
     linked: "Connected", choose1: "Choose", change: "Change", variant: "Variant", sizeIn: "Size (in)", noSize1: "No size",
     fixHelp: "Some variants don't have the size in their name. Type width × length and Dekalo renames them to «width x length». Variants left empty won't show in the builder.",
@@ -138,8 +140,8 @@ let plan = "none", instId = null, billed = {}, subActive = false;
 
 /* ---------- bienvenida ---------- */
 function greeting() { const h = new Date().getHours(); return h < 12 ? t("hiM") : h < 19 ? t("hiA") : t("hiN"); }
-// La tienda ya está en marcha si tiene un producto con el builder publicado en la tienda online, ya abrió el editor de temas o ya tiene hojas vendidas.
-function isLive() { return products.length > 0 && (themeDone || sheets.length > 0 || products.some((p) => p.onlineStoreUrl && p.status === "ACTIVE")); }
+// Con un producto seleccionado (creado o conectado) la configuración se da por lista: los pasos se ocultan y quedan 3/3.
+function isLive() { return products.length > 0; }
 function stepsDone() { return isLive() ? 3 : (product ? 1 : 0) + (themeDone ? 1 : 0) + (sheets.length ? 1 : 0); }
 function proFreeLeft() { return Math.max(0, PRO_FREE_ORDERS - (billed._proFree || []).length); }
 function usedThisMonth() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(typeof prod === "object" ? prod : {}).filter((e) => (e.d || 0) >= +m).length; }
@@ -168,7 +170,7 @@ function renderWelcome() {
 const SZ = /(\d+(?:[.,]\d+)?)\s*(?:"|”|''|in\b|pulg\.?)?\s*[x×X*]\s*(\d+(?:[.,]\d+)?)/i;
 const sizeOf = (title) => { const m = SZ.exec(title || ""); return m ? { w: +m[1].replace(",", "."), h: +m[2].replace(",", ".") } : null; };
 const PFIELDS = `id title handle status onlineStoreUrl templateSuffix tags featuredMedia{preview{image{url(transform:{maxWidth:96,maxHeight:96})}}} options{id name optionValues{id name}} variants(first:50){nodes{id title price selectedOptions{name value}}}`;
-let products = [], setupMode = "new", adding = false, pickQ = "", pickRes = null, picked = null, pickFix = {}, pickPub = true, pickBusy = false, unlinkAsk = null, showGuide = false;
+let products = [], setupMode = "new", adding = false, pickQ = "", pickRes = null, picked = null, pickFix = {}, pickPub = true, pickBusy = false, unlinkAsk = null, showGuide = false, pickSel = new Set();
 async function loadSetup() {
   try {
     const d = await gql(`query{shop{name currencyCode shopOwnerName} products(first:10,query:"tag:${TAG}",sortKey:CREATED_AT){nodes{${PFIELDS}}}}`);
@@ -192,8 +194,10 @@ function pickForm() {
   if (pickRes === "loading") return h + `<div class="txt">${t("pickLoading")}</div>`;
   if (Array.isArray(pickRes)) {
     if (!pickRes.length) return h + `<div class="txt">${t("pickNone")}</div>`;
-    h += `<div class="plist">${pickRes.map((p, i) => { const linked = products.some((x) => x.id === p.id); const n = p.variants.nodes.filter((v) => sizeOf(v.title)).length;
-      return `<button class="pitem" data-pick="${i}" ${linked ? "disabled" : ""}>${thumb(p)}<span class="pmeta"><b>${esc(p.title)}</b><span>${p.variants.nodes.length} ${t(p.variants.nodes.length === 1 ? "variant1" : "variants")} · ${n ? `${n} ${t("withSize")}` : t("noSizes")}${p.status !== "ACTIVE" ? " · " + t("st_" + p.status) : ""}</span></span>${linked ? `<span class="tag ok">${t("linked")}</span>` : `<span class="tag">${t("choose1")}</span>`}</button>`; }).join("")}</div>`;
+    const offline = pickRes.some((p, i) => pickSel.has(i) && !p.onlineStoreUrl && p.status === "ACTIVE");
+    h += `<div class="plist">${pickRes.map((p, i) => { const linked = products.some((x) => x.id === p.id); const n = p.variants.nodes.filter((v) => sizeOf(v.title)).length; const on = pickSel.has(i);
+      return `<div class="pitem ${on ? "sel" : ""}"><label class="pcheck" title="${n ? t("selT") : t("noSizes")}"><input type="checkbox" data-sel="${i}" ${on ? "checked" : ""} ${linked || !n ? "disabled" : ""}></label>${thumb(p)}<span class="pmeta"><b>${esc(p.title)}</b><span>${p.variants.nodes.length} ${t(p.variants.nodes.length === 1 ? "variant1" : "variants")} · ${n ? `${n} ${t("withSize")}` : t("noSizes")}${p.status !== "ACTIVE" ? " · " + t("st_" + p.status) : ""}</span></span>${linked ? `<span class="tag ok">${t("linked")}</span>` : `<button class="btn" data-pick="${i}">${n === p.variants.nodes.length ? t("seeSizes") : t("fixSizes")}</button>`}</div>`; }).join("")}</div>
+    ${pickSel.size ? `${offline ? `<label class="chk"><input type="checkbox" id="pickPub" ${pickPub ? "checked" : ""}> ${t("pubOnlineMany")}</label>` : ""}<div class="row"><button class="btn pri" id="pickMany" ${pickBusy ? "disabled" : ""}>${pickBusy ? t("linking") : pickSel.size === 1 ? t("useThis") : t("useN").replace("{n}", pickSel.size)}</button><button class="btn ghost" id="pickClear">${t("clearSel")}</button></div>` : `<div class="txt">${t("selHelp")}</div>`}`;
   }
   return h;
 }
@@ -223,7 +227,7 @@ function renderSetup() {
     ${adding ? `<div class="addbox">${chooser}<div class="row"><button class="btn ghost" id="addCancel">${t("cancel")}</button></div></div>` : `<div class="row"><button class="btn" id="addMore">${t("addMore")}</button></div>`}`;
   if (isLive() && !showGuide) {
     $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("liveT")}</h2><p class="sub">${t("liveS")}</p></div><span class="tag ok">${t("liveTag")}</span></div>${linkedList}
-     <div class="row" style="margin-top:4px"><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
+     <div class="row" style="margin-top:4px"><button class="btn" id="openTheme">${t("s2b")}</button><a class="btn" href="${esc(prodUrl)}" target="_blank" rel="noopener">${t("s3b")} ↗</a><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
     bindSetup(); return;
   }
   $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("setupT")}</h2><p class="sub">${t("setupS")}</p></div>${isLive() ? `<button class="btn ghost" id="hideGuide">${t("guideHide")}</button>` : `<span class="pill">${done}/3</span>`}</div>
@@ -253,6 +257,9 @@ function bindSetup() {
     $("pickGo").onclick = searchProducts;
   }
   root.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { picked = pickRes[+b.dataset.pick]; pickFix = {}; pickPub = true; renderSetup(); }));
+  root.querySelectorAll("[data-sel]").forEach((c) => (c.onchange = () => { const i = +c.dataset.sel; c.checked ? pickSel.add(i) : pickSel.delete(i); renderSetup(); }));
+  if ($("pickMany")) $("pickMany").onclick = linkMany;
+  if ($("pickClear")) $("pickClear").onclick = () => { pickSel.clear(); renderSetup(); };
   if ($("pickBack")) $("pickBack").onclick = () => { picked = null; renderSetup(); };
   root.querySelectorAll("[data-fx]").forEach((i) => (i.oninput = () => { const f = (pickFix[i.dataset.fx] ||= {}); f[i.dataset.k] = i.value === "" ? "" : +i.value; }));
   if ($("pickPub")) $("pickPub").onchange = (e) => (pickPub = e.target.checked);
@@ -275,7 +282,7 @@ function bindSetup() {
 /* Busca productos que la tienda ya tiene (por nombre). Sin texto: los más recientes. */
 async function searchProducts() {
   const q = pickQ.trim().replace(/["\\]/g, "");
-  pickRes = "loading"; picked = null; renderSetup(); focusPick();
+  pickRes = "loading"; picked = null; pickSel.clear(); renderSetup(); focusPick();
   try {
     const d = await gql(`query($q:String){products(first:20,query:$q,sortKey:${q ? "RELEVANCE" : "UPDATED_AT"},reverse:${q ? "false" : "true"}){nodes{${PFIELDS}}}}`, { q: q ? `title:*${q}* OR ${q}` : "status:active OR status:draft" });
     pickRes = d.products.nodes.filter((p) => p.status !== "ARCHIVED");
@@ -308,6 +315,25 @@ async function linkProduct() {
     await loadSetup();
   } catch (err) { showErr(err); }
   pickBusy = false; renderSetup();
+}
+/* Conecta varios productos a la vez (los que ya tienen medidas en sus variantes). */
+async function linkMany() {
+  if (pickBusy || !Array.isArray(pickRes)) return;
+  const list = [...pickSel].map((i) => pickRes[i]).filter(Boolean);
+  if (!list.length) return;
+  pickBusy = true; renderSetup();
+  let ok = 0;
+  try {
+    for (const p of list) {
+      const r = await gql(`mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}`, { id: p.id, t: [TAG] });
+      const e = r.tagsAdd.userErrors; if (e.length) throw new Error(p.title + ": " + e.map((x) => x.message).join("; "));
+      if (!p.onlineStoreUrl && p.status === "ACTIVE" && pickPub) await publishOnline(p.id);
+      ok++;
+    }
+    toast(ok === 1 ? t("linkedOk") + " " + list[0].title : t("linkedN").replace("{n}", ok));
+  } catch (err) { showErr(err); }
+  pickSel.clear(); picked = null; pickRes = null; pickQ = ""; adding = false; setupMode = "new"; pickBusy = false;
+  await loadSetup();
 }
 /* Quita la etiqueta de Dekalo. No borra ni cambia nada más del producto. */
 async function unlinkProduct(id, b) {
