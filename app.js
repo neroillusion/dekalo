@@ -32,9 +32,22 @@ const L = {
     progress: "pasos listos", stPend: "Hojas por imprimir", stSold: "Ventas en hojas (30 días)", stFee: "Hojas descargadas este mes", stPlan: "Tu plan",
     feeNote: "2% por hoja vendida", feeNotePro: "1% por hoja · órdenes sin comisión que te quedan:", feeNotePro2: "1% por hoja vendida", noFee: "0% de comisión", limitHit: "Llegaste al límite de hojas de tu plan este mes. Sube de plan para seguir descargando.", needPlan: "Activa tu plan para descargar hojas. Todos tienen 14 días gratis.", unl: "sin límite",
     setupT: "Configura en 3 pasos", setupS: "Toma menos de 5 minutos. Puedes volver aquí cuando quieras.",
-    s1: "Crea el producto Gang Sheet", s1t: "Cada variante es un tamaño de hoja con su precio. Puedes cambiar los precios después en Shopify.", s1done: "Producto listo:",
+    s1: "Escoge tu producto Gang Sheet", s1t: "Cada variante es un tamaño de hoja con su precio. Puedes cambiar los precios después en Shopify.", s1done: "Producto listo:",
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
+    liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
+    modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
+    pickT: "Escoge el producto que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
+    pickPh: "Buscar por nombre", pickSearch: "Buscar", pickLoading: "Buscando productos…", pickNone: "No encontramos productos con ese nombre.", variants: "variantes", variant1: "variante", withSize: "con medida", noSizes: "sin medidas en el nombre",
+    linked: "Ya conectado", choose1: "Escoger", change: "Cambiar", variant: "Variante", sizeIn: "Medida (in)", noSize1: "Sin medida",
+    fixHelp: "Algunas variantes no tienen la medida en el nombre. Escribe ancho × largo y Dekalo les cambia el nombre a «ancho x largo». Las que dejes vacías no aparecerán en el builder.",
+    multiOpt: "Las variantes marcadas no tienen la medida en el nombre y no aparecerán en el builder. Como este producto tiene más de una opción, cámbiales el nombre en Shopify (por ejemplo 22 x 24) y vuelve a conectarlo.",
+    multiOpt0: "Ninguna variante tiene la medida en el nombre. Cámbiales el nombre en Shopify (por ejemplo 22 x 24) y vuelve aquí.",
+    allSizes: "Todas las variantes tienen medida. Listo para conectar.", notActive: "Este producto no está activo: tus clientes no lo verán hasta que lo actives en Shopify.",
+    pubOnline: "Mostrarlo también en la Tienda online (ahora no está publicado ahí)", useThis: "Usar este producto", linking: "Conectando…", linkedOk: "Builder conectado a", needOne: "Escribe la medida de al menos una variante.",
+    addMore: "+ Conectar otro producto", cancel: "Cancelar", unlink: "Quitar", unlinkT: "Quita el builder de este producto. No se borra nada.", unlinkSure: "Sí, quitar builder", unlinkedOk: "Builder quitado del producto",
+    badLinked: "Este producto no tiene medidas en sus variantes y el builder no podrá mostrar tamaños:", s2multi: "Si tus productos usan plantillas distintas, añade el bloque en cada plantilla.",
+    st_DRAFT: "Borrador", st_ARCHIVED: "Archivado", st_UNLISTED: "No listado",
     w: "Ancho (in)", h: "Largo (in)", p: "Precio", create: "Crear producto", creating: "Creando…", addRow: "+ Tamaño", edit: "Editar producto",
     ordersT: "Producción", ordersS: "Tus gang sheets vendidas. Descarga cada hoja a 300 DPI y márcala cuando la imprimas.", kPend: "Hojas por imprimir", kFilm: "Film necesario", kDes: "Diseños por imprimir", fTodo: "Por imprimir", fHecho: "Impresas", search: "Buscar orden #", vGrid: "Cuadrícula", vList: "Lista", stNew: "Nueva", stDown: "Descargada", stPrinted: "Impresa", stShip: "Enviada", mark: "Marcar como impresa", unmark: "Volver a pendiente", markedP: "Hoja marcada como impresa", markedU: "Hoja de vuelta en pendientes", openOrder: "Ver orden en Shopify", allDone: "¡Todo al día!", allDoneS: "No tienes hojas por imprimir. Las nuevas aparecerán aquí.", noneDone: "Todavía no hay hojas impresas", noneDoneS: "Cuando marques una hoja como impresa, aparecerá aquí.", noMatch: "No hay órdenes con ese número", pending: "Pendientes", all: "Todas", refresh: "Actualizar", more: "Cargar más",
     none: "Todavía no hay hojas por imprimir", noneS: "Cuando un cliente compre una gang sheet, aparecerá aquí lista para descargar.",
@@ -42,13 +55,13 @@ const L = {
     corsErr: "No se pudo leer un archivo del pedido. Abre los archivos y descárgalos manualmente.", apiErr: "No se pudo conectar con Shopify:",
     unfulfilled: "Sin preparar", fulfilled: "Preparado", partial: "Parcial", charged: "Comisión",
     helpT: "Preguntas frecuentes", q1: "¿Dónde quedan los archivos de mis clientes?", a1: "Shopify los guarda con cada orden, igual que cualquier archivo subido en la página de producto. Dekalo no los guarda en ningún servidor.",
-    q2: "¿Cómo cambio tamaños o precios?", a2: "Edita las variantes del producto Gang Sheet. El nombre de cada variante debe tener la medida, por ejemplo: 22 x 24.",
+    q2: "¿Cómo cambio tamaños o precios?", a2: "Edita las variantes de tu producto Gang Sheet en Shopify. También puedes conectar un producto que ya tengas desde el paso 1. El nombre de cada variante debe tener la medida, por ejemplo: 22 x 24.",
     q3: "¿Puedo cambiar colores, textos y funciones del builder?", a3: "Sí. En el editor de temas, selecciona el bloque Dekalo Gang Sheet. Ahí cambias textos y funciones, y en los planes Pro y Master también subes tu logo y escoges el color de fondo y de acento del builder.",
     q4: "¿Qué formato es el archivo de impresión?", a4: "PNG con fondo transparente a 300 DPI, del tamaño exacto de la hoja, listo para tu software RIP.",
     q5: "¿Dekalo cobra comisión por orden?", a5: "No. Pagas solo tu plan, mensual o anual, y cada plan empieza con 14 días gratis. 0% de comisión en todos los planes. Shopify lo cobra en tu factura de siempre.",
     planT: "Planes", planS: "Shopify cobra en tu factura de siempre. Cambia o cancela cuando quieras.", current: "Tu plan", choose: "Ver y cambiar planes", month: "/mes", year: "/año", save2: "2 meses gratis", trial: "14 días gratis", best: "Más popular",
     payAsYouSell: "Paga solo cuando vendes", nm_none: "Sin plan", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Escoge tu plan para empezar", noPlanS: "Todavía no tienes un plan activo. Escoge uno en Shopify: todos tienen 14 días gratis y puedes cancelar cuando quieras.", noPlanB: "Escoger plan",
-    f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Quitar fondo con un clic", f_text: "Herramienta de texto con fuentes",
+    f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Recorte automático de bordes", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin marca de agua", f_custom: "Tu logo y tus colores en el builder", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
     compare: "La competencia cobra 3% a 5% por pedido o más de $100 al mes. Dekalo: 0% de comisión y planes desde $12.99.",
@@ -61,9 +74,22 @@ const L = {
     progress: "steps done", stPend: "Sheets to print", stSold: "Sheet sales (30 days)", stFee: "Sheets downloaded this month", stPlan: "Your plan",
     feeNote: "2% per sheet sold", feeNotePro: "1% per sheet · fee-free orders left:", feeNotePro2: "1% per sheet sold", noFee: "0% fees", limitHit: "You reached your plan\u2019s sheet limit this month. Upgrade to keep downloading.", needPlan: "Activate your plan to download sheets. Every plan has a 14-day free trial.", unl: "unlimited",
     setupT: "Set up in 3 steps", setupS: "Takes less than 5 minutes. Come back anytime.",
-    s1: "Create the Gang Sheet product", s1t: "Each variant is a sheet size with its price. You can change prices later in Shopify.", s1done: "Product ready:",
+    s1: "Choose your Gang Sheet product", s1t: "Each variant is a sheet size with its price. You can change prices later in Shopify.", s1done: "Product ready:",
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
+    liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
+    modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
+    pickT: "Pick the product you already sell as a gang sheet. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
+    pickPh: "Search by name", pickSearch: "Search", pickLoading: "Searching products…", pickNone: "No products found with that name.", variants: "variants", variant1: "variant", withSize: "with size", noSizes: "no sizes in the name",
+    linked: "Connected", choose1: "Choose", change: "Change", variant: "Variant", sizeIn: "Size (in)", noSize1: "No size",
+    fixHelp: "Some variants don't have the size in their name. Type width × length and Dekalo renames them to «width x length». Variants left empty won't show in the builder.",
+    multiOpt: "The marked variants don't have the size in their name and won't show in the builder. This product has more than one option, so rename them in Shopify (for example 22 x 24) and connect it again.",
+    multiOpt0: "No variant has the size in its name. Rename them in Shopify (for example 22 x 24) and come back.",
+    allSizes: "Every variant has a size. Ready to connect.", notActive: "This product isn't active: customers won't see it until you activate it in Shopify.",
+    pubOnline: "Also show it in the Online Store (it isn't published there now)", useThis: "Use this product", linking: "Connecting…", linkedOk: "Builder connected to", needOne: "Enter the size of at least one variant.",
+    addMore: "+ Connect another product", cancel: "Cancel", unlink: "Remove", unlinkT: "Removes the builder from this product. Nothing is deleted.", unlinkSure: "Yes, remove builder", unlinkedOk: "Builder removed from product",
+    badLinked: "This product has no sizes in its variants, so the builder can't show sizes:", s2multi: "If your products use different templates, add the block to each template.",
+    st_DRAFT: "Draft", st_ARCHIVED: "Archived", st_UNLISTED: "Unlisted",
     w: "Width (in)", h: "Length (in)", p: "Price", create: "Create product", creating: "Creating…", addRow: "+ Size", edit: "Edit product",
     ordersT: "Production", ordersS: "Your sold gang sheets. Download each sheet at 300 DPI and mark it when printed.", kPend: "Sheets to print", kFilm: "Film needed", kDes: "Designs to print", fTodo: "To print", fHecho: "Printed", search: "Search order #", vGrid: "Grid", vList: "List", stNew: "New", stDown: "Downloaded", stPrinted: "Printed", stShip: "Shipped", mark: "Mark as printed", unmark: "Back to pending", markedP: "Sheet marked as printed", markedU: "Sheet back in pending", openOrder: "Open order in Shopify", allDone: "All caught up!", allDoneS: "No sheets to print. New ones will show up here.", noneDone: "No printed sheets yet", noneDoneS: "When you mark a sheet as printed, it shows up here.", noMatch: "No orders with that number", pending: "Pending", all: "All", refresh: "Refresh", more: "Load more",
     none: "No sheets to print yet", noneS: "When a customer buys a gang sheet, it will show up here ready to download.",
@@ -71,13 +97,13 @@ const L = {
     corsErr: "Couldn't read a file from the order. Open the files and download them manually.", apiErr: "Couldn't connect to Shopify:",
     unfulfilled: "Unfulfilled", fulfilled: "Fulfilled", partial: "Partial", charged: "Fee",
     helpT: "FAQ", q1: "Where are my customers' files stored?", a1: "Shopify stores them with each order, like any file uploaded on a product page. Dekalo doesn't store them on any server.",
-    q2: "How do I change sizes or prices?", a2: "Edit the Gang Sheet product variants. Each variant name must include the size, for example: 22 x 24.",
+    q2: "How do I change sizes or prices?", a2: "Edit your Gang Sheet product variants in Shopify. You can also connect a product you already have from step 1. Each variant name must include the size, for example: 22 x 24.",
     q3: "Can I change the builder's colors, texts and features?", a3: "Yes. In the theme editor, select the Dekalo Gang Sheet block. There you change texts and features, and on Pro and Master you can also upload your logo and pick the builder background and accent colors.",
     q4: "What format is the print file?", a4: "Transparent PNG at 300 DPI, at the exact sheet size, ready for your RIP software.",
     q5: "Does Dekalo charge a fee per order?", a5: "No. You only pay your plan, monthly or yearly, and every plan starts with a 14-day free trial. 0% fees on every plan. Shopify bills it on your usual invoice.",
     planT: "Plans", planS: "Shopify bills you on your usual invoice. Change or cancel anytime.", current: "Your plan", choose: "View and change plans", month: "/mo", year: "/yr", save2: "2 months free", trial: "14-day free trial", best: "Most popular",
     payAsYouSell: "Pay only when you sell", nm_none: "No plan", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Choose your plan to get started", noPlanS: "You don\u2019t have an active plan yet. Pick one in Shopify: every plan has a 14-day free trial and you can cancel anytime.", noPlanB: "Choose plan",
-    f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "One-click background removal", f_text: "Text tool with fonts",
+    f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "Automatic edge trimming", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No watermark", f_custom: "Your logo and colors in the builder", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
     compare: "Other apps charge 3% to 5% per order or over $100 a month. Dekalo: 0% fees and plans from $12.99.",
@@ -112,7 +138,9 @@ let plan = "none", instId = null, billed = {}, subActive = false;
 
 /* ---------- bienvenida ---------- */
 function greeting() { const h = new Date().getHours(); return h < 12 ? t("hiM") : h < 19 ? t("hiA") : t("hiN"); }
-function stepsDone() { return (product ? 1 : 0) + (themeDone ? 1 : 0) + (sheets.length ? 1 : 0); }
+// La tienda ya está en marcha si tiene un producto con el builder publicado en la tienda online, ya abrió el editor de temas o ya tiene hojas vendidas.
+function isLive() { return products.length > 0 && (themeDone || sheets.length > 0 || products.some((p) => p.onlineStoreUrl && p.status === "ACTIVE")); }
+function stepsDone() { return isLive() ? 3 : (product ? 1 : 0) + (themeDone ? 1 : 0) + (sheets.length ? 1 : 0); }
 function proFreeLeft() { return Math.max(0, PRO_FREE_ORDERS - (billed._proFree || []).length); }
 function usedThisMonth() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(typeof prod === "object" ? prod : {}).filter((e) => (e.d || 0) >= +m).length; }
 function monthFee() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(billed).filter((b) => b.t >= +m).reduce((a, b) => a + b.f, 0); }
@@ -136,40 +164,159 @@ function renderWelcome() {
 }
 
 /* ---------- configuración ---------- */
+// Medida en el nombre de la variante: "22 x 24", "22x24", '22" x 24"', "22 × 24 in"…
+const SZ = /(\d+(?:[.,]\d+)?)\s*(?:"|”|''|in\b|pulg\.?)?\s*[x×X*]\s*(\d+(?:[.,]\d+)?)/i;
+const sizeOf = (title) => { const m = SZ.exec(title || ""); return m ? { w: +m[1].replace(",", "."), h: +m[2].replace(",", ".") } : null; };
+const PFIELDS = `id title handle status onlineStoreUrl templateSuffix tags featuredMedia{preview{image{url(transform:{maxWidth:96,maxHeight:96})}}} options{id name optionValues{id name}} variants(first:50){nodes{id title price selectedOptions{name value}}}`;
+let products = [], setupMode = "new", adding = false, pickQ = "", pickRes = null, picked = null, pickFix = {}, pickPub = true, pickBusy = false, unlinkAsk = null, showGuide = false;
 async function loadSetup() {
   try {
-    const d = await gql(`query{shop{name currencyCode shopOwnerName} products(first:1,query:"tag:${TAG}"){nodes{id title handle onlineStoreUrl status templateSuffix variants(first:30){nodes{title price}}}}}`);
+    const d = await gql(`query{shop{name currencyCode shopOwnerName} products(first:10,query:"tag:${TAG}",sortKey:CREATED_AT){nodes{${PFIELDS}}}}`);
     currency = d.shop.currencyCode; shopName = d.shop.name; ownerName = d.shop.shopOwnerName || "";
-    product = d.products.nodes[0] || null;
-  } catch (e) { showErr(e); product = null; }
+    products = d.products.nodes.filter((p) => (p.tags || []).some((x) => x.toLowerCase() === TAG));
+  } catch (e) { showErr(e); products = []; }
+  product = products[0] || null;
   try { themeDone = LS.getItem("dekalo_theme_" + shopDomain()) === "1"; } catch (e) {}
   renderSetup(); renderWelcome();
 }
+const thumb = (p) => { const u = p.featuredMedia?.preview?.image?.url; return u ? `<img class="pthumb" src="${esc(u)}" alt="">` : `<span class="pthumb ph">${ICO_SHEET}</span>`; };
+const ICO_SHEET = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h4v4H8zM13 13h3v4h-3z"/></svg>`;
+const sizeChips = (p) => p.variants.nodes.map((v) => { const z = sizeOf(v.title); return `<span class="tag ${z ? "" : "wa"}">${esc(v.title)} · ${money(v.price)}</span>`; }).join(" ");
+function newForm() {
+  return `<div class="txt">${t("s1t")}</div><table><tr><th>${t("w")}</th><th>${t("h")}</th><th>${t("p")}</th><th></th></tr>${sizes.map((s, i) => `<tr><td><input type="number" step="0.5" min="1" data-i="${i}" data-k="w" value="${s.w}"></td><td><input type="number" min="1" data-i="${i}" data-k="h" value="${s.h}"></td><td><input type="number" step="0.5" min="0" data-i="${i}" data-k="p" value="${s.p}"></td><td><button class="btn ghost" data-del="${i}" aria-label="x">✕</button></td></tr>`).join("")}</table>
+   <div class="row"><button class="btn" id="addRow">${t("addRow")}</button><button class="btn pri" id="createProd">${t("create")}</button></div>`;
+}
+function pickForm() {
+  let h = `<div class="txt">${t("pickT")}</div><div class="row"><input class="pinput" id="pickQ" type="search" placeholder="${t("pickPh")}" value="${esc(pickQ)}"><button class="btn" id="pickGo">${t("pickSearch")}</button></div>`;
+  if (picked) return h + pickedView();
+  if (pickRes === "loading") return h + `<div class="txt">${t("pickLoading")}</div>`;
+  if (Array.isArray(pickRes)) {
+    if (!pickRes.length) return h + `<div class="txt">${t("pickNone")}</div>`;
+    h += `<div class="plist">${pickRes.map((p, i) => { const linked = products.some((x) => x.id === p.id); const n = p.variants.nodes.filter((v) => sizeOf(v.title)).length;
+      return `<button class="pitem" data-pick="${i}" ${linked ? "disabled" : ""}>${thumb(p)}<span class="pmeta"><b>${esc(p.title)}</b><span>${p.variants.nodes.length} ${t(p.variants.nodes.length === 1 ? "variant1" : "variants")} · ${n ? `${n} ${t("withSize")}` : t("noSizes")}${p.status !== "ACTIVE" ? " · " + t("st_" + p.status) : ""}</span></span>${linked ? `<span class="tag ok">${t("linked")}</span>` : `<span class="tag">${t("choose1")}</span>`}</button>`; }).join("")}</div>`;
+  }
+  return h;
+}
+function pickedView() {
+  const p = picked, one = p.options.length === 1;
+  const rows = p.variants.nodes.map((v) => { const z = sizeOf(v.title), f = pickFix[v.id];
+    return `<tr><td>${esc(v.title)}</td><td>${money(v.price)}</td><td>${z ? `<span class="tag ok">${z.w} × ${z.h} in</span>`
+      : one ? `<span class="fix"><input type="number" step="0.5" min="1" placeholder="${t("w")}" data-fx="${v.id}" data-k="w" value="${f?.w ?? ""}"> × <input type="number" step="0.5" min="1" placeholder="${t("h")}" data-fx="${v.id}" data-k="h" value="${f?.h ?? ""}"></span>`
+      : `<span class="tag wa">${t("noSize1")}</span>`}</td></tr>`; }).join("");
+  const missing = p.variants.nodes.filter((v) => !sizeOf(v.title));
+  const ok = p.variants.nodes.length - missing.length;
+  const fixable = one && missing.length;
+  return `<div class="picked"><div class="row">${thumb(p)}<b style="flex:1">${esc(p.title)}</b><button class="btn ghost" id="pickBack">${t("change")}</button></div>
+    <table class="vt"><tr><th>${t("variant")}</th><th>${t("p")}</th><th>${t("sizeIn")}</th></tr>${rows}</table>
+    ${missing.length ? `<div class="banner warn" style="margin:0">${fixable ? t("fixHelp") : ok ? t("multiOpt") : t("multiOpt0")}</div>` : `<div class="txt">${t("allSizes")}</div>`}
+    ${p.status !== "ACTIVE" ? `<div class="banner warn" style="margin:0">${t("notActive")}</div>` : ""}
+    ${!p.onlineStoreUrl && p.status === "ACTIVE" ? `<label class="chk"><input type="checkbox" id="pickPub" ${pickPub ? "checked" : ""}> ${t("pubOnline")}</label>` : ""}
+    <div class="row"><button class="btn pri" id="pickUse" ${pickBusy || (!ok && !fixable) ? "disabled" : ""}>${pickBusy ? t("linking") : t("useThis")}</button></div></div>`;
+}
 function renderSetup() {
-  const st1 = !!product, done = stepsDone();
+  const st1 = products.length > 0, done = stepsDone();
   const prodUrl = product ? (product.onlineStoreUrl || `https://${shopDomain()}/products/${product.handle}`) : "";
   const step = (n, ok, title, body) => `<div class="step ${ok ? "done" : ""}"><span class="num">${ok ? "✓" : n}</span><div class="body"><b>${title}</b>${body}</div></div>`;
-  $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("setupT")}</h2><p class="sub">${t("setupS")}</p></div><span class="pill">${done}/3</span></div>
+  const chooser = `<div class="seg" id="smode"><button data-m="new" class="${setupMode === "new" ? "on" : ""}">${t("modeNew")}</button><button data-m="pick" class="${setupMode === "pick" ? "on" : ""}">${t("modePick")}</button></div>${setupMode === "new" ? newForm() : pickForm()}`;
+  const linkedList = `<div class="plist">${products.map((p) => `<div class="pitem static">${thumb(p)}<span class="pmeta"><b>${esc(p.title)}</b><span class="chips">${sizeChips(p)}</span>${p.status !== "ACTIVE" ? `<span class="tag wa">${t("st_" + p.status)}</span>` : ""}</span><span class="row" style="flex:none"><button class="btn" data-edit="${esc(p.id)}">${t("edit")}</button>${unlinkAsk === p.id ? `<button class="btn" data-unl2="${esc(p.id)}">${t("unlinkSure")}</button><button class="btn ghost" data-unl0="1">${t("cancel")}</button>` : `<button class="btn ghost" data-unl="${esc(p.id)}" title="${t("unlinkT")}">${t("unlink")}</button>`}</span></div>`).join("")}</div>
+    ${p_warnSizes()}
+    ${adding ? `<div class="addbox">${chooser}<div class="row"><button class="btn ghost" id="addCancel">${t("cancel")}</button></div></div>` : `<div class="row"><button class="btn" id="addMore">${t("addMore")}</button></div>`}`;
+  if (isLive() && !showGuide) {
+    $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("liveT")}</h2><p class="sub">${t("liveS")}</p></div><span class="tag ok">${t("liveTag")}</span></div>${linkedList}
+     <div class="row" style="margin-top:4px"><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
+    bindSetup(); return;
+  }
+  $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("setupT")}</h2><p class="sub">${t("setupS")}</p></div>${isLive() ? `<button class="btn ghost" id="hideGuide">${t("guideHide")}</button>` : `<span class="pill">${done}/3</span>`}</div>
    <div class="bar"><i style="width:${Math.round(done / 3 * 100)}%"></i></div><div class="steps">
-   ${step(1, st1, t("s1"), st1 ? `<div class="txt">${t("s1done")} <strong>${esc(product.title)}</strong> · ${product.variants.nodes.map((v) => `${esc(v.title)} ${money(v.price)}`).join(" · ")}</div><div class="row"><button class="btn" id="editProd">${t("edit")}</button></div>`
-     : `<div class="txt">${t("s1t")}</div><table><tr><th>${t("w")}</th><th>${t("h")}</th><th>${t("p")}</th><th></th></tr>${sizes.map((s, i) => `<tr><td><input type="number" step="0.5" min="1" data-i="${i}" data-k="w" value="${s.w}"></td><td><input type="number" min="1" data-i="${i}" data-k="h" value="${s.h}"></td><td><input type="number" step="0.5" min="0" data-i="${i}" data-k="p" value="${s.p}"></td><td><button class="btn ghost" data-del="${i}" aria-label="x">✕</button></td></tr>`).join("")}</table>
-       <div class="row"><button class="btn" id="addRow">${t("addRow")}</button><button class="btn pri" id="createProd">${t("create")}</button></div>`)}
-   ${step(2, themeDone, t("s2"), `<div class="txt">${t("s2t")}</div><div class="row"><button class="btn ${st1 && !themeDone ? "pri" : ""}" id="openTheme">${t("s2b")}</button></div>`)}
+   ${step(1, st1, st1 ? t("s1ok") : t("s1"), st1 ? linkedList : chooser)}
+   ${step(2, themeDone, t("s2"), `<div class="txt">${t("s2t")}${products.length > 1 ? " " + t("s2multi") : ""}</div><div class="row"><button class="btn ${st1 && !themeDone ? "pri" : ""}" id="openTheme">${t("s2b")}</button></div>`)}
    ${step(3, sheets.length > 0, t("s3"), `<div class="txt">${t("s3t")}</div><div class="row"><a class="btn" id="viewProd" ${st1 ? `href="${esc(prodUrl)}" target="_blank" rel="noopener"` : "aria-disabled=true"}>${t("s3b")} ↗</a></div>`)}</div>`;
-  const tb = $("setup").querySelector("table");
-  if (tb) {
+  bindSetup();
+}
+function p_warnSizes() {
+  const bad = products.filter((p) => !p.variants.nodes.some((v) => sizeOf(v.title)));
+  return bad.length ? `<div class="banner warn" style="margin:0">${t("badLinked")} ${bad.map((p) => `<b>${esc(p.title)}</b>`).join(", ")}</div>` : "";
+}
+function bindSetup() {
+  const root = $("setup");
+  const tb = root.querySelector("table:not(.vt)");
+  if (tb && $("createProd")) {
     tb.oninput = (e) => { const d = e.target.dataset; if (d.k) sizes[+d.i][d.k] = +e.target.value; };
     tb.onclick = (e) => { const i = e.target.dataset.del; if (i !== undefined && sizes.length > 1) { sizes.splice(+i, 1); renderSetup(); } };
     $("addRow").onclick = () => { const l = sizes[sizes.length - 1]; sizes.push({ w: l.w, h: l.h + 12, p: l.p + 5 }); renderSetup(); };
     $("createProd").onclick = createProduct;
   }
-  if ($("editProd")) $("editProd").onclick = () => goAdmin(`products/${numId(product.id)}`);
-  $("openTheme").onclick = () => {
+  if ($("smode")) $("smode").onclick = (e) => { const b = e.target.closest("[data-m]"); if (b && b.dataset.m !== setupMode) { setupMode = b.dataset.m; renderSetup(); if (setupMode === "pick" && pickRes === null) searchProducts(); } };
+  if ($("pickQ")) {
+    let tm; $("pickQ").oninput = (e) => { pickQ = e.target.value; clearTimeout(tm); tm = setTimeout(searchProducts, 400); };
+    $("pickQ").onkeydown = (e) => { if (e.key === "Enter") { clearTimeout(tm); searchProducts(); } };
+    $("pickGo").onclick = searchProducts;
+  }
+  root.querySelectorAll("[data-pick]").forEach((b) => (b.onclick = () => { picked = pickRes[+b.dataset.pick]; pickFix = {}; pickPub = true; renderSetup(); }));
+  if ($("pickBack")) $("pickBack").onclick = () => { picked = null; renderSetup(); };
+  root.querySelectorAll("[data-fx]").forEach((i) => (i.oninput = () => { const f = (pickFix[i.dataset.fx] ||= {}); f[i.dataset.k] = i.value === "" ? "" : +i.value; }));
+  if ($("pickPub")) $("pickPub").onchange = (e) => (pickPub = e.target.checked);
+  if ($("pickUse")) $("pickUse").onclick = linkProduct;
+  if ($("addMore")) $("addMore").onclick = () => { adding = true; setupMode = "pick"; picked = null; renderSetup(); if (pickRes === null) searchProducts(); };
+  if ($("addCancel")) $("addCancel").onclick = () => { adding = false; picked = null; renderSetup(); };
+  root.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => goAdmin(`products/${numId(b.dataset.edit)}`)));
+  root.querySelectorAll("[data-unl]").forEach((b) => (b.onclick = () => { unlinkAsk = b.dataset.unl; renderSetup(); }));
+  root.querySelectorAll("[data-unl0]").forEach((b) => (b.onclick = () => { unlinkAsk = null; renderSetup(); }));
+  root.querySelectorAll("[data-unl2]").forEach((b) => (b.onclick = () => unlinkProduct(b.dataset.unl2, b)));
+  if ($("showGuide")) $("showGuide").onclick = () => { showGuide = true; renderSetup(); };
+  if ($("hideGuide")) $("hideGuide").onclick = () => { showGuide = false; renderSetup(); };
+  if ($("openTheme")) $("openTheme").onclick = () => {
     try { LS.setItem("dekalo_theme_" + shopDomain(), "1"); } catch (e) {}
     const tpl = product && product.templateSuffix ? `product.${product.templateSuffix}` : "product";
     const url = `https://${shopDomain()}/admin/themes/current/editor?template=${tpl}&addAppBlockId=${encodeURIComponent(apiKey())}/${BLOCK}&target=mainSection`;
     window.open(url, "_top");
   };
+}
+/* Busca productos que la tienda ya tiene (por nombre). Sin texto: los más recientes. */
+async function searchProducts() {
+  const q = pickQ.trim().replace(/["\\]/g, "");
+  pickRes = "loading"; picked = null; renderSetup(); focusPick();
+  try {
+    const d = await gql(`query($q:String){products(first:20,query:$q,sortKey:${q ? "RELEVANCE" : "UPDATED_AT"},reverse:${q ? "false" : "true"}){nodes{${PFIELDS}}}}`, { q: q ? `title:*${q}* OR ${q}` : "status:active OR status:draft" });
+    pickRes = d.products.nodes.filter((p) => p.status !== "ARCHIVED");
+  } catch (e) { showErr(e); pickRes = []; }
+  renderSetup(); focusPick();
+}
+function focusPick() { const i = $("pickQ"); if (i && document.activeElement !== i && pickQ) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+/* Conecta un producto existente: arregla las medidas que falten (si la tienda las escribió), le pone la etiqueta y, si se pidió, lo publica en la Tienda online. */
+async function linkProduct() {
+  const p = picked; if (!p || pickBusy) return;
+  const one = p.options.length === 1;
+  const fixes = one ? p.variants.nodes.filter((v) => !sizeOf(v.title)).map((v) => ({ v, f: pickFix[v.id] })).filter((x) => x.f && x.f.w > 0 && x.f.h > 0) : [];
+  const willHave = p.variants.nodes.filter((v) => sizeOf(v.title)).length + fixes.length;
+  if (!willHave) { toast(t("needOne"), true); return; }
+  pickBusy = true; renderSetup();
+  try {
+    if (fixes.length) {
+      const opt = p.options[0];
+      const upd = fixes.map(({ v, f }) => { const cur = v.selectedOptions[0]?.value; const ov = opt.optionValues.find((o) => o.name === cur); return ov && { id: ov.id, name: `${f.w} x ${f.h}` }; }).filter(Boolean);
+      if (upd.length) {
+        const r = await gql(`mutation($pid:ID!,$o:OptionUpdateInput!,$u:[OptionValueUpdateInput!]){productOptionUpdate(productId:$pid,option:$o,optionValuesToUpdate:$u){userErrors{field message}}}`, { pid: p.id, o: { id: opt.id }, u: upd });
+        const e = r.productOptionUpdate.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+      }
+    }
+    const r = await gql(`mutation($id:ID!,$t:[String!]!){tagsAdd(id:$id,tags:$t){userErrors{message}}}`, { id: p.id, t: [TAG] });
+    const e = r.tagsAdd.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+    if (!p.onlineStoreUrl && p.status === "ACTIVE" && pickPub) await publishOnline(p.id);
+    toast(t("linkedOk") + " " + p.title);
+    picked = null; pickRes = null; pickQ = ""; adding = false; setupMode = "new";
+    await loadSetup();
+  } catch (err) { showErr(err); }
+  pickBusy = false; renderSetup();
+}
+/* Quita la etiqueta de Dekalo. No borra ni cambia nada más del producto. */
+async function unlinkProduct(id, b) {
+  b.disabled = true;
+  try {
+    const r = await gql(`mutation($id:ID!,$t:[String!]!){tagsRemove(id:$id,tags:$t){userErrors{message}}}`, { id, t: [TAG] });
+    const e = r.tagsRemove.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+    toast(t("unlinkedOk")); unlinkAsk = null; await loadSetup();
+  } catch (err) { showErr(err); b.disabled = false; }
 }
 async function createProduct() {
   const b = $("createProd"); b.disabled = true; b.textContent = t("creating");
@@ -189,6 +336,7 @@ async function createProduct() {
     if (errs.length) throw new Error(errs.map((e) => e.message).join("; "));
     await publishOnline(d.productSet.product.id);
     toast(t("s1done") + " DTF Gang Sheet");
+    adding = false;
     await loadSetup();
   } catch (e) { showErr(e); b.disabled = false; b.textContent = t("create"); }
 }
