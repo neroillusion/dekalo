@@ -36,6 +36,7 @@ const L = {
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
+    revT: "¿Te está gustando Dekalo?", revS: "Tu reseña en el Shopify App Store ayuda a otras tiendas DTF a encontrarnos. Toma 1 minuto.", revYes: "Sí, dejar reseña", revNo: "Algo puede mejorar", revLater: "Ahora no", revBtn: "Deja tu reseña", revThanks: "¡Gracias por tu reseña!", revBadT: "Cuéntanos qué mejorar", revBadS: "Escríbenos y lo arreglamos. Leemos cada mensaje.",
     tabHome: "Inicio", tabProd: "Producción", tabPlan: "Planes", tabHelp: "Ayuda", goProd: "Ir a Producción",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
     modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
@@ -80,6 +81,7 @@ const L = {
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
+    revT: "Enjoying Dekalo?", revS: "Your review on the Shopify App Store helps other DTF stores find us. It takes 1 minute.", revYes: "Yes, leave a review", revNo: "Something could be better", revLater: "Not now", revBtn: "Leave a review", revThanks: "Thanks for your review!", revBadT: "Tell us what to improve", revBadS: "Write to us and we\u2019ll fix it. We read every message.",
     tabHome: "Home", tabProd: "Production", tabPlan: "Plans", tabHelp: "Help", goProd: "Go to Production",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
     modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
@@ -149,6 +151,7 @@ function proFreeLeft() { return Math.max(0, PRO_FREE_ORDERS - (billed._proFree |
 function usedThisMonth() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(typeof prod === "object" ? prod : {}).filter((e) => (e.d || 0) >= +m).length; }
 function monthFee() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(billed).filter((b) => b.t >= +m).reduce((a, b) => a + b.f, 0); }
 function renderWelcome() {
+  try { renderReview(); } catch (e) {}
   const done = stepsDone(), pct = Math.round(done / 3 * 100);
   const pend = sheets.filter(isPending).length;
   const since = Date.now() - 30 * 864e5;
@@ -653,9 +656,45 @@ async function exportSheet(i, btn) {
 }
 
 /* ---------- ayuda ---------- */
+/* ---------- reseñas (App Bridge Reviews API) ---------- */
+// La ventana oficial de Shopify solo se abre si la tienda puede reseñar (límites de Shopify); si no, se abre la ficha del App Store.
+const REVIEW_URL = `https://apps.shopify.com/${APP_HANDLE}/reviews`;
+let revMode = "";
+const revKey = () => "dekalo_rev_" + shopDomain();
+function revState() { try { return JSON.parse(LS.getItem(revKey()) || "{}") || {}; } catch (e) { return {}; } }
+function revSave(o) { try { LS.setItem(revKey(), JSON.stringify({ ...revState(), ...o })); } catch (e) {} }
+function renderReview() {
+  const el = $("review"); if (!el) return;
+  const st = revState();
+  // Se pide en un buen momento: con el builder conectado y al menos una hoja vendida o descargada. Nunca al abrir la app por primera vez.
+  const ready = products.length > 0 && (sheets.length > 0 || usedThisMonth() > 0);
+  const snoozed = st.later && Date.now() - st.later < 14 * 864e5;
+  if (!ready || st.done || (snoozed && !revMode)) { el.innerHTML = ""; return; }
+  el.innerHTML = revMode === "bad"
+    ? `<div class="rev"><span class="stars">✉︎</span><div class="rtx"><b>${t("revBadT")}</b><span>${t("revBadS")}</span></div><div class="row"><a class="btn pri" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener" data-rev="later">${t("contactB")}</a><button class="btn ghost" data-rev="later">${t("revLater")}</button></div></div>`
+    : `<div class="rev"><span class="stars">★★★★★</span><div class="rtx"><b>${t("revT")}</b><span>${t("revS")}</span></div><div class="row"><button class="btn pri" data-rev="yes">${t("revYes")}</button><button class="btn" data-rev="no">${t("revNo")}</button><button class="btn ghost" data-rev="later">${t("revLater")}</button></div></div>`;
+}
+async function askReview() {
+  let shown = false;
+  try {
+    const r = await SB()?.reviews?.request?.();
+    if (r && r.success) shown = true;
+    else if (r && r.code === "already-reviewed") { revSave({ done: Date.now() }); toast(t("revThanks")); renderReview(); return; }
+    else if (r) console.info("Dekalo reseña:", r.code, r.message);
+  } catch (e) { console.warn("Dekalo reseña", e); }
+  if (!shown) window.open(REVIEW_URL, "_blank", "noopener");
+  revSave({ done: Date.now() }); revMode = ""; renderReview();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-rev]"); if (!b) return;
+  const k = b.dataset.rev;
+  if (k === "yes" || k === "ask") { e.preventDefault(); askReview(); }
+  else if (k === "no") { e.preventDefault(); revMode = "bad"; renderReview(); }
+  else if (k === "later") { if (b.tagName !== "A") e.preventDefault(); revSave({ later: Date.now() }); revMode = ""; renderReview(); }
+});
 function renderHelp() {
   $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[1, 2, 3, 4, 5].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
-   <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><a class="btn" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener">${t("contactB")}</a></div></div>`;
+   <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><div class="row"><a class="btn" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener">${t("contactB")}</a><button class="btn" data-rev="ask">★ ${t("revBtn")}</button></div></div></div>`;
 }
 function showErr(e) { $("banner").innerHTML = `<div class="banner err">${t("apiErr")} ${esc(e.message || e)}</div>`; }
 const LOGO = document.querySelector(".logo")?.innerHTML || "";
