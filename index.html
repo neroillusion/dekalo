@@ -60,7 +60,7 @@ td,th{padding:4px 6px;text-align:left;font-size:13px}th{color:var(--mu);font-wei
 td input{width:100%;height:34px;border:1px solid #d6d6d4;border-radius:9px;padding:0 10px;font:inherit;background:#fff}
 td input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .pinput{flex:1;min-width:180px;height:34px;border:1px solid #d6d6d4;border-radius:9px;padding:0 10px;font:inherit;background:#fff}.pinput:focus{outline:2px solid var(--ink);outline-offset:-1px}
-.plist{display:grid;gap:8px;max-height:360px;overflow:auto;margin:2px 0}
+.plist{display:grid;gap:8px;max-height:360px;overflow:auto;margin:2px 0}.plist:has(.pitem.static){max-height:none;overflow:visible}
 .pitem{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--ln);border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;color:var(--tx);width:100%}
 .pitem:hover:not(:disabled):not(.static){border-color:var(--ink)}.pitem:disabled{opacity:.6;cursor:default}.pitem.static{cursor:default;flex-wrap:wrap}
 .pthumb{width:44px;height:44px;border-radius:9px;object-fit:cover;flex:none;background:#efefed;display:inline-flex;align-items:center;justify-content:center;color:var(--mu)}
@@ -146,7 +146,7 @@ details p{color:var(--mu);margin:8px 0 0}
 .lrow .prog,.lrow .err,.lrow .ok-save{grid-column:1/-1}.focus{background:#f6f6f5;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:13px}.focus a{color:var(--tx);font-weight:600}.ok-save{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:2px 0 4px;background:#e9f7ee;border-color:#b9e2c6;color:#14532d;text-decoration:none}
 .grid .pv{min-height:0;padding:14px}.grid .pv canvas{max-height:210px}
 .skc{height:320px;border-radius:14px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sk 1.2s infinite}
-@media (max-width:760px){.kpis b{font-size:18px}.lrow{grid-template-columns:52px 1fr auto auto}.lrow .tag{display:none}.hide-s{display:none}.search{min-width:0;flex:1}}
+@media (max-width:760px){.pitem.static .pmeta{flex:1 1 calc(100% - 60px)}.pitem.static>.row{width:100%;justify-content:flex-end}.toolbar .search{flex:1 1 100%;order:5}.ring span{font-size:8.5px}.fee-h .row{width:100%}.kpis b{font-size:18px}.lrow{grid-template-columns:52px 1fr auto auto}.lrow .tag{display:none}.hide-s{display:none}.search{min-width:0;flex:1}}
 </style>
 </head>
 <body>
@@ -168,6 +168,6 @@ details p{color:var(--mu);margin:8px 0 0}
   <section class="card fade" id="help" data-tab="help"></section>
   <div class="made"><svg viewBox="0 0 159 159" width="14" height="14" aria-hidden="true"><path fill="#6b6b6b" d="M21 0L97 0C108.6 0 118 9.4 118 21L118 55L145 55C152.73 55 159 61.27 159 69L159 145C159 152.73 152.73 159 145 159L69 159C61.27 159 55 152.73 55 145L55 118L21 118C9.4 118 0 108.6 0 97L0 21C0 9.4 9.4 0 21 0ZM21 14C17.13 14 14 17.13 14 21L14 97C14 100.87 17.13 104 21 104L55 104L55 69C55 61.27 61.27 55 69 55L104 55L104 21C104 17.13 100.87 14 97 14ZM55 104L55 118L118 118L118 55L104 55L104 104Z"/></svg> <span><b>DEKALO</b></span></div>
 </div>
-<script type="module" src="./app.js?v=23"></script>
+<script type="module" src="./app.js?v=24"></script>
 </body>
 </html>
