@@ -111,6 +111,12 @@ details summary::after{content:"+";font-weight:400;color:var(--mu)}details[open]
 details p{color:var(--mu);margin:8px 0 0}
 .contact{background:var(--ink);color:#eee;border-radius:16px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .contact .logo{background:#fff}.contact .logo svg path{fill:#0b0b0b}.contact b{font-family:"Space Grotesk",sans-serif;font-size:17px;color:#fff}.contact p{color:#bdbdbd;margin:0 0 10px;font-size:13px}
+.tabs{display:flex;gap:4px;margin:0 0 16px;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--mu);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.tabs button:hover{color:var(--tx)}.tabs button.on{color:var(--tx);border-bottom-color:var(--ink)}
+.tabs .cnt{background:var(--ink);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;min-width:18px;text-align:center}
+[data-tab]:not(.tab-on){display:none!important}
+.stat.go{cursor:pointer;transition:border-color .15s}.stat.go:hover{border-color:var(--ink)}
 .made{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:12px;margin-top:8px}.made b{font-family:"Space Grotesk",sans-serif;color:var(--tx);letter-spacing:.06em}
 .skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
@@ -143,15 +149,16 @@ details p{color:var(--mu);margin:8px 0 0}
     <span class="sp"></span>
     <button class="btn" id="langBtn">EN</button>
   </div>
-  <section class="hero fade" id="welcome"></section>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
   <div id="noplan"></div>
   <div id="banner"></div>
-  <section class="card fade" id="setup"></section>
-  <section class="card fade" id="orders"></section>
-  <section class="card fade" id="plan"></section>
-  <section class="card fade" id="help"></section>
+  <section class="hero fade" id="welcome" data-tab="home"></section>
+  <section class="card fade" id="setup" data-tab="home"></section>
+  <section class="card fade" id="orders" data-tab="prod"></section>
+  <section class="card fade" id="plan" data-tab="plan"></section>
+  <section class="card fade" id="help" data-tab="help"></section>
   <div class="made"><svg viewBox="0 0 159 159" width="14" height="14" aria-hidden="true"><path fill="#6b6b6b" d="M21 0L97 0C108.6 0 118 9.4 118 21L118 55L145 55C152.73 55 159 61.27 159 69L159 145C159 152.73 152.73 159 145 159L69 159C61.27 159 55 152.73 55 145L55 118L21 118C9.4 118 0 108.6 0 97L0 21C0 9.4 9.4 0 21 0ZM21 14C17.13 14 14 17.13 14 21L14 97C14 100.87 17.13 104 21 104L55 104L55 69C55 61.27 61.27 55 69 55L104 55L104 21C104 17.13 100.87 14 97 14ZM55 104L55 118L118 118L118 55L104 55L104 104Z"/></svg> <span><b>DEKALO</b></span></div>
 </div>
-<script type="module" src="./app.js?v=18"></script>
+<script type="module" src="./app.js?v=19"></script>
 </body>
 </html>
