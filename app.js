@@ -36,6 +36,7 @@ const L = {
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
+    ackOk: "Calidad aceptada por el cliente",
     feeT: "Cargo de servicio", feeDefName: "Cargo de servicio", feeOffTxt: "Cobra un monto extra a tus clientes por usar el builder de gang sheets.", feeOnTxt: "Se añade al carrito:", feePerCart: "una vez por carrito", feePerSheet: "por cada hoja",
     feeSetup: "Configurar", feeChange: "Cambiar", feeHelp: "Escoge cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio y lo añade al carrito junto con la hoja, como una línea aparte. Tu cliente ve el cargo antes de pagar.",
     feeToggle: "Cobrar cargo de servicio", feeName: "Nombre que verá tu cliente", feeAmount: "Monto", feeMode: "Cobrar", feeModeCart: "Una vez por carrito", feeModeSheet: "Por cada hoja",
@@ -86,6 +87,7 @@ const L = {
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
+    ackOk: "Quality accepted by customer",
     feeT: "Service fee", feeDefName: "Service fee", feeOffTxt: "Charge your customers an extra amount for using the gang sheet builder.", feeOnTxt: "Added to the cart:", feePerCart: "once per cart", feePerSheet: "per sheet",
     feeSetup: "Set up", feeChange: "Change", feeHelp: "Choose how much to charge for using the builder. Dekalo creates a hidden product with that price and adds it to the cart with the sheet, as a separate line. Your customer sees the fee before paying.",
     feeToggle: "Charge a service fee", feeName: "Name your customer sees", feeAmount: "Amount", feeMode: "Charge", feeModeCart: "Once per cart", feeModeSheet: "Per sheet",
@@ -642,6 +644,7 @@ function sheetCard(s, i) {
   return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${w}×${h} in</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
    <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="tag ${st[0]}">${st[1]}</span></div>
    <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}</div>
+   ${s.files._calidad_aceptada ? `<div class="mu" title="${esc(s.files._calidad_aceptada)}">✓ ${t("ackOk")}</div>` : ""}
    ${thumbs(s)}
    <div class="prog" id="pg${i}"><i></i></div><div class="err" id="er${i}"></div>${saveLink(s)}
    <div class="acts"><button class="btn pri grow" data-dl="${i}">${ICO.dl} ${t("download")}</button><button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button><button class="btn icon" data-order="${numId(s.ord.id)}" title="${t("openOrder")}" aria-label="${t("openOrder")}">${ICO.ext}</button></div></div></div>`;
@@ -649,7 +652,7 @@ function sheetCard(s, i) {
 function sheetRow(s, i) {
   const [w, h] = s.lay.s; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="lrow ${pr ? "done" : ""}"><div class="lpv"><canvas id="pv${i}"></canvas></div>
-   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${w}×${h} in${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}</span></div>
+   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${w}×${h} in${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}</span></div>
    <span class="tag ${st[0]}">${st[1]}</span>
    <button class="btn pri" data-dl="${i}">${ICO.dl}<span class="hide-s">${t("download")}</span></button>
    <button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button>
