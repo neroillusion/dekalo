@@ -324,10 +324,11 @@ async function saveFee() {
     let { productId, variantId } = fee;
     if (on) {
       // ¿Sigue existiendo el producto del cargo? (la tienda pudo borrarlo)
+      // Estado UNLISTED: se puede añadir al carrito, pero no sale en colecciones, búsquedas ni «todos los productos».
       if (productId) { const q = await gql(`query($id:ID!){product(id:$id){id status variants(first:1){nodes{id}}}}`, { id: productId }); const pr = q.product; if (!pr) productId = variantId = ""; else variantId = pr.variants.nodes[0]?.id || ""; }
       if (!productId || !variantId) {
         const d = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id variants(first:1){nodes{id}}} userErrors{field message}}}`, { input: {
-          title: name, status: "ACTIVE", productType: "Dekalo", vendor: shopName || undefined, tags: [TAG + "-fee"],
+          title: name, status: "UNLISTED", productType: "Dekalo", vendor: shopName || undefined, tags: [TAG + "-fee"],
           descriptionHtml: `<p>${esc(t("feeDesc"))}</p>`,
           productOptions: [{ name: "Title", values: [{ name: "Default Title" }] }],
           variants: [{ optionValues: [{ optionName: "Title", name: "Default Title" }], price: amount.toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { requiresShipping: false, tracked: false } }],
@@ -339,7 +340,7 @@ async function saveFee() {
       } else {
         const r1 = await gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{message}}}`, { p: productId, v: [{ id: variantId, price: amount.toFixed(2) }] });
         if (r1.productVariantsBulkUpdate.userErrors.length) throw new Error(r1.productVariantsBulkUpdate.userErrors.map((x) => x.message).join("; "));
-        const r2 = await gql(`mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}`, { p: { id: productId, title: name, status: "ACTIVE" } });
+        const r2 = await gql(`mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}`, { p: { id: productId, title: name, status: "UNLISTED" } });
         if (r2.productUpdate.userErrors.length) throw new Error(r2.productUpdate.userErrors.map((x) => x.message).join("; "));
       }
     }
