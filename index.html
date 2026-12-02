@@ -120,6 +120,11 @@ details p{color:var(--mu);margin:8px 0 0}
 .rev{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--ln);border-radius:14px;background:#fff;margin-bottom:16px}
 .rev .stars{font-size:18px;letter-spacing:2px;color:#0B0B0B}.rev .rtx{flex:1;min-width:200px}.rev .rtx b{display:block;font-size:14px}.rev .rtx span{color:var(--mu);font-size:13px}
 .contact .row{justify-content:center}
+.feebox{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px;background:#fafaf9;margin-top:4px}
+.fee-h{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fee-h>div{display:grid;gap:2px;min-width:200px;flex:1}.fee-h span{color:var(--mu);font-size:13px}
+.fee-grid{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:10px}.fee-grid label{display:grid;gap:4px;font-size:12px;color:var(--mu);font-weight:600}
+.fee-grid input,.fee-grid select{height:34px;border:1px solid #d6d6d4;border-radius:9px;padding:0 10px;font:inherit;font-size:14px;color:var(--tx);background:#fff}
+@media (max-width:640px){.fee-grid{grid-template-columns:1fr}}
 .made{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mu);font-size:12px;margin-top:8px}.made b{font-family:"Space Grotesk",sans-serif;color:var(--tx);letter-spacing:.06em}
 .skel{height:14px;border-radius:6px;background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
@@ -163,6 +168,6 @@ details p{color:var(--mu);margin:8px 0 0}
   <section class="card fade" id="help" data-tab="help"></section>
   <div class="made"><svg viewBox="0 0 159 159" width="14" height="14" aria-hidden="true"><path fill="#6b6b6b" d="M21 0L97 0C108.6 0 118 9.4 118 21L118 55L145 55C152.73 55 159 61.27 159 69L159 145C159 152.73 152.73 159 145 159L69 159C61.27 159 55 152.73 55 145L55 118L21 118C9.4 118 0 108.6 0 97L0 21C0 9.4 9.4 0 21 0ZM21 14C17.13 14 14 17.13 14 21L14 97C14 100.87 17.13 104 21 104L55 104L55 69C55 61.27 61.27 55 69 55L104 55L104 21C104 17.13 100.87 14 97 14ZM55 104L55 118L118 118L118 55L104 55L104 104Z"/></svg> <span><b>DEKALO</b></span></div>
 </div>
-<script type="module" src="./app.js?v=20"></script>
+<script type="module" src="./app.js?v=21"></script>
 </body>
 </html>
