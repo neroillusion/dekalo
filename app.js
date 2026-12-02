@@ -36,6 +36,11 @@ const L = {
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
+    feeT: "Cargo de servicio", feeDefName: "Cargo de servicio", feeOffTxt: "Cobra un monto extra a tus clientes por usar el builder de gang sheets.", feeOnTxt: "Se añade al carrito:", feePerCart: "una vez por carrito", feePerSheet: "por cada hoja",
+    feeSetup: "Configurar", feeChange: "Cambiar", feeHelp: "Escoge cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio y lo añade al carrito junto con la hoja, como una línea aparte. Tu cliente ve el cargo antes de pagar.",
+    feeToggle: "Cobrar cargo de servicio", feeName: "Nombre que verá tu cliente", feeAmount: "Monto", feeMode: "Cobrar", feeModeCart: "Una vez por carrito", feeModeSheet: "Por cada hoja",
+    feeNote: "El producto del cargo no aparece en tu tienda, búsquedas ni colecciones. Puedes cambiar el monto o apagarlo cuando quieras.", feeSaveB: "Guardar cargo", saving: "Guardando…", feeBadAmt: "Escribe un monto mayor que 0.",
+    feeSaved: "Cargo de servicio guardado", feeOffSaved: "Cargo de servicio apagado", feeDesc: "Cargo por usar el builder de gang sheets.",
     revT: "¿Te está gustando Dekalo?", revS: "Tu reseña en el Shopify App Store ayuda a otras tiendas DTF a encontrarnos. Toma 1 minuto.", revYes: "Sí, dejar reseña", revNo: "Algo puede mejorar", revLater: "Ahora no", revBtn: "Deja tu reseña", revThanks: "¡Gracias por tu reseña!", revBadT: "Cuéntanos qué mejorar", revBadS: "Escríbenos y lo arreglamos. Leemos cada mensaje.",
     tabHome: "Inicio", tabProd: "Producción", tabPlan: "Planes", tabHelp: "Ayuda", goProd: "Ir a Producción",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
@@ -81,6 +86,11 @@ const L = {
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
+    feeT: "Service fee", feeDefName: "Service fee", feeOffTxt: "Charge your customers an extra amount for using the gang sheet builder.", feeOnTxt: "Added to the cart:", feePerCart: "once per cart", feePerSheet: "per sheet",
+    feeSetup: "Set up", feeChange: "Change", feeHelp: "Choose how much to charge for using the builder. Dekalo creates a hidden product with that price and adds it to the cart with the sheet, as a separate line. Your customer sees the fee before paying.",
+    feeToggle: "Charge a service fee", feeName: "Name your customer sees", feeAmount: "Amount", feeMode: "Charge", feeModeCart: "Once per cart", feeModeSheet: "Per sheet",
+    feeNote: "The fee product doesn't show in your store, search or collections. Change the amount or turn it off anytime.", feeSaveB: "Save fee", saving: "Saving…", feeBadAmt: "Enter an amount greater than 0.",
+    feeSaved: "Service fee saved", feeOffSaved: "Service fee turned off", feeDesc: "Fee for using the gang sheet builder.",
     revT: "Enjoying Dekalo?", revS: "Your review on the Shopify App Store helps other DTF stores find us. It takes 1 minute.", revYes: "Yes, leave a review", revNo: "Something could be better", revLater: "Not now", revBtn: "Leave a review", revThanks: "Thanks for your review!", revBadT: "Tell us what to improve", revBadS: "Write to us and we\u2019ll fix it. We read every message.",
     tabHome: "Home", tabProd: "Production", tabPlan: "Plans", tabHelp: "Help", goProd: "Go to Production",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
@@ -232,6 +242,7 @@ function renderSetup() {
     ${adding ? `<div class="addbox">${chooser}<div class="row"><button class="btn ghost" id="addCancel">${t("cancel")}</button></div></div>` : `<div class="row"><button class="btn" id="addMore">${t("addMore")}</button></div>`}`;
   if (isLive() && !showGuide) {
     $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("liveT")}</h2><p class="sub">${t("liveS")}</p></div><span class="tag ok">${t("liveTag")}</span></div>${linkedList}
+     ${feeBox()}
      <div class="row" style="margin-top:4px"><button class="btn" id="openTheme">${t("s2b")}</button><a class="btn" href="${esc(prodUrl)}" target="_blank" rel="noopener">${t("s3b")} ↗</a><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
     bindSetup(); return;
   }
@@ -275,6 +286,9 @@ function bindSetup() {
   root.querySelectorAll("[data-unl]").forEach((b) => (b.onclick = () => { unlinkAsk = b.dataset.unl; renderSetup(); }));
   root.querySelectorAll("[data-unl0]").forEach((b) => (b.onclick = () => { unlinkAsk = null; renderSetup(); }));
   root.querySelectorAll("[data-unl2]").forEach((b) => (b.onclick = () => unlinkProduct(b.dataset.unl2, b)));
+  if ($("feeEdit")) $("feeEdit").onclick = () => { feeOpen = true; renderSetup(); };
+  if ($("feeCancel")) $("feeCancel").onclick = () => { feeOpen = false; renderSetup(); };
+  if ($("feeSave")) $("feeSave").onclick = saveFee;
   if ($("showGuide")) $("showGuide").onclick = () => { showGuide = true; renderSetup(); };
   if ($("hideGuide")) $("hideGuide").onclick = () => { showGuide = false; renderSetup(); };
   if ($("openTheme")) $("openTheme").onclick = () => {
@@ -284,13 +298,65 @@ function bindSetup() {
     window.open(url, "_top");
   };
 }
+/* ---------- cargo de servicio ----------
+ * La tienda decide cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio
+ * y guarda la configuración en el metafield de la app dekalo.fee (el tema la lee y el builder añade el cargo al carrito junto con la hoja). */
+const FEE_DEF = { on: false, name: "", amount: 2, mode: "cart", productId: "", variantId: "" };
+let fee = { ...FEE_DEF }, feeLoaded = false, feeBusy = false, feeOpen = false;
+function feeBox() {
+  if (!feeLoaded) return "";
+  const nm = fee.name || t("feeDefName");
+  if (!feeOpen) return `<div class="feebox"><div class="fee-h"><div><b>${t("feeT")}</b><span>${fee.on ? `${t("feeOnTxt")} <strong>${esc(nm)} · ${money(fee.amount)}</strong> ${fee.mode === "sheet" ? t("feePerSheet") : t("feePerCart")}` : t("feeOffTxt")}</span></div><span class="row" style="flex:none">${fee.on ? `<span class="tag ok">${t("liveTag")}</span>` : ""}<button class="btn" id="feeEdit">${fee.on ? t("feeChange") : t("feeSetup")}</button></span></div></div>`;
+  return `<div class="feebox"><div class="fee-h"><div><b>${t("feeT")}</b><span>${t("feeHelp")}</span></div></div>
+    <label class="chk"><input type="checkbox" id="feeOn" ${fee.on ? "checked" : ""}> ${t("feeToggle")}</label>
+    <div class="fee-grid"><label>${t("feeName")}<input id="feeName" maxlength="60" value="${esc(nm)}"></label>
+      <label>${t("feeAmount")}<input id="feeAmt" type="number" min="0.5" step="0.5" value="${+fee.amount || 2}"></label>
+      <label>${t("feeMode")}<select id="feeMode"><option value="cart" ${fee.mode !== "sheet" ? "selected" : ""}>${t("feeModeCart")}</option><option value="sheet" ${fee.mode === "sheet" ? "selected" : ""}>${t("feeModeSheet")}</option></select></label></div>
+    <div class="txt">${t("feeNote")}</div>
+    <div class="row"><button class="btn pri" id="feeSave" ${feeBusy ? "disabled" : ""}>${feeBusy ? t("saving") : t("feeSaveB")}</button><button class="btn ghost" id="feeCancel">${t("cancel")}</button></div></div>`;
+}
+async function saveFee() {
+  if (feeBusy) return;
+  const on = $("feeOn").checked, name = ($("feeName").value || "").trim() || t("feeDefName"), amount = Math.round(+$("feeAmt").value * 100) / 100, mode = $("feeMode").value === "sheet" ? "sheet" : "cart";
+  if (on && !(amount > 0)) { toast(t("feeBadAmt"), true); return; }
+  feeBusy = true; renderSetup();
+  try {
+    let { productId, variantId } = fee;
+    if (on) {
+      // ¿Sigue existiendo el producto del cargo? (la tienda pudo borrarlo)
+      if (productId) { const q = await gql(`query($id:ID!){product(id:$id){id status variants(first:1){nodes{id}}}}`, { id: productId }); const pr = q.product; if (!pr) productId = variantId = ""; else variantId = pr.variants.nodes[0]?.id || ""; }
+      if (!productId || !variantId) {
+        const d = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id variants(first:1){nodes{id}}} userErrors{field message}}}`, { input: {
+          title: name, status: "ACTIVE", productType: "Dekalo", vendor: shopName || undefined, tags: [TAG + "-fee"],
+          descriptionHtml: `<p>${esc(t("feeDesc"))}</p>`,
+          productOptions: [{ name: "Title", values: [{ name: "Default Title" }] }],
+          variants: [{ optionValues: [{ optionName: "Title", name: "Default Title" }], price: amount.toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { requiresShipping: false, tracked: false } }],
+          metafields: [{ namespace: "seo", key: "hidden", type: "number_integer", value: "1" }],
+        } });
+        const e = d.productSet.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+        productId = d.productSet.product.id; variantId = d.productSet.product.variants.nodes[0].id;
+        await publishOnline(productId);
+      } else {
+        const r1 = await gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkUpdate(productId:$p,variants:$v){userErrors{message}}}`, { p: productId, v: [{ id: variantId, price: amount.toFixed(2) }] });
+        if (r1.productVariantsBulkUpdate.userErrors.length) throw new Error(r1.productVariantsBulkUpdate.userErrors.map((x) => x.message).join("; "));
+        const r2 = await gql(`mutation($p:ProductUpdateInput!){productUpdate(product:$p){userErrors{message}}}`, { p: { id: productId, title: name, status: "ACTIVE" } });
+        if (r2.productUpdate.userErrors.length) throw new Error(r2.productUpdate.userErrors.map((x) => x.message).join("; "));
+      }
+    }
+    const next = { on, name, amount, mode, productId, variantId, v: numId(variantId || "") };
+    const r = await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`, { m: [{ ownerId: instId, namespace: "dekalo", key: "fee", type: "json", value: JSON.stringify(next) }] });
+    if (r.metafieldsSet.userErrors.length) throw new Error(r.metafieldsSet.userErrors.map((x) => x.message).join("; "));
+    fee = next; feeOpen = false; toast(on ? t("feeSaved") : t("feeOffSaved"));
+  } catch (err) { showErr(err); }
+  feeBusy = false; renderSetup();
+}
 /* Busca productos que la tienda ya tiene (por nombre). Sin texto: los más recientes. */
 async function searchProducts() {
   const q = pickQ.trim().replace(/["\\]/g, "");
   pickRes = "loading"; picked = null; pickSel.clear(); renderSetup(); focusPick();
   try {
     const d = await gql(`query($q:String){products(first:20,query:$q,sortKey:${q ? "RELEVANCE" : "UPDATED_AT"},reverse:${q ? "false" : "true"}){nodes{${PFIELDS}}}}`, { q: q ? `title:*${q}* OR ${q}` : "status:active OR status:draft" });
-    pickRes = d.products.nodes.filter((p) => p.status !== "ARCHIVED");
+    pickRes = d.products.nodes.filter((p) => p.status !== "ARCHIVED" && !(p.tags || []).some((x) => x.toLowerCase() === TAG + "-fee"));
   } catch (e) { showErr(e); pickRes = []; }
   renderSetup(); focusPick();
 }
@@ -386,8 +452,10 @@ async function publishOnline(productId) {
 /* ---------- planes (Shopify App Pricing, sin servidor) ---------- */
 async function loadPlan() {
   try {
-    const d = await gql(`query{currentAppInstallation{id activeSubscriptions{name status} billed:metafield(namespace:"dekalo",key:"billed"){value}}}`);
+    const d = await gql(`query{currentAppInstallation{id activeSubscriptions{name status} billed:metafield(namespace:"dekalo",key:"billed"){value} fee:metafield(namespace:"dekalo",key:"fee"){value}}}`);
     const inst = d.currentAppInstallation; instId = inst.id;
+    try { fee = { ...FEE_DEF, ...(JSON.parse(inst.fee?.value || "{}") || {}) }; } catch (e) { fee = { ...FEE_DEF }; }
+    feeLoaded = true; renderSetup();
     try { billed = JSON.parse(inst.billed?.value || "{}") || {}; } catch (e) { billed = {}; }
     const sub = (inst.activeSubscriptions || []).find((s) => s.status === "ACTIVE");
     subActive = !!sub;
