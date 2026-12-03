@@ -44,6 +44,7 @@ const L = {
     feeSaved: "Cargo de servicio guardado", feeOffSaved: "Cargo de servicio apagado", feeDesc: "Cargo por usar el builder de gang sheets.",
     revT: "¿Te está gustando Dekalo?", revS: "Tu reseña en el Shopify App Store ayuda a otras tiendas DTF a encontrarnos. Toma 1 minuto.", revYes: "Sí, dejar reseña", revNo: "Algo puede mejorar", revLater: "Ahora no", revBtn: "Deja tu reseña", revThanks: "¡Gracias por tu reseña!", revBadT: "Cuéntanos qué mejorar", revBadS: "Escríbenos y lo arreglamos. Leemos cada mensaje.",
     tabHome: "Inicio", tabProd: "Producción", tabPlan: "Planes", tabHelp: "Ayuda", goProd: "Ir a Producción",
+    styT: "Cómo se ve el botón en tu producto", styS: "Escoge entre 5 estilos y, si quieres, usa los colores y las esquinas de tu tema.", styB: "Cambiar cómo se ve", styHow: "En el editor, haz clic en el bloque «Dekalo Gang Sheet» y cambia «Estilo». Luego dale Guardar.", styList: "Botón simple|Botón + pasos|Dos botones|Franja compacta|Tarjeta|Barra fija en celular",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
     modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
     pickT: "Escoge los productos que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
@@ -97,6 +98,7 @@ const L = {
     feeSaved: "Service fee saved", feeOffSaved: "Service fee turned off", feeDesc: "Fee for using the gang sheet builder.",
     revT: "Enjoying Dekalo?", revS: "Your review on the Shopify App Store helps other DTF stores find us. It takes 1 minute.", revYes: "Yes, leave a review", revNo: "Something could be better", revLater: "Not now", revBtn: "Leave a review", revThanks: "Thanks for your review!", revBadT: "Tell us what to improve", revBadS: "Write to us and we\u2019ll fix it. We read every message.",
     tabHome: "Home", tabProd: "Production", tabPlan: "Plans", tabHelp: "Help", goProd: "Go to Production",
+    styT: "How the button looks on your product", styS: "Pick from 5 styles and, if you like, use your theme's colors and corners.", styB: "Change how it looks", styHow: "In the editor, click the «Dekalo Gang Sheet» block and change «Estilo» (Style). Then click Save.", styList: "Simple button|Button + steps|Two buttons|Compact strip|Card|Sticky bar on mobile",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
     modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
     pickT: "Pick the products you already sell as gang sheets. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
@@ -249,7 +251,8 @@ function renderSetup() {
   if (isLive() && !showGuide) {
     $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("liveT")}</h2><p class="sub">${t("liveS")}</p></div><span class="tag ok">${t("liveTag")}</span></div>${linkedList}
      ${feeBox()}
-     <div class="row" style="margin-top:4px"><button class="btn" id="openTheme">${t("s2b")}</button><a class="btn" href="${esc(prodUrl)}" target="_blank" rel="noopener">${t("s3b")} ↗</a><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
+     ${styleBox()}
+     <div class="row" style="margin-top:4px"><a class="btn" href="${esc(prodUrl)}" target="_blank" rel="noopener">${t("s3b")} ↗</a><button class="btn ghost" id="showGuide">${t("guideB")}</button></div>`;
     bindSetup(); return;
   }
   $("setup").innerHTML = `<div class="sec-h"><div><h2>${t("setupT")}</h2><p class="sub">${t("setupS")}</p></div>${isLive() ? `<button class="btn ghost" id="hideGuide">${t("guideHide")}</button>` : `<span class="pill">${done}/3</span>`}</div>
@@ -297,12 +300,23 @@ function bindSetup() {
   if ($("feeSave")) $("feeSave").onclick = saveFee;
   if ($("showGuide")) $("showGuide").onclick = () => { showGuide = true; renderSetup(); };
   if ($("hideGuide")) $("hideGuide").onclick = () => { showGuide = false; renderSetup(); };
+  if ($("openStyle")) $("openStyle").onclick = () => {
+    const tpl = product && product.templateSuffix ? `product.${product.templateSuffix}` : "product";
+    const prev = product && product.handle ? `&previewPath=${encodeURIComponent("/products/" + product.handle)}` : "";
+    window.open(`https://${shopDomain()}/admin/themes/current/editor?template=${tpl}${prev}`, "_top");
+  };
   if ($("openTheme")) $("openTheme").onclick = () => {
     try { LS.setItem("dekalo_theme_" + shopDomain(), "1"); } catch (e) {}
     const tpl = product && product.templateSuffix ? `product.${product.templateSuffix}` : "product";
     const url = `https://${shopDomain()}/admin/themes/current/editor?template=${tpl}&addAppBlockId=${encodeURIComponent(apiKey())}/${BLOCK}&target=mainSection`;
     window.open(url, "_top");
   };
+}
+/* ---------- estilo del botón (se cambia en el editor del tema) ---------- */
+function styleBox() {
+  const chips = t("styList").split("|").map((x) => `<span class="tag">${esc(x)}</span>`).join(" ");
+  return `<div class="feebox"><div class="fee-h"><div><b>${t("styT")}</b><span>${t("styS")}</span></div><span class="row" style="flex:none"><button class="btn" id="openStyle">${t("styB")} ↗</button></span></div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:10px">${chips}</div><div class="txt" style="margin-top:8px;font-size:13px;opacity:.8">${t("styHow")}</div></div>`;
 }
 /* ---------- cargo de servicio ----------
  * La tienda decide cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio
