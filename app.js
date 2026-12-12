@@ -812,7 +812,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=3";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=4";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
@@ -856,6 +856,7 @@ async function openEstudio(edit) {
       shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, currency, getToken: () => SB().idToken(),
       products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
       onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
+      customVariant,
       onBefore: async (info) => { const r = estCanDownload(info); if (!r.ok) toast(r.msg, true); return r; },
       onSaved: (r) => {
         const k = estKey(r.id);
@@ -867,6 +868,43 @@ async function openEstudio(edit) {
     });
   } catch (e) { toast(t("stLoadErr"), true); }
   finally { estBusy = false; if (b) { b.disabled = false; b.innerHTML = old; } }
+}
+
+/* Enlace de pago con cualquier tamaño: si el tamaño no está a la venta, se crea solo para ese enlace en un producto
+   oculto «Hoja a medida» (etiqueta dekalo-medida, oculto de buscadores). Los tamaños de más de 6 días se borran solos. */
+const MEDIDA_TAG = "dekalo-medida";
+async function medidaProduct() {
+  const q = `query{products(first:1,query:"tag:'${MEDIDA_TAG}'"){nodes{id handle onlineStoreUrl tags options{name} variants(first:100){nodes{id createdAt}}}}}`;
+  let d = await gql(q);
+  let p = (d.products.nodes || []).find((x) => (x.tags || []).includes(MEDIDA_TAG));
+  if (!p) {
+    const optName = lang === "es" ? "Tamaño" : "Size", base = products[0] || {};
+    const r = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id} userErrors{field message}}}`, {
+      input: {
+        title: lang === "es" ? "Hoja a medida" : "Custom sheet", status: "ACTIVE", productType: "DTF Gang Sheet", tags: [MEDIDA_TAG], templateSuffix: base.templateSuffix || null,
+        descriptionHtml: lang === "es" ? "<p>Hoja preparada por la tienda para tu pedido.</p>" : "<p>Sheet prepared by the shop for your order.</p>",
+        productOptions: [{ name: optName, values: [{ name: "22 x 12 · base" }] }],
+        variants: [{ optionValues: [{ optionName: optName, name: "22 x 12 · base" }], price: "999.00", inventoryPolicy: "DENY", inventoryItem: { tracked: true } }],
+        metafields: [{ namespace: "seo", key: "hidden", type: "number_integer", value: "1" }],
+      },
+    });
+    const e = r.productSet.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+    await publishOnline(r.productSet.product.id);
+    d = await gql(q); p = (d.products.nodes || []).find((x) => (x.tags || []).includes(MEDIDA_TAG));
+    if (!p) throw new Error("medida");
+  }
+  return { id: p.id, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, opt: (p.options[0] || {}).name || "Title", variants: p.variants.nodes };
+}
+async function customVariant({ w, h, price }) {
+  const m = await medidaProduct();
+  const tag = Math.random().toString(36).slice(2, 7);
+  const r = await gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$p,variants:$v){productVariants{id} userErrors{field message}}}`,
+    { p: m.id, v: [{ optionValues: [{ optionName: m.opt, name: `${w} x ${h} · ${tag}` }], price: (+price).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false } }] });
+  const e = r.productVariantsBulkCreate.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+  const nv = r.productVariantsBulkCreate.productVariants[0].id;
+  const old = m.variants.filter((v) => Date.now() - new Date(v.createdAt) > 6 * 864e5).map((v) => v.id).filter((id) => id !== nv);
+  if (old.length) gql(`mutation($p:ID!,$ids:[ID!]!){productVariantsBulkDelete(productId:$p,variantsIds:$ids){userErrors{message}}}`, { p: m.id, ids: old }).catch((er) => console.warn("Dekalo: limpieza de tamaños", er));
+  return { id: numId(nv), url: m.url };
 }
 const EST_IC = {
   edit: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
