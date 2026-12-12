@@ -77,7 +77,7 @@ const L = {
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin la insignia «Hecho con Dekalo»", f_custom: "Tu logo y tus colores en el builder", f_ai: "Quitar fondo con IA, limpiar diseño y mejorar resolución", f_studio: "Estudio: monta hojas para tus propios pedidos, sin pagar", isNew: "Nuevo",
     tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Bajas el PNG a 300 DPI al momento, o le mandas un enlace a tu cliente para que pague la hoja en tu tienda.",
     stGo: "Montar hoja", stLoading: "Abriendo el estudio…", stMonth: "Del estudio este mes", stPlanUse: "Hojas del plan este mes", stUnl: "Ilimitadas", stRecent: "Recientes",
-    stRecentS: "Se guardan en esta computadora o celular. Volver a bajar una hoja no cuenta otra vez.", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
+    stRecentS: "Se ven en todos tus aparatos. Para editar o bajar el PNG, ábrela donde la montaste. Volver a bajarla no cuenta otra vez.", stElse: "hecha en otro aparato", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
     stEdit: "Editar", stDl: "Descargar", stDel: "Quitar de la lista", stDelQ2: "¿Quitar?", stHere: "en este aparato", stOther: "Hojas del estudio hechas en otro aparato este mes:",
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
@@ -140,7 +140,7 @@ const L = {
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No «Made with Dekalo» badge", f_custom: "Your logo and colors in the builder", f_ai: "AI background removal, clean-up and resolution boost", f_studio: "Studio: build sheets for your own orders, no checkout", isNew: "New",
     tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. Download the 300 DPI PNG right away, or send your customer a link to pay for the sheet in your store.",
     stGo: "Build a sheet", stLoading: "Opening the studio…", stMonth: "From the studio this month", stPlanUse: "Plan sheets this month", stUnl: "Unlimited", stRecent: "Recent",
-    stRecentS: "Saved on this computer or phone. Downloading a sheet again doesn\u2019t count twice.", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
+    stRecentS: "Shown on all your devices. To edit or download the PNG, open it where you built it. Downloading again doesn\u2019t count twice.", stElse: "made on another device", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
     stEdit: "Edit", stDl: "Download", stDel: "Remove from list", stDelQ2: "Remove?", stHere: "on this device", stOther: "Studio sheets made on another device this month:",
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
@@ -599,7 +599,11 @@ function ago(d) {
 }
 const fmtLen = (inch) => (inch >= 12 ? `${(inch / 12).toFixed(1)} ft` : `${Math.round(inch)} in`);
 async function loadProd() {
-  try { const d = await gql(`query{currentAppInstallation{prod:metafield(namespace:"dekalo",key:"prod"){value}}}`); prod = JSON.parse(d.currentAppInstallation.prod?.value || "{}") || {}; } catch (e) { prod = {}; }
+  try {
+    const d = await gql(`query{currentAppInstallation{prod:metafield(namespace:"dekalo",key:"prod"){value} est:metafield(namespace:"dekalo",key:"estudio"){value}}}`);
+    prod = JSON.parse(d.currentAppInstallation.prod?.value || "{}") || {};
+    try { estSyncIn(JSON.parse(d.currentAppInstallation.est?.value || "{}") || {}); } catch (e) { estSyncIn({}); }
+  } catch (e) { prod = {}; }
   prodLoaded = true;
 }
 async function saveProd() {
@@ -843,9 +847,65 @@ function estCanDownload(info) {
   if (usedThisMonth() >= LIMITS[plan]) return { ok: false, msg: t("limitHit") };
   return { ok: true };
 }
+/* Recientes, precios y tamaños propios del Estudio sincronizados en la cuenta de la tienda (metafield dekalo.estudio, máx. 100 KB).
+   Los diseños y el PNG se quedan en el aparato donde se montó la hoja; los otros aparatos ven la hoja, su enlace y si ya la pagaron. */
+let estSync = null, estSyncLast = "", estSyncT = 0;
+const thumbCache = new Map();
+const lsKey = (k) => `dekalo-estudio-${k}-` + shopDomain();
+function lsGet(k, d) { try { return JSON.parse(LS.getItem(lsKey(k)) || "null") || d; } catch (e) { return d; } }
+function lsSet(k, v) { try { LS.setItem(lsKey(k), JSON.stringify(v)); } catch (e) {} }
+function estSyncIn(r) {
+  estSync = { list: Array.isArray(r.list) ? r.list : [], x: Array.isArray(r.x) ? r.x : [], prices: r.prices && typeof r.prices === "object" ? r.prices : {}, sizes: Array.isArray(r.sizes) ? r.sizes : [] };
+  estSyncLast = JSON.stringify(estSync);
+  lsSet("prices", Object.assign({}, estSync.prices, lsGet("prices", {})));
+  const seen = new Set(), sz = [];
+  lsGet("sizes", []).concat(estSync.sizes).forEach((z) => { const k = `${+z.w}x${+z.h}`; if (+z.w > 0 && +z.h > 0 && !seen.has(k)) { seen.add(k); sz.push({ w: +z.w, h: +z.h }); } });
+  lsSet("sizes", sz.slice(-20));
+}
+function smallThumb(r) {
+  if (!/^data:image\/png;base64,/.test(r.thumb || "")) return Promise.resolve(r.thumb || "");
+  if (thumbCache.has(r.id)) return thumbCache.get(r.id);
+  const p = new Promise((res) => { const i = new Image(); i.onload = () => { try { const k = 56 / Math.max(i.width, i.height), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(i.width * k)); c.height = Math.max(1, Math.round(i.height * k)); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); const w = c.toDataURL("image/webp", 0.6); res(/^data:image\/webp/.test(w) ? w : c.toDataURL("image/png")); } catch (e) { res(""); } }; i.onerror = () => res(""); i.src = r.thumb; });
+  thumbCache.set(r.id, p); return p;
+}
+function estMerge(local) {
+  const x = new Set((estSync && estSync.x) || []), by = new Map(), now = Date.now();
+  ((estSync && estSync.list) || []).forEach((r) => { if (!r || !r.id || x.has(r.id)) return; by.set(r.id, { id: r.id, name: r.n || "", w: r.w, h: r.h, d: r.d || 0, thumb: r.th || "", url: "", file: "", link: r.ex > now ? r.lk || "" : "", lkAll: r.lk || "", linkExp: r.ex || 0, hoja: r.hj || "", sent: !!r.lk, msg: r.m || "", editable: false, remote: true }); });
+  (local || []).forEach((r) => {
+    if (x.has(r.id)) return; const o = by.get(r.id), m = Object.assign({}, r, { remote: false, lkAll: r.linkAll || r.link || "" });
+    if (o && (o.linkExp || 0) > (r.linkExp || 0)) Object.assign(m, { link: o.link, lkAll: o.lkAll, linkExp: o.linkExp, hoja: o.hoja, sent: o.sent, msg: o.msg || m.msg });
+    if (!m.thumb && o) m.thumb = o.thumb;
+    by.set(r.id, m);
+  });
+  return [...by.values()].sort((a, b) => (b.d || 0) - (a.d || 0)).slice(0, 30);
+}
+function estSyncSave() {
+  if (!estSync || !instId) return;
+  clearTimeout(estSyncT);
+  estSyncT = setTimeout(async () => {
+    const list = await Promise.all((estList || []).map(async (r) => ({ id: r.id, n: String(r.name || "").slice(0, 60), w: r.w, h: r.h, d: r.d, lk: r.lkAll || "", ex: r.linkExp || 0, hj: r.hoja || "", m: String(r.msg || "").slice(0, 300), th: r.remote ? r.thumb || "" : await smallThumb(r) })));
+    const out = { v: 1, list, x: (estSync.x || []).slice(-100), prices: lsGet("prices", {}), sizes: lsGet("sizes", []).slice(-20) };
+    let js = JSON.stringify(out);
+    for (let i = list.length - 1; js.length > 100000 && i >= 0; i--) { list[i].th = ""; js = JSON.stringify(out); }
+    if (js.length > 100000) { out.list = list.slice(0, 15); js = JSON.stringify(out); }
+    const cmp = JSON.stringify({ list: out.list, x: out.x, prices: out.prices, sizes: out.sizes });
+    if (cmp === estSyncLast) return;
+    try {
+      const r = await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`, { m: [{ ownerId: instId, namespace: "dekalo", key: "estudio", type: "json", value: js }] });
+      if (!(r.metafieldsSet.userErrors || []).length) { estSyncLast = cmp; estSync = { list: out.list, x: out.x, prices: out.prices, sizes: out.sizes }; }
+      else console.warn("Dekalo estudio sync", r.metafieldsSet.userErrors);
+    } catch (e) { console.warn("Dekalo estudio sync", e); }
+  }, 600);
+}
 async function refreshEstList() {
-  try { const E = await loadEstudio(); estList = await E.list(shopDomain()); } catch (e) { estList = estList || []; }
+  let local = null;
+  try { const E = await loadEstudio(); local = await E.list(shopDomain()); } catch (e) {}
+  if (!prodLoaded) await loadProd();
+  const x = new Set((estSync && estSync.x) || []);
+  if (local && x.size) { const gone = local.filter((r) => x.has(r.id)); if (gone.length) { try { const E = await loadEstudio(); for (const r of gone) await E.remove(shopDomain(), r.id); } catch (e) {} } }
+  estList = estMerge(local || []);
   renderStudio(true);
+  estSyncSave();
 }
 async function openEstudio(edit, mode) {
   if (estBusy) return; estBusy = true;
@@ -961,8 +1021,8 @@ function renderStudio(fromList) {
    </div>
    <div class="card st-rec"><div class="sec-h"><div><h2>${t("stRecent")}</h2><p class="sub">${t("stRecentS")}</p></div></div>
    ${estList === null ? `<div class="skel" style="height:56px"></div>` : list.length ? `<div class="st-list">${list.map((r) => `<div class="st-row">
-       <div class="st-th" aria-hidden="true">${/^data:image\/png;base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
-       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${(() => { const st = estState(r, paidBy), dt = new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" });
+       <div class="st-th" aria-hidden="true">${/^data:image\/(png|webp);base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
+       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${r.remote ? ` · ${t("stElse")}` : ""}${(() => { const st = estState(r, paidBy), dt = new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" });
          return st.k === "paid" ? ` · <em class="st-st ok">✓ ${t("stPaid")} · ${esc(st.ord.name)}</em>` : st.k === "soon" ? ` · <em class="st-st wa">${t("stSoon")} · ${dt}</em>` : st.k === "exp" ? ` · <em class="st-st">${t("stExpired")}</em>` : st.k === "live" ? ` · <em class="st-lk">${t("stLinkTag")} · ${t("stVence")} ${dt}</em>` : ""; })()}</span></div>
        ${(() => { const st = estState(r, paidBy); return st.k === "paid" ? `<span class="tag ok">${t("stPaid")}</span>` : st.k === "soon" ? `<span class="tag wa">${t("stSoon")}</span>` : `<span class="tag">${t("stEy")}</span>`; })()}
        <div class="st-a">${(() => { const st = estState(r, paidBy);
@@ -986,7 +1046,7 @@ document.addEventListener("click", async (e) => {
   const dl = e.target.closest("[data-est-dl]");
   if (dl) { e.preventDefault(); try { const E = await loadEstudio(); if (!(await E.download(shopDomain(), dl.dataset.estDl))) toast(t("stNoFile"), true); } catch (er) { toast(t("stLoadErr"), true); } return; }
   const dd = e.target.closest("[data-est-del]");
-  if (dd) { e.preventDefault(); if (!dd.classList.contains("arm")) { dd.classList.add("arm"); dd.innerHTML = t("stDelQ2"); setTimeout(() => { if (dd.isConnected) { dd.classList.remove("arm"); dd.innerHTML = EST_IC.del; } }, 3500); return; } try { const E = await loadEstudio(); await E.remove(shopDomain(), dd.dataset.estDel); } catch (er) {} refreshEstList(); }
+  if (dd) { e.preventDefault(); if (!dd.classList.contains("arm")) { dd.classList.add("arm"); dd.innerHTML = t("stDelQ2"); setTimeout(() => { if (dd.isConnected) { dd.classList.remove("arm"); dd.innerHTML = EST_IC.del; } }, 3500); return; } const id = dd.dataset.estDel; if (estSync) { estSync.x = (estSync.x || []).filter((v) => v !== id).concat([id]).slice(-100); estSync.list = (estSync.list || []).filter((r) => r.id !== id); estSyncLast = ""; } try { const E = await loadEstudio(); await E.remove(shopDomain(), id); } catch (er) {} refreshEstList(); }
 });
 
 /* ---------- inicio ---------- */
