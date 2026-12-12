@@ -77,7 +77,7 @@ const L = {
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin la insignia «Hecho con Dekalo»", f_custom: "Tu logo y tus colores en el builder", f_ai: "Quitar fondo con IA, limpiar diseño y mejorar resolución", f_studio: "Estudio: monta hojas para tus propios pedidos, sin pagar", isNew: "Nuevo",
     tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Bajas el PNG a 300 DPI al momento, o le mandas un enlace a tu cliente para que pague la hoja en tu tienda.",
     stGo: "Montar hoja", stLoading: "Abriendo el estudio…", stMonth: "Del estudio este mes", stPlanUse: "Hojas del plan este mes", stUnl: "Ilimitadas", stRecent: "Recientes",
-    stRecentS: "Se ven en todos tus aparatos. Para editar o bajar el PNG, ábrela donde la montaste. Volver a bajarla no cuenta otra vez.", stElse: "hecha en otro aparato", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
+    stRecentS: "Se ven en todos tus aparatos. Con el enlace vivo puedes editarlas desde cualquiera; si venció, ábrela donde la montaste. Volver a bajarla no cuenta otra vez.", stElse: "hecha en otro aparato", stFetching: "Trayendo la hoja…", stRemoteErr: "No se pudo traer la hoja. Si el enlace venció, ábrela en el aparato donde la montaste.", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
     stEdit: "Editar", stDl: "Descargar", stDel: "Quitar de la lista", stDelQ2: "¿Quitar?", stHere: "en este aparato", stOther: "Hojas del estudio hechas en otro aparato este mes:",
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
@@ -140,7 +140,7 @@ const L = {
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No «Made with Dekalo» badge", f_custom: "Your logo and colors in the builder", f_ai: "AI background removal, clean-up and resolution boost", f_studio: "Studio: build sheets for your own orders, no checkout", isNew: "New",
     tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. Download the 300 DPI PNG right away, or send your customer a link to pay for the sheet in your store.",
     stGo: "Build a sheet", stLoading: "Opening the studio…", stMonth: "From the studio this month", stPlanUse: "Plan sheets this month", stUnl: "Unlimited", stRecent: "Recent",
-    stRecentS: "Shown on all your devices. To edit or download the PNG, open it where you built it. Downloading again doesn\u2019t count twice.", stElse: "made on another device", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
+    stRecentS: "Shown on all your devices. While the link is live you can edit from any of them; once it expires, open it where you built it. Downloading again doesn\u2019t count twice.", stElse: "made on another device", stFetching: "Getting the sheet…", stRemoteErr: "Couldn\u2019t get the sheet. If the link expired, open it on the device where you built it.", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
     stEdit: "Edit", stDl: "Download", stDel: "Remove from list", stDelQ2: "Remove?", stHere: "on this device", stOther: "Studio sheets made on another device this month:",
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
@@ -817,7 +817,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=5";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=6";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
@@ -907,14 +907,14 @@ async function refreshEstList() {
   renderStudio(true);
   estSyncSave();
 }
-async function openEstudio(edit, mode) {
+async function openEstudio(edit, mode, remote) {
   if (estBusy) return; estBusy = true;
   const b = document.querySelector("#studio [data-est-go]"); const old = b ? b.innerHTML : "";
   if (b) { b.disabled = true; b.textContent = t("stLoading"); }
   try {
     const E = await loadEstudio();
     await E.open({
-      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, mode, currency, getToken: () => SB().idToken(),
+      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, mode, remote, currency, getToken: () => SB().idToken(),
       products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
       onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
       customVariant,
@@ -927,7 +927,7 @@ async function openEstudio(edit, mode) {
       },
       onClose: () => refreshEstList(),
     });
-  } catch (e) { toast(t("stLoadErr"), true); }
+  } catch (e) { toast(remote ? t("stRemoteErr") : t("stLoadErr"), true); }
   finally { estBusy = false; if (b) { b.disabled = false; b.innerHTML = old; } }
 }
 
@@ -978,6 +978,14 @@ const EST_IC = {
   renew: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L20 15"/><path d="M20 20v-5h-5"/></svg>',
 };
 /* Estado del enlace de cada hoja de Recientes: pagada (hay orden con su _dekalo_hoja), vence pronto (<24 h) o vencido. */
+const estCanOpen = (r) => r.editable || (r.remote && r.link && /^[a-z2-9]{10}$/.test(r.hoja || ""));
+function estOpenRow(id, mode) {
+  const r = (estList || []).find((x) => x.id === id); if (!r) return;
+  if (r.editable) return openEstudio(id, mode);
+  if (!estCanOpen(r)) return toast(t("stRemoteErr"), true);
+  toast(t("stFetching"));
+  return openEstudio(null, mode, { id: r.id, hoja: r.hoja, name: r.name, d: r.d, link: r.lkAll || r.link, linkExp: r.linkExp, msg: r.msg });
+}
 function estState(r, paidBy) {
   const ord = r.hoja && paidBy.get(r.hoja);
   if (ord) return { k: "paid", ord };
@@ -1027,18 +1035,18 @@ function renderStudio(fromList) {
        ${(() => { const st = estState(r, paidBy); return st.k === "paid" ? `<span class="tag ok">${t("stPaid")}</span>` : st.k === "soon" ? `<span class="tag wa">${t("stSoon")}</span>` : `<span class="tag">${t("stEy")}</span>`; })()}
        <div class="st-a">${(() => { const st = estState(r, paidBy);
          if (st.k === "paid") return `<button class="btn st-cp" data-est-paid="${esc(st.ord.name)}" title="${t("stSeeProd")}">${ICO.ok}<span>${t("stSeeProd")}</span></button>`;
-         if (st.k === "soon") return `<button class="btn st-cp" data-est-wa="${esc(((r.msg ? r.msg + " " : "") + r.link))}" title="${t("stResend")}">${EST_IC.wa}<span>${t("stResendS")}</span></button>`;
+         if (st.k === "soon") return `<button class="btn st-cp" data-est-wa="${esc(((r.msg ? r.msg + " " : "") + r.link))}" title="${t("stResend")}">${EST_IC.wa}<span>${t("stResendS")}</span></button>${estCanOpen(r) ? `<button class="btn icon" data-est-renew="${esc(r.id)}" title="${t("stRenew")}" aria-label="${t("stRenew")}">${EST_IC.renew}</button>` : ""}`;
          if (st.k === "exp" && r.editable) return `<button class="btn st-cp" data-est-renew="${esc(r.id)}" title="${t("stRenew")}">${EST_IC.renew}<span>${t("stRenew")}</span></button>`;
          if (st.k === "live") return `<button class="btn st-cp" data-est-link="${esc(r.link)}" title="${t("stCopyLink")}">${EST_IC.link}<span>${t("stCopyLink")}</span></button>`;
-         return ""; })()}${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button><button class="btn icon" data-est-dup="${esc(r.id)}" title="${t("stDup")}" aria-label="${t("stDup")}">${EST_IC.dup}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : ""}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
+         return ""; })()}${estCanOpen(r) ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button><button class="btn icon" data-est-dup="${esc(r.id)}" title="${t("stDup")}" aria-label="${t("stDup")}">${EST_IC.dup}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : ""}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
      </div>`).join("")}</div>` : `<div class="empty"><div class="empty-ic">${EST_IC.plus}</div><b>${t("stEmptyT")}</b>${t("stEmptyS")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-est-go>${t("stGo")}</button></div></div>`}
    ${other ? `<p class="mu" style="margin:10px 0 0">${t("stOther")} ${other}</p>` : ""}</div>`;
 }
 document.addEventListener("click", async (e) => {
   const go = e.target.closest("[data-est-go]"); if (go) { e.preventDefault(); openEstudio(); return; }
-  const ed = e.target.closest("[data-est-edit]"); if (ed) { e.preventDefault(); openEstudio(ed.dataset.estEdit); return; }
-  const du = e.target.closest("[data-est-dup]"); if (du) { e.preventDefault(); openEstudio(du.dataset.estDup, "copy"); return; }
-  const rn = e.target.closest("[data-est-renew]"); if (rn) { e.preventDefault(); openEstudio(rn.dataset.estRenew, "send"); return; }
+  const ed = e.target.closest("[data-est-edit]"); if (ed) { e.preventDefault(); estOpenRow(ed.dataset.estEdit); return; }
+  const du = e.target.closest("[data-est-dup]"); if (du) { e.preventDefault(); estOpenRow(du.dataset.estDup, "copy"); return; }
+  const rn = e.target.closest("[data-est-renew]"); if (rn) { e.preventDefault(); estOpenRow(rn.dataset.estRenew, "send"); return; }
   const wa = e.target.closest("[data-est-wa]"); if (wa) { e.preventDefault(); window.open("https://wa.me/?text=" + encodeURIComponent(wa.dataset.estWa), "_blank", "noopener"); return; }
   const pd = e.target.closest("[data-est-paid]"); if (pd) { e.preventDefault(); filter = "all"; query = pd.dataset.estPaid; setTab("prod"); renderOrders(false); return; }
   const lk = e.target.closest("[data-est-link]");
