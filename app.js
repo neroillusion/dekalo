@@ -522,7 +522,7 @@ function renderPlan() {
      <div class="pl-h"><b>${t("nm_" + p.key)}</b>${p.key === plan ? `<span class="tag ok">${t("current")}</span>` : p.best ? `<span class="tag dark">${t("best")}</span>` : ""}</div>
      <div class="pl-p">${p.m ? `<span class="big">$${p.m}</span>${t("month")}<div class="mu">$${p.y}${t("year")} · ${t("save2")}</div>` : `<span class="big">$0</span>${t("month")}<div class="mu">${t("payAsYouSell")}</div>`}</div>
      <div class="tag" style="margin-bottom:10px">${t("trial")}</div>
-     <ul>${p.feats.map((f) => `<li class="${f === "wm" || f === "fee" ? "neg" : ""}${f === "studio" ? " hot" : ""}">${t("f_" + f)}${f === "studio" ? ` <span class="nw">${t("isNew")}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+     <ul>${p.feats.map((f) => `<li class="${f === "wm" || f === "fee" ? "neg" : ""}${f === "studio" ? " hot" : ""}">${t("f_" + f)}${f === "studio" && estNewDate() ? ` <span class="nw">${t("isNew")}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
    <div class="row" style="margin-top:12px"><button class="btn pri" id="changePlan">${t("choose")}</button></div>`;
   $("changePlan").onclick = openPricing;
 }
@@ -565,12 +565,12 @@ let tab = (() => { const h = (location.hash || "").slice(1); if (focusOrder) ret
 function setTab(k) {
   if (!TABS.includes(k)) return; tab = k;
   try { sessionStorage.setItem("dekalo_tab", k); history.replaceState(null, "", location.pathname + location.search + "#" + k); } catch (e) {}
-  renderTabs(); if (k === "studio") renderStudio(); window.scrollTo({ top: 0 });
+  if (k === "studio") estMarkSeen(); renderTabs(); if (k === "studio") renderStudio(); window.scrollTo({ top: 0 });
 }
 function renderTabs() {
   const pend = sheets.filter(isPending).length;
   const lbl = { home: t("tabHome"), prod: t("tabProd"), studio: t("tabStudio"), plan: t("tabPlan"), help: t("tabHelp") };
-  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}${k === "studio" ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}${k === "studio" && estNew() ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
   document.querySelectorAll("[data-tab]").forEach((el) => el.classList.toggle("tab-on", el.dataset.tab === tab));
 }
 let filter = "todo", cursor = null, sheets = [], view = "grid", query = "", prod = {}, prodLoaded = false;
@@ -810,8 +810,14 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=1";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=2";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
+// «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
+const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
+const estNewDate = () => Date.now() < EST_NEW_END;
+function estSeen() { try { return LS.getItem("dekalo_est_seen_" + shopDomain()) === "1"; } catch (e) { return false; } }
+function estMarkSeen() { try { if (!estSeen()) { LS.setItem("dekalo_est_seen_" + shopDomain(), "1"); renderTabs(); } } catch (e) {} }
+const estNew = () => estNewDate() && !estSeen();
 function loadEstudio() {
   if (window.DekaloEstudio) return Promise.resolve(window.DekaloEstudio);
   return estLoad || (estLoad = new Promise((res, rej) => {
@@ -875,8 +881,9 @@ function estArt() {
 }
 function renderStudio(fromList) {
   const pr = $("stPromo");
-  if (pr) pr.innerHTML = `<div class="st-promo"><span class="st-pi">${EST_IC.plus}</span><div><b>${t("prT")} <span class="nw">${t("isNew")}</span></b><span>${t("prS")}</span></div><button class="btn pri" data-tab-go="studio">${t("prB")}</button></div>`;
+  if (pr) pr.innerHTML = !estNew() ? "" : `<div class="st-promo"><span class="st-pi">${EST_IC.plus}</span><div><b>${t("prT")} <span class="nw">${t("isNew")}</span></b><span>${t("prS")}</span></div><button class="btn pri" data-tab-go="studio">${t("prB")}</button></div>`;
   const el = $("studio"); if (!el) return;
+  if (tab === "studio") estMarkSeen();
   if (tab === "studio" && estList === null && !estFetch) { estFetch = true; refreshEstList(); }
   const mine = estMonth(), used = usedThisMonth(), lim = LIMITS[plan], unl = !isFinite(lim);
   const pct = unl ? 0 : Math.min(100, Math.round(used / Math.max(1, lim) * 100));
@@ -884,7 +891,7 @@ function renderStudio(fromList) {
   const other = mine.filter(([k]) => !ids.has(k.slice(4))).length;
   const list = estList || [];
   el.innerHTML = `<div class="st-hero">
-     <div class="st-copy"><div class="eyebrow">${t("stEy")} <span class="nw dark">${t("isNew")}</span></div>
+     <div class="st-copy"><div class="eyebrow">${t("stEy")}${estNewDate() ? ` <span class="nw dark">${t("isNew")}</span>` : ""}</div>
        <h1>${t("stT")}</h1><p>${t("stS")}</p>
        <div class="st-b"><span>${t("stB1")}</span><span>${t("stB2")}</span><span>${t("stB3")}</span></div>
        <button class="btn st-go" data-est-go>${EST_IC.plus}${t("stGo")}</button></div>
@@ -899,7 +906,7 @@ function renderStudio(fromList) {
        <div class="st-th" aria-hidden="true">${/^data:image\/png;base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
        <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}</span></div>
        <span class="tag">${t("stEy")}</span>
-       <div class="st-a">${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button>` : ""}<button class="btn icon pri" data-est-dl="${esc(r.id)}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</button><button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
+       <div class="st-a">${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : `<button class="btn icon pri" data-est-dl="${esc(r.id)}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</button>`}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
      </div>`).join("")}</div>` : `<div class="empty"><div class="empty-ic">${EST_IC.plus}</div><b>${t("stEmptyT")}</b>${t("stEmptyS")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-est-go>${t("stGo")}</button></div></div>`}
    ${other ? `<p class="mu" style="margin:10px 0 0">${t("stOther")} ${other}</p>` : ""}</div>`;
 }
