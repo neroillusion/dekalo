@@ -36,7 +36,7 @@ const L = {
     s2: "Pon el builder en tu tienda", s2t: "Abre el editor de temas con el bloque ya añadido. Solo dale Guardar.", s2b: "Abrir editor de temas",
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
-    ackOk: "Calidad aceptada por el cliente",
+    ackOk: "Calidad aceptada por el cliente", fromLink: "Desde enlace", stLinkSales: "Ventas por enlace (30 días)", stLinkN: "órdenes", stLinkN1: "orden",
     feeT: "Cargo de servicio", feeDefName: "Cargo de servicio", feeOffTxt: "Cobra un monto extra a tus clientes por usar el builder de gang sheets.", feeOnTxt: "Se añade al carrito:", feePerCart: "una vez por carrito", feePerSheet: "por cada hoja",
     feeSetup: "Configurar", feeChange: "Cambiar", feeHelp: "Escoge cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio y lo añade al carrito junto con la hoja, como una línea aparte. Tu cliente ve el cargo antes de pagar.",
     feeToggle: "Cobrar cargo de servicio", feeName: "Nombre que verá tu cliente", feeAmount: "Monto", feeMode: "Cobrar", feeModeCart: "Una vez por carrito", feeModeSheet: "Por cada hoja",
@@ -75,13 +75,14 @@ const L = {
     payAsYouSell: "Paga solo cuando vendes", nm_none: "Sin plan", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Escoge tu plan para empezar", noPlanS: "Todavía no tienes un plan activo. Escoge uno en Shopify: todos tienen 14 días gratis y puedes cancelar cuando quieras.", noPlanB: "Escoger plan",
     f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Recorte automático de bordes", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin la insignia «Hecho con Dekalo»", f_custom: "Tu logo y tus colores en el builder", f_ai: "Quitar fondo con IA, limpiar diseño y mejorar resolución", f_studio: "Estudio: monta hojas para tus propios pedidos, sin pagar", isNew: "Nuevo",
-    tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Sin carrito, sin pagar y sin códigos de descuento: bajas el PNG a 300 DPI al momento.",
+    tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Bajas el PNG a 300 DPI al momento, o le mandas un enlace a tu cliente para que pague la hoja en tu tienda.",
     stGo: "Montar hoja", stLoading: "Abriendo el estudio…", stMonth: "Del estudio este mes", stPlanUse: "Hojas del plan este mes", stUnl: "Ilimitadas", stRecent: "Recientes",
     stRecentS: "Se guardan en esta computadora o celular. Volver a bajar una hoja no cuenta otra vez.", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
     stEdit: "Editar", stDl: "Descargar", stDel: "Quitar de la lista", stDelQ2: "¿Quitar?", stHere: "en este aparato", stOther: "Hojas del estudio hechas en otro aparato este mes:",
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
-    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido",
+    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
+    q9: "¿Puedo mandarle la hoja a mi cliente para que la pague?", a9: "Sí. En el Estudio, al ponerle nombre a la hoja, toca «Enviar para que pague». Dekalo crea un enlace a tu tienda: tu cliente lo abre, ve la hoja montada en el builder y paga en tu checkout de siempre. La orden llega a Producción como cualquier otra. El enlace vence en 5 días y la hoja se borra sola. El tamaño tiene que ser uno de los que vendes en tu producto.",
     q8: "¿Puedo montar hojas para mis propios pedidos?", a8: "Sí. En la pestaña Estudio montas la hoja con el mismo builder de tus clientes y la descargas a 300 DPI sin pasar por el carrito. Cada hoja nueva cuenta una vez en el límite del mes de tu plan y queda guardada en Recientes en ese aparato.", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
     compare: "La competencia cobra 3% a 5% por pedido o más de $100 al mes. Dekalo: 0% de comisión y planes desde $12.99.",
@@ -98,7 +99,7 @@ const L = {
     s2: "Add the builder to your store", s2t: "Opens the theme editor with the block already added. Just click Save.", s2b: "Open theme editor",
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
-    ackOk: "Quality accepted by customer",
+    ackOk: "Quality accepted by customer", fromLink: "From link", stLinkSales: "Link sales (30 days)", stLinkN: "orders", stLinkN1: "order",
     feeT: "Service fee", feeDefName: "Service fee", feeOffTxt: "Charge your customers an extra amount for using the gang sheet builder.", feeOnTxt: "Added to the cart:", feePerCart: "once per cart", feePerSheet: "per sheet",
     feeSetup: "Set up", feeChange: "Change", feeHelp: "Choose how much to charge for using the builder. Dekalo creates a hidden product with that price and adds it to the cart with the sheet, as a separate line. Your customer sees the fee before paying.",
     feeToggle: "Charge a service fee", feeName: "Name your customer sees", feeAmount: "Amount", feeMode: "Charge", feeModeCart: "Once per cart", feeModeSheet: "Per sheet",
@@ -137,13 +138,14 @@ const L = {
     payAsYouSell: "Pay only when you sell", nm_none: "No plan", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Choose your plan to get started", noPlanS: "You don\u2019t have an active plan yet. Pick one in Shopify: every plan has a 14-day free trial and you can cancel anytime.", noPlanB: "Choose plan",
     f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "Automatic edge trimming", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No «Made with Dekalo» badge", f_custom: "Your logo and colors in the builder", f_ai: "AI background removal, clean-up and resolution boost", f_studio: "Studio: build sheets for your own orders, no checkout", isNew: "New",
-    tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. No cart, no checkout and no discount codes: download the 300 DPI PNG right away.",
+    tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. Download the 300 DPI PNG right away, or send your customer a link to pay for the sheet in your store.",
     stGo: "Build a sheet", stLoading: "Opening the studio…", stMonth: "From the studio this month", stPlanUse: "Plan sheets this month", stUnl: "Unlimited", stRecent: "Recent",
     stRecentS: "Saved on this computer or phone. Downloading a sheet again doesn\u2019t count twice.", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
     stEdit: "Edit", stDl: "Download", stDel: "Remove from list", stDelQ2: "Remove?", stHere: "on this device", stOther: "Studio sheets made on another device this month:",
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
-    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order",
+    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stLinkOk: "Payment link created. Saved in Recent.",
+    q9: "Can I send the sheet to my customer to pay?", a9: "Yes. In the Studio, when you name the sheet, tap «Send for payment». Dekalo creates a link to your store: your customer opens it, sees the sheet ready in the builder and pays at your usual checkout. The order arrives in Production like any other. The link expires in 5 days and the sheet is deleted automatically. The size must be one you sell in your product.",
     q8: "Can I build sheets for my own orders?", a8: "Yes. In the Studio tab you build the sheet with the same builder your customers use and download it at 300 DPI without going through the cart. Each new sheet counts once toward your plan\u2019s monthly limit and is saved in Recent on that device.", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
     compare: "Other apps charge 3% to 5% per order or over $100 a month. Dekalo: 0% fees and plans from $12.99.",
@@ -677,7 +679,7 @@ function thumbs(s) {
 function sheetCard(s, i) {
   const [w, h] = s.lay.s; const b = billed[s.li.id]; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${w}×${h} in</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
-   <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="tag ${st[0]}">${st[1]}</span></div>
+   <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="row" style="gap:6px">${s.files._dekalo_hoja ? `<span class="tag dark">${t("fromLink")}</span>` : ""}<span class="tag ${st[0]}">${st[1]}</span></span></div>
    <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}</div>
    ${s.files._calidad_aceptada ? `<div class="mu" title="${esc(s.files._calidad_aceptada)}">✓ ${t("ackOk")}</div>` : ""}
    ${thumbs(s)}
@@ -687,7 +689,7 @@ function sheetCard(s, i) {
 function sheetRow(s, i) {
   const [w, h] = s.lay.s; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="lrow ${pr ? "done" : ""}"><div class="lpv"><canvas id="pv${i}"></canvas></div>
-   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${w}×${h} in${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}</span></div>
+   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${w}×${h} in${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}${s.files._dekalo_hoja ? ` · <b>${t("fromLink")}</b>` : ""}</span></div>
    <span class="tag ${st[0]}">${st[1]}</span>
    <button class="btn pri" data-dl="${i}">${ICO.dl}<span class="hide-s">${t("download")}</span></button>
    <button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button>
@@ -800,7 +802,7 @@ document.addEventListener("click", (e) => {
   else if (k === "later") { if (b.tagName !== "A") e.preventDefault(); revSave({ later: Date.now() }); revMode = ""; renderReview(); }
 });
 function renderHelp() {
-  $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[8, 1, 2, 3, 4, 5, 6, 7].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
+  $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[8, 9, 1, 2, 3, 4, 5, 6, 7].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
    <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><div class="row"><a class="btn" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener">${t("contactB")}</a><button class="btn" data-rev="ask">★ ${t("revBtn")}</button></div></div></div>`;
 }
 function showErr(e) { $("banner").innerHTML = `<div class="banner err">${t("apiErr")} ${esc(e.message || e)}</div>`; }
@@ -810,7 +812,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=2";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=3";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
@@ -851,7 +853,9 @@ async function openEstudio(edit) {
   try {
     const E = await loadEstudio();
     await E.open({
-      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit,
+      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, currency, getToken: () => SB().idToken(),
+      products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
+      onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
       onBefore: async (info) => { const r = estCanDownload(info); if (!r.ok) toast(r.msg, true); return r; },
       onSaved: (r) => {
         const k = estKey(r.id);
@@ -868,6 +872,7 @@ const EST_IC = {
   edit: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
   dl: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 10 6 6 6-6"/><path d="M4 20h16"/></svg>',
   del: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  link: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
 };
 function estArt() {
@@ -890,29 +895,33 @@ function renderStudio(fromList) {
   const ids = new Set((estList || []).map((r) => r.id));
   const other = mine.filter(([k]) => !ids.has(k.slice(4))).length;
   const list = estList || [];
+  const lkSince = Date.now() - 30 * 864e5, lk = (typeof sheets !== "undefined" ? sheets : []).filter((x) => x.files && x.files._dekalo_hoja && +new Date(x.ord.createdAt) >= lkSince);
   el.innerHTML = `<div class="st-hero">
      <div class="st-copy"><div class="eyebrow">${t("stEy")}${estNewDate() ? ` <span class="nw dark">${t("isNew")}</span>` : ""}</div>
        <h1>${t("stT")}</h1><p>${t("stS")}</p>
-       <div class="st-b"><span>${t("stB1")}</span><span>${t("stB2")}</span><span>${t("stB3")}</span></div>
+       <div class="st-b"><span>${t("stB1")}</span><span>${t("stB2")}</span><span>${t("stB3")}</span><span>${t("stB4")}</span></div>
        <button class="btn st-go" data-est-go>${EST_IC.plus}${t("stGo")}</button></div>
      ${estArt()}
    </div>
    <div class="st-kpis">
      <div><span>${t("stMonth")}</span><b>${mine.length}</b></div>
+     <div><span>${t("stLinkSales")}</span><b>${money(lk.reduce((a, x) => a + x.total, 0))}</b><i>${lk.length} ${lk.length === 1 ? t("stLinkN1") : t("stLinkN")}</i></div>
      <div><span>${t("stPlanUse")}</span><b>${used}${unl ? "" : ` <em>/ ${lim}</em>`}</b>${unl ? `<i>${t("stUnl")}</i>` : `<div class="bar sm"><i style="width:${pct}%"></i></div>`}</div>
    </div>
    <div class="card st-rec"><div class="sec-h"><div><h2>${t("stRecent")}</h2><p class="sub">${t("stRecentS")}</p></div></div>
    ${estList === null ? `<div class="skel" style="height:56px"></div>` : list.length ? `<div class="st-list">${list.map((r) => `<div class="st-row">
        <div class="st-th" aria-hidden="true">${/^data:image\/png;base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
-       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}</span></div>
+       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${r.link ? ` · <em class="st-lk">${t("stLinkTag")} · ${t("stVence")} ${new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" })}</em>` : ""}</span></div>
        <span class="tag">${t("stEy")}</span>
-       <div class="st-a">${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : `<button class="btn icon pri" data-est-dl="${esc(r.id)}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</button>`}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
+       <div class="st-a">${r.link ? `<button class="btn st-cp" data-est-link="${esc(r.link)}" title="${t("stCopyLink")}">${EST_IC.link}<span>${t("stCopyLink")}</span></button>` : ""}${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : ""}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
      </div>`).join("")}</div>` : `<div class="empty"><div class="empty-ic">${EST_IC.plus}</div><b>${t("stEmptyT")}</b>${t("stEmptyS")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-est-go>${t("stGo")}</button></div></div>`}
    ${other ? `<p class="mu" style="margin:10px 0 0">${t("stOther")} ${other}</p>` : ""}</div>`;
 }
 document.addEventListener("click", async (e) => {
   const go = e.target.closest("[data-est-go]"); if (go) { e.preventDefault(); openEstudio(); return; }
   const ed = e.target.closest("[data-est-edit]"); if (ed) { e.preventDefault(); openEstudio(ed.dataset.estEdit); return; }
+  const lk = e.target.closest("[data-est-link]");
+  if (lk) { e.preventDefault(); const v = lk.dataset.estLink; const done = () => toast(t("stCopied")); try { await navigator.clipboard.writeText(v); done(); } catch (er) { const i = document.createElement("textarea"); i.value = v; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch (e2) {} i.remove(); done(); } return; }
   const dl = e.target.closest("[data-est-dl]");
   if (dl) { e.preventDefault(); try { const E = await loadEstudio(); if (!(await E.download(shopDomain(), dl.dataset.estDl))) toast(t("stNoFile"), true); } catch (er) { toast(t("stLoadErr"), true); } return; }
   const dd = e.target.closest("[data-est-del]");
