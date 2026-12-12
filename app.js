@@ -16,9 +16,9 @@ const PLANS_LIVE = true;
 // Dirección del puente de cobro por uso (App Events API). Vacío = solo se registra en el panel.
 const USAGE_ENDPOINT = "";
 const PLANS = [
-  { key: "free", m: 12.99, y: 129, feats: ["studio", "builder", "arrange", "dpi", "png", "sizesU", "bg", "text", "lim150", "nofee", "wm"] },
-  { key: "pro", m: 29.99, y: 299, best: true, feats: ["allBasic", "studio", "lim500", "nowm", "custom", "ai", "support"] },
-  { key: "taller", m: 59.99, y: 599, feats: ["all", "studio", "limU", "white", "batch", "priority"] },
+  { key: "free", m: 12.99, y: 129, feats: ["studio", "lib", "builder", "arrange", "dpi", "png", "sizesU", "bg", "text", "lim150", "nofee", "wm"] },
+  { key: "pro", m: 29.99, y: 299, best: true, feats: ["allBasic", "studio", "libP", "lim500", "nowm", "custom", "ai", "support"] },
+  { key: "taller", m: 59.99, y: 599, feats: ["all", "studio", "libM", "limU", "white", "batch", "priority"] },
 ];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -37,7 +37,7 @@ const L = {
     s3: "Pruébalo como cliente", s3t: "Arma una hoja de prueba y añádela al carrito.", s3b: "Ver producto en la tienda",
     selT: "Seleccionar", selHelp: "Marca uno o varios productos y conéctalos juntos. Usa «Revisar medidas» si a alguno le faltan medidas en las variantes.", seeSizes: "Ver medidas", fixSizes: "Revisar medidas", useN: "Usar estos {n} productos", clearSel: "Quitar selección", linkedN: "Builder conectado a {n} productos", pubOnlineMany: "Mostrar en la Tienda online los que todavía no están publicados ahí",
     ackOk: "Calidad aceptada por el cliente", fromLink: "Desde enlace", stLinkSales: "Ventas por enlace (30 días)", stLinkN: "órdenes", stLinkN1: "orden",
-    feeT: "Cargo de servicio", feeDefName: "Cargo de servicio", feeOffTxt: "Cobra un monto extra a tus clientes por usar el builder de gang sheets.", feeOnTxt: "Se añade al carrito:", feePerCart: "una vez por carrito", feePerSheet: "por cada hoja",
+    feeT: "Cargo de servicio", feeGuard: "Protege el cargo: si el cliente lo borra del carrito, Dekalo lo vuelve a poner. Actívalo una vez en tu tema y guarda.", feeGuardB: "Activar protección", feeDefName: "Cargo de servicio", feeOffTxt: "Cobra un monto extra a tus clientes por usar el builder de gang sheets.", feeOnTxt: "Se añade al carrito:", feePerCart: "una vez por carrito", feePerSheet: "por cada hoja",
     feeSetup: "Configurar", feeChange: "Cambiar", feeHelp: "Escoge cuánto cobrar por usar el builder. Dekalo crea un producto escondido con ese precio y lo añade al carrito junto con la hoja, como una línea aparte. Tu cliente ve el cargo antes de pagar.",
     feeToggle: "Cobrar cargo de servicio", feeName: "Nombre que verá tu cliente", feeAmount: "Monto", feeMode: "Cobrar", feeModeCart: "Una vez por carrito", feeModeSheet: "Por cada hoja",
     feeNote: "El producto del cargo no aparece en tu tienda, búsquedas ni colecciones. Puedes cambiar el monto o apagarlo cuando quieras.", feeSaveB: "Guardar cargo", saving: "Guardando…", feeBadAmt: "Escribe un monto mayor que 0.",
@@ -75,13 +75,15 @@ const L = {
     payAsYouSell: "Paga solo cuando vendes", nm_none: "Sin plan", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Escoge tu plan para empezar", noPlanS: "Todavía no tienes un plan activo. Escoge uno en Shopify: todos tienen 14 días gratis y puedes cancelar cuando quieras.", noPlanB: "Escoger plan",
     f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Recorte automático de bordes", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin la insignia «Hecho con Dekalo»", f_custom: "Tu logo y tus colores en el builder", f_ai: "Quitar fondo con IA, limpiar diseño y mejorar resolución", f_studio: "Estudio: monta hojas para tus propios pedidos, sin pagar", isNew: "Nuevo",
+    llT: "Hoja de largo libre", llS: "Tu cliente paga solo el largo que usa. Mientras más largo, más barato por pulgada (descuento por volumen).", llOn: "Activar", llEdit: "Cambiar precios", llFrom: "Desde", llBase: "Precio base", llEx: "Ejemplos:", llSee: "Ver en la tienda", llW: "Ancho (in)", llMin: "Largo mínimo (in)", llMax: "Largo máximo (in)", llStep: "Cada (in)", llRates: "Precio por pulgada de largo", llRatesS: "Pon tramos para dar mejor precio a las hojas largas. Deja vacío lo que no uses.", llMinP: "Precio mínimo de una hoja", llSizes: "tamaños", llMany: "Máximo 240 tamaños: sube el «Cada» o baja el largo máximo.", llCreate: "Crear producto", llUpdate: "Guardar precios", llSaving: "Guardando…", llSaved: "Listo: la hoja de largo libre ya está en tu tienda.", lbWs: "Ancho",
+    tabLib: "Biblioteca", lbEy: "Biblioteca", lbT: "Tus diseños para tus clientes", lbS: "Crea catálogos y sube tus diseños. Tus clientes los añaden a su hoja con un toque desde el builder, y tú también los tienes en tu Estudio.", lbDesigns: "diseños", lbCats: "catálogos", lbMore: "Más espacio con Pro y Master", lbNew: "Nuevo catálogo", lbNamePh: "Nombre del catálogo (ej. Equipos)", lbCreate: "Crear", lbEmptyT: "Crea tu primer catálogo", lbEmptyS: "Por ejemplo «Equipos», «Navidad» o «Logos de clientes».", lbUpload: "Subir diseños", lbUploading: "Subiendo", lbDelCat: "Borrar catálogo", lbDelCatQ: "¿Borrar todo el catálogo?", lbW: "Ancho al añadir", lbDel: "Quitar diseño", lbDropT: "Sube tus diseños aquí", lbDropS: "PNG transparente a 300 DPI es lo ideal. Puedes subir varios a la vez.", lbNote: "Sube solo diseños que tengas derecho a usar. Se guardan en tu Shopify como un producto en borrador «Dekalo · Biblioteca»: no lo borres.", lbLimC: "Llegaste al máximo de catálogos de tu plan.", lbLimD: "Llegaste al máximo de diseños de tu plan.", lbOnly: "Tu plan solo deja subir", lbType: "Sube imágenes PNG, JPG o WEBP.", lbBig: "El diseño es demasiado grande.", lbFail: "Shopify no pudo procesar la imagen.", lbAdded: "diseños añadidos a tu biblioteca", lbDesign: "Diseño", lbFull: "La biblioteca está llena. Quita algunos diseños.", f_lib: "Biblioteca: 2 catálogos y 30 diseños", f_libP: "Biblioteca: 10 catálogos y 300 diseños", f_libM: "Biblioteca: 30 catálogos y 600 diseños",
     tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Bajas el PNG a 300 DPI al momento, o le mandas un enlace a tu cliente para que pague la hoja en tu tienda.",
     stGo: "Montar hoja", stLoading: "Abriendo el estudio…", stMonth: "Del estudio este mes", stPlanUse: "Hojas del plan este mes", stUnl: "Ilimitadas", stRecent: "Recientes",
     stRecentS: "Se ven en todos tus aparatos. Con el enlace vivo puedes editarlas desde cualquiera; si venció, ábrela donde la montaste. Volver a bajarla no cuenta otra vez.", stElse: "hecha en otro aparato", stFetching: "Trayendo la hoja…", stRemoteErr: "No se pudo traer la hoja. Si el enlace venció, ábrela en el aparato donde la montaste.", stEmptyT: "Monta tu primera hoja", stEmptyS: "Ideal para pedidos de camisas, muestras o tu propia producción.",
     stEdit: "Editar", stDl: "Descargar", stDel: "Quitar de la lista", stDelQ2: "¿Quitar?", stHere: "en este aparato", stOther: "Hojas del estudio hechas en otro aparato este mes:",
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
-    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stPaid: "Pagada", stSeeProd: "Ver en Producción", stSoon: "Vence pronto", stResend: "Reenviar por WhatsApp", stResendS: "Reenviar", stExpired: "Enlace vencido", stRenew: "Renovar enlace", stDup: "Duplicar hoja", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
+    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stPaid: "Pagada", stPaidNew: "Hojas pagadas desde tus enlaces", stSeeProd: "Ver en Producción", stSoon: "Vence pronto", stResend: "Reenviar por WhatsApp", stResendS: "Reenviar", stExpired: "Enlace vencido", stRenew: "Renovar enlace", stDup: "Duplicar hoja", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
     q9: "¿Puedo mandarle la hoja a mi cliente para que la pague?", a9: "Sí. En el Estudio, al ponerle nombre a la hoja, toca «Enviar para que pague». Dekalo crea un enlace a tu tienda: tu cliente lo abre, ve la hoja montada en el builder y paga en tu checkout de siempre. La orden llega a Producción como cualquier otra. El enlace vence en 5 días y la hoja se borra sola. El tamaño tiene que ser uno de los que vendes en tu producto.",
     q8: "¿Puedo montar hojas para mis propios pedidos?", a8: "Sí. En la pestaña Estudio montas la hoja con el mismo builder de tus clientes y la descargas a 300 DPI sin pasar por el carrito. Cada hoja nueva cuenta una vez en el límite del mes de tu plan y queda guardada en Recientes en ese aparato.", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
@@ -100,7 +102,7 @@ const L = {
     s3: "Test it as a customer", s3t: "Build a test sheet and add it to the cart.", s3b: "View product in store",
     selT: "Select", selHelp: "Check one or more products and connect them together. Use «Review sizes» if any is missing sizes in its variants.", seeSizes: "See sizes", fixSizes: "Review sizes", useN: "Use these {n} products", clearSel: "Clear selection", linkedN: "Builder connected to {n} products", pubOnlineMany: "Show the ones not yet published in the Online Store",
     ackOk: "Quality accepted by customer", fromLink: "From link", stLinkSales: "Link sales (30 days)", stLinkN: "orders", stLinkN1: "order",
-    feeT: "Service fee", feeDefName: "Service fee", feeOffTxt: "Charge your customers an extra amount for using the gang sheet builder.", feeOnTxt: "Added to the cart:", feePerCart: "once per cart", feePerSheet: "per sheet",
+    feeT: "Service fee", feeGuard: "Protect the fee: if a customer removes it from the cart, Dekalo adds it back. Turn it on once in your theme and save.", feeGuardB: "Turn on protection", feeDefName: "Service fee", feeOffTxt: "Charge your customers an extra amount for using the gang sheet builder.", feeOnTxt: "Added to the cart:", feePerCart: "once per cart", feePerSheet: "per sheet",
     feeSetup: "Set up", feeChange: "Change", feeHelp: "Choose how much to charge for using the builder. Dekalo creates a hidden product with that price and adds it to the cart with the sheet, as a separate line. Your customer sees the fee before paying.",
     feeToggle: "Charge a service fee", feeName: "Name your customer sees", feeAmount: "Amount", feeMode: "Charge", feeModeCart: "Once per cart", feeModeSheet: "Per sheet",
     feeNote: "The fee product doesn't show in your store, search or collections. Change the amount or turn it off anytime.", feeSaveB: "Save fee", saving: "Saving…", feeBadAmt: "Enter an amount greater than 0.",
@@ -138,13 +140,15 @@ const L = {
     payAsYouSell: "Pay only when you sell", nm_none: "No plan", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Choose your plan to get started", noPlanS: "You don\u2019t have an active plan yet. Pick one in Shopify: every plan has a 14-day free trial and you can cancel anytime.", noPlanB: "Choose plan",
     f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "Automatic edge trimming", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No «Made with Dekalo» badge", f_custom: "Your logo and colors in the builder", f_ai: "AI background removal, clean-up and resolution boost", f_studio: "Studio: build sheets for your own orders, no checkout", isNew: "New",
+    llT: "Any-length sheet", llS: "Your customer pays only for the length they use. The longer the sheet, the cheaper per inch (volume discount).", llOn: "Turn on", llEdit: "Change prices", llFrom: "From", llBase: "Base price", llEx: "Examples:", llSee: "View in store", llW: "Width (in)", llMin: "Minimum length (in)", llMax: "Maximum length (in)", llStep: "Every (in)", llRates: "Price per inch of length", llRatesS: "Add tiers to give long sheets a better price. Leave unused rows empty.", llMinP: "Minimum sheet price", llSizes: "sizes", llMany: "Maximum 240 sizes: raise «Every» or lower the maximum length.", llCreate: "Create product", llUpdate: "Save prices", llSaving: "Saving…", llSaved: "Done: the any-length sheet is in your store.", lbWs: "Width",
+    tabLib: "Library", lbEy: "Library", lbT: "Your designs for your customers", lbS: "Create catalogs and upload your designs. Customers add them to their sheet with one tap in the builder, and you have them in your Studio too.", lbDesigns: "designs", lbCats: "catalogs", lbMore: "More room with Pro and Master", lbNew: "New catalog", lbNamePh: "Catalog name (e.g. Teams)", lbCreate: "Create", lbEmptyT: "Create your first catalog", lbEmptyS: "For example «Teams», «Christmas» or «Customer logos».", lbUpload: "Upload designs", lbUploading: "Uploading", lbDelCat: "Delete catalog", lbDelCatQ: "Delete the whole catalog?", lbW: "Width when added", lbDel: "Remove design", lbDropT: "Upload your designs here", lbDropS: "Transparent 300 DPI PNG is ideal. You can upload several at once.", lbNote: "Only upload designs you have the right to use. They're stored in your Shopify as a draft product «Dekalo · Library»: don't delete it.", lbLimC: "You reached your plan's catalog limit.", lbLimD: "You reached your plan's design limit.", lbOnly: "Your plan only allows uploading", lbType: "Upload PNG, JPG or WEBP images.", lbBig: "The design is too large.", lbFail: "Shopify couldn't process the image.", lbAdded: "designs added to your library", lbDesign: "Design", lbFull: "The library is full. Remove some designs.", f_lib: "Library: 2 catalogs and 30 designs", f_libP: "Library: 10 catalogs and 300 designs", f_libM: "Library: 30 catalogs and 600 designs",
     tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. Download the 300 DPI PNG right away, or send your customer a link to pay for the sheet in your store.",
     stGo: "Build a sheet", stLoading: "Opening the studio…", stMonth: "From the studio this month", stPlanUse: "Plan sheets this month", stUnl: "Unlimited", stRecent: "Recent",
     stRecentS: "Shown on all your devices. While the link is live you can edit from any of them; once it expires, open it where you built it. Downloading again doesn\u2019t count twice.", stElse: "made on another device", stFetching: "Getting the sheet…", stRemoteErr: "Couldn\u2019t get the sheet. If the link expired, open it on the device where you built it.", stEmptyT: "Build your first sheet", stEmptyS: "Great for shirt orders, samples or your own production.",
     stEdit: "Edit", stDl: "Download", stDel: "Remove from list", stDelQ2: "Remove?", stHere: "on this device", stOther: "Studio sheets made on another device this month:",
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
-    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stPaid: "Paid", stSeeProd: "View in Production", stSoon: "Expires soon", stResend: "Resend on WhatsApp", stResendS: "Resend", stExpired: "Link expired", stRenew: "Renew link", stDup: "Duplicate sheet", stLinkOk: "Payment link created. Saved in Recent.",
+    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stPaid: "Paid", stPaidNew: "Sheets paid from your links", stSeeProd: "View in Production", stSoon: "Expires soon", stResend: "Resend on WhatsApp", stResendS: "Resend", stExpired: "Link expired", stRenew: "Renew link", stDup: "Duplicate sheet", stLinkOk: "Payment link created. Saved in Recent.",
     q9: "Can I send the sheet to my customer to pay?", a9: "Yes. In the Studio, when you name the sheet, tap «Send for payment». Dekalo creates a link to your store: your customer opens it, sees the sheet ready in the builder and pays at your usual checkout. The order arrives in Production like any other. The link expires in 5 days and the sheet is deleted automatically. The size must be one you sell in your product.",
     q8: "Can I build sheets for my own orders?", a8: "Yes. In the Studio tab you build the sheet with the same builder your customers use and download it at 300 DPI without going through the cart. Each new sheet counts once toward your plan\u2019s monthly limit and is saved in Recent on that device.", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
@@ -345,7 +349,7 @@ let fee = { ...FEE_DEF }, feeLoaded = false, feeBusy = false, feeOpen = false;
 function feeBox() {
   if (!feeLoaded) return "";
   const nm = fee.name || t("feeDefName");
-  if (!feeOpen) return `<div class="feebox"><div class="fee-h"><div><b>${t("feeT")}</b><span>${fee.on ? `${t("feeOnTxt")} <strong>${esc(nm)} · ${money(fee.amount)}</strong> ${fee.mode === "sheet" ? t("feePerSheet") : t("feePerCart")}` : t("feeOffTxt")}</span></div><span class="row" style="flex:none">${fee.on ? `<span class="tag ok">${t("liveTag")}</span>` : ""}<button class="btn" id="feeEdit">${fee.on ? t("feeChange") : t("feeSetup")}</button></span></div></div>`;
+  if (!feeOpen) return `<div class="feebox"><div class="fee-h"><div><b>${t("feeT")}</b><span>${fee.on ? `${t("feeOnTxt")} <strong>${esc(nm)} · ${money(fee.amount)}</strong> ${fee.mode === "sheet" ? t("feePerSheet") : t("feePerCart")}` : t("feeOffTxt")}</span></div><span class="row" style="flex:none">${fee.on ? `<span class="tag ok">${t("liveTag")}</span>` : ""}<button class="btn" id="feeEdit">${fee.on ? t("feeChange") : t("feeSetup")}</button></span></div>${fee.on ? `<div class="fee-g"><span>🔒 ${t("feeGuard")}</span><button class="btn" data-fee-guard>${t("feeGuardB")}</button></div>` : ""}</div>`;
   return `<div class="feebox"><div class="fee-h"><div><b>${t("feeT")}</b><span>${t("feeHelp")}</span></div></div>
     <label class="chk"><input type="checkbox" id="feeOn" ${fee.on ? "checked" : ""}> ${t("feeToggle")}</label>
     <div class="fee-grid"><label>${t("feeName")}<input id="feeName" maxlength="60" value="${esc(nm)}"></label>
@@ -524,7 +528,7 @@ function renderPlan() {
      <div class="pl-h"><b>${t("nm_" + p.key)}</b>${p.key === plan ? `<span class="tag ok">${t("current")}</span>` : p.best ? `<span class="tag dark">${t("best")}</span>` : ""}</div>
      <div class="pl-p">${p.m ? `<span class="big">$${p.m}</span>${t("month")}<div class="mu">$${p.y}${t("year")} · ${t("save2")}</div>` : `<span class="big">$0</span>${t("month")}<div class="mu">${t("payAsYouSell")}</div>`}</div>
      <div class="tag" style="margin-bottom:10px">${t("trial")}</div>
-     <ul>${p.feats.map((f) => `<li class="${f === "wm" || f === "fee" ? "neg" : ""}${f === "studio" ? " hot" : ""}">${t("f_" + f)}${f === "studio" && estNewDate() ? ` <span class="nw">${t("isNew")}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
+     <ul>${p.feats.map((f) => `<li class="${f === "wm" || f === "fee" ? "neg" : ""}${f === "studio" || f.startsWith("lib") ? " hot" : ""}">${t("f_" + f)}${f === "studio" && estNewDate() ? ` <span class="nw">${t("isNew")}</span>` : ""}</li>`).join("")}</ul></div>`).join("")}</div>
    <div class="row" style="margin-top:12px"><button class="btn pri" id="changePlan">${t("choose")}</button></div>`;
   $("changePlan").onclick = openPricing;
 }
@@ -562,17 +566,22 @@ const ready = {};
 let focusOrder = null, focusLi = null, autoDone = false;
 try { const u = new URLSearchParams(location.search); focusOrder = u.get("order"); focusLi = u.get("li"); } catch (e) {}
 /* ---------- pestañas: Inicio, Producción, Planes, Ayuda ---------- */
-const TABS = ["home", "prod", "studio", "plan", "help"];
+const TABS = ["home", "prod", "studio", "lib", "plan", "help"];
 let tab = (() => { const h = (location.hash || "").slice(1); if (focusOrder) return "prod"; if (TABS.includes(h)) return h; try { const s = sessionStorage.getItem("dekalo_tab"); if (TABS.includes(s)) return s; } catch (e) {} return "home"; })();
 function setTab(k) {
   if (!TABS.includes(k)) return; tab = k;
   try { sessionStorage.setItem("dekalo_tab", k); history.replaceState(null, "", location.pathname + location.search + "#" + k); } catch (e) {}
-  if (k === "studio") estMarkSeen(); renderTabs(); if (k === "studio") renderStudio(); window.scrollTo({ top: 0 });
+  if (k === "studio") { estMarkSeen(); paidMark(); } renderTabs(); if (k === "studio") renderStudio(); if (k === "lib") renderLib(); window.scrollTo({ top: 0 });
 }
+/* Hojas pagadas desde un enlace del Estudio que la tienda todavía no ha visto (número en la pestaña Estudio). */
+function paidSeen() { try { const v = JSON.parse(LS.getItem("dekalo_paid_seen_" + shopDomain()) || "null"); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
+function paidIds() { const since = Date.now() - 30 * 864e5; return [...new Set(sheets.filter((x) => x.files && x.files._dekalo_hoja && +new Date(x.ord.createdAt) >= since).map((x) => x.files._dekalo_hoja))]; }
+function paidNew() { if (!cursor && !sheets.length) return 0; const seen = paidSeen(); if (seen === null) { paidMark(); return 0; } const s = new Set(seen); return paidIds().filter((h) => !s.has(h)).length; }
+function paidMark() { try { const ids = paidIds(), old = paidSeen() || []; LS.setItem("dekalo_paid_seen_" + shopDomain(), JSON.stringify([...new Set(old.concat(ids))].slice(-300))); } catch (e) {} }
 function renderTabs() {
-  const pend = sheets.filter(isPending).length;
-  const lbl = { home: t("tabHome"), prod: t("tabProd"), studio: t("tabStudio"), plan: t("tabPlan"), help: t("tabHelp") };
-  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}${k === "studio" && estNew() ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
+  const pend = sheets.filter(isPending).length, paid = tab === "studio" ? 0 : paidNew();
+  const lbl = { home: t("tabHome"), prod: t("tabProd"), studio: t("tabStudio"), lib: t("tabLib"), plan: t("tabPlan"), help: t("tabHelp") };
+  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}${k === "studio" && paid ? `<span class="cnt ok" title="${t("stPaidNew")}">${paid}</span>` : k === "studio" && estNew() ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
   document.querySelectorAll("[data-tab]").forEach((el) => el.classList.toggle("tab-on", el.dataset.tab === tab));
 }
 let filter = "todo", cursor = null, sheets = [], view = "grid", query = "", prod = {}, prodLoaded = false;
@@ -630,7 +639,7 @@ async function loadOrders(reset = true) {
     cursor = o.pageInfo.hasNextPage ? o.pageInfo.endCursor : null;
   } catch (e) { showErr(e); }
   renderOrders(false); renderWelcome(); renderSetup(); renderTabs(); autoFocus();
-  if (tab === "studio") renderStudio(true);
+  if (tab === "studio") { paidMark(); renderStudio(true); }
 }
 function autoFocus() {
   if (!focusOrder || autoDone) return;
@@ -912,12 +921,14 @@ async function openEstudio(edit, mode, remote) {
   const b = document.querySelector("#studio [data-est-go]"); const old = b ? b.innerHTML : "";
   if (b) { b.disabled = true; b.textContent = t("stLoading"); }
   try {
+    if (lib === null) { lib = false; await libLoad(); }
     const E = await loadEstudio();
     await E.open({
       shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, mode, remote, currency, getToken: () => SB().idToken(),
       products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
       onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
       customVariant,
+      library: libForBuilder(),
       onBefore: async (info) => { const r = estCanDownload(info); if (!r.ok) toast(r.msg, true); return r; },
       onSaved: (r) => {
         const k = estKey(r.id);
@@ -1057,10 +1068,206 @@ document.addEventListener("click", async (e) => {
   if (dd) { e.preventDefault(); if (!dd.classList.contains("arm")) { dd.classList.add("arm"); dd.innerHTML = t("stDelQ2"); setTimeout(() => { if (dd.isConnected) { dd.classList.remove("arm"); dd.innerHTML = EST_IC.del; } }, 3500); return; } const id = dd.dataset.estDel; if (estSync) { estSync.x = (estSync.x || []).filter((v) => v !== id).concat([id]).slice(-100); estSync.list = (estSync.list || []).filter((r) => r.id !== id); estSyncLast = ""; } try { const E = await loadEstudio(); await E.remove(shopDomain(), id); } catch (er) {} refreshEstList(); }
 });
 
+/* ---------- biblioteca de diseños por catálogos ----------
+   Cada catálogo es un producto en borrador «Dekalo · Biblioteca · …» (etiqueta dekalo-biblioteca) y sus diseños son las
+   imágenes de ese producto: se guardan gratis en el propio Shopify de la tienda, sin permisos nuevos.
+   La lista que ven el builder y el Estudio vive en el metafield de la instalación dekalo.library. */
+const LIB_TAG = "dekalo-biblioteca";
+const LIB_LIM = { none: { c: 2, d: 30 }, free: { c: 2, d: 30 }, pro: { c: 10, d: 300 }, taller: { c: 30, d: 600 } };
+let lib = null, libSel = 0, libBusy = false, libUp = null, libNewOpen = false;
+const libLim = () => LIB_LIM[plan] || LIB_LIM.free;
+const libCount = () => (lib ? lib.c.reduce((a, c) => a + c.d.length, 0) : 0);
+const libForBuilder = () => (lib ? lib.c.map((c) => ({ n: c.n, d: c.d.map((d) => ({ u: d.u, n: d.n, w: d.w || 0 })) })).filter((c) => c.d.length) : []);
+async function libLoad() {
+  try { const d = await gql(`query{currentAppInstallation{lib:metafield(namespace:"dekalo",key:"library"){value}}}`); const v = JSON.parse(d.currentAppInstallation.lib?.value || "{}") || {}; lib = { v: 1, c: Array.isArray(v.c) ? v.c : [] }; }
+  catch (e) { lib = lib || { v: 1, c: [] }; }
+  renderLib();
+}
+async function libSave() {
+  if (!instId) return false;
+  const value = JSON.stringify({ v: 1, c: lib.c });
+  if (value.length > 125000) { toast(t("lbFull"), true); return false; }
+  try { const r = await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`, { m: [{ ownerId: instId, namespace: "dekalo", key: "library", type: "json", value }] }); if (r.metafieldsSet.userErrors.length) throw new Error(r.metafieldsSet.userErrors[0].message); return true; }
+  catch (e) { showErr(e); return false; }
+}
+async function libNewCat(name) {
+  name = String(name || "").trim().slice(0, 40); if (!name) return;
+  if (lib.c.length >= libLim().c) return toast(t("lbLimC"), true);
+  libBusy = true; renderLib();
+  try {
+    const r = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id} userErrors{field message}}}`, { input: { title: `Dekalo · ${lang === "es" ? "Biblioteca" : "Library"} · ${name}`, status: "DRAFT", tags: [LIB_TAG], productType: "Dekalo", descriptionHtml: lang === "es" ? "<p>No borres este producto: guarda los diseños de tu biblioteca de Dekalo.</p>" : "<p>Don't delete this product: it stores your Dekalo library designs.</p>" } });
+    const e = r.productSet.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+    lib.c.push({ id: Date.now().toString(36), n: name, pid: r.productSet.product.id, d: [] }); libSel = lib.c.length - 1; libNewOpen = false;
+    await libSave();
+  } catch (e) { showErr(e); }
+  libBusy = false; renderLib();
+}
+/* Shopify guarda imágenes de producto de hasta 20 MB y 20 megapíxeles: si un diseño pasa de eso, se reduce un poco. */
+async function libFit(f) {
+  if (f.size <= 19.5 * 1048576 && f.type !== "image/webp") { try { const bm = await createImageBitmap(f); if (bm.width * bm.height <= 20e6) return { f, w: bm.width }; } catch (e) { return { f, w: 0 }; } }
+  const bm = await createImageBitmap(f); let k = Math.min(1, Math.sqrt(19.5e6 / (bm.width * bm.height)));
+  for (let i = 0; i < 6; i++) { const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+    const b = await new Promise((r) => c.toBlob(r, "image/png")); if (b && b.size <= 19.5 * 1048576) return { f: new File([b], f.name.replace(/\.\w+$/, "") + ".png", { type: "image/png" }), w: c.width }; k *= 0.85; }
+  throw new Error(t("lbBig"));
+}
+async function libUpload(files) {
+  const cat = lib.c[libSel]; if (!cat || libBusy) return;
+  files = [...files].filter((f) => /^image\/(png|jpeg|webp)$/.test(f.type)); if (!files.length) return toast(t("lbType"), true);
+  const room = libLim().d - libCount(); if (room <= 0) return toast(t("lbLimD"), true);
+  if (files.length > room) { toast(`${t("lbOnly")} ${room}`, true); files = files.slice(0, room); }
+  libBusy = true; let ok = 0;
+  for (let i = 0; i < files.length; i++) {
+    libUp = { i: i + 1, n: files.length }; renderLib();
+    try {
+      const { f, w: px } = await libFit(files[i]);
+      const st = await gql(`mutation($input:[StagedUploadInput!]!){stagedUploadsCreate(input:$input){stagedTargets{url resourceUrl parameters{name value}} userErrors{message}}}`, { input: [{ filename: f.name, mimeType: f.type, resource: "IMAGE", httpMethod: "POST", fileSize: String(f.size) }] });
+      const tg = st.stagedUploadsCreate.stagedTargets[0]; if (!tg) throw new Error((st.stagedUploadsCreate.userErrors[0] || {}).message || "upload");
+      const fd = new FormData(); tg.parameters.forEach((p) => fd.append(p.name, p.value)); fd.append("file", f);
+      const up = await fetch(tg.url, { method: "POST", body: fd }); if (!up.ok) throw new Error("upload " + up.status);
+      const tok = "dk" + Math.random().toString(36).slice(2, 10);
+      const r = await gql(`mutation($p:ProductUpdateInput!,$m:[CreateMediaInput!]){productUpdate(product:$p,media:$m){product{media(last:20){nodes{id alt}}} userErrors{message}}}`, { p: { id: cat.pid }, m: [{ originalSource: tg.resourceUrl, mediaContentType: "IMAGE", alt: tok }] });
+      if (r.productUpdate.userErrors.length) throw new Error(r.productUpdate.userErrors[0].message);
+      const med = (r.productUpdate.product.media.nodes || []).find((x) => x.alt === tok); if (!med) throw new Error("media");
+      let url = "";
+      for (let k = 0; k < 30 && !url; k++) { await new Promise((z) => setTimeout(z, k < 5 ? 800 : 1500)); const q = await gql(`query($id:ID!){node(id:$id){... on MediaImage{status image{url}}}}`, { id: med.id }); const n = q.node || {}; if (n.status === "FAILED") throw new Error(t("lbFail")); if (n.image && n.image.url) url = n.image.url; }
+      if (!url) throw new Error(t("lbFail"));
+      const name = files[i].name.replace(/\.\w+$/, "").replace(/[_-]+/g, " ").trim().slice(0, 40) || t("lbDesign");
+      cat.d.push({ m: numId(med.id), u: url, n: name, w: px ? Math.min(11, Math.round(px / 300 * 4) / 4) : 0 }); ok++;
+      await libSave();
+    } catch (e) { toast(`${files[i].name}: ${e.message || e}`, true); }
+  }
+  libBusy = false; libUp = null; renderLib(); if (ok) toast(`${ok} ${t("lbAdded")}`);
+}
+async function libDelDesign(ci, di) {
+  const cat = lib.c[ci], d = cat && cat.d[di]; if (!d) return;
+  cat.d.splice(di, 1); renderLib(); await libSave();
+  if (d.m) gql(`mutation($p:ID!,$m:[ID!]!){productDeleteMedia(productId:$p,mediaIds:$m){mediaUserErrors{message}}}`, { p: cat.pid, m: ["gid://shopify/MediaImage/" + d.m] }).catch(() => {});
+}
+async function libDelCat(ci) {
+  const cat = lib.c[ci]; if (!cat) return;
+  lib.c.splice(ci, 1); libSel = 0; renderLib(); await libSave();
+  if (cat.pid) gql(`mutation($i:ProductDeleteInput!){productDelete(input:$i){userErrors{message}}}`, { i: { id: cat.pid } }).catch(() => {});
+}
+const LB_IC = { up: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>', grid: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>' };
+function renderLib() {
+  const el = $("lib"); if (!el) return;
+  if (tab === "lib" && lib === null) { lib = false; libLoad(); }
+  if (!lib) { el.innerHTML = `<div class="card"><div class="skel" style="height:120px"></div></div>`; return; }
+  const L = libLim(), used = libCount(), cat = lib.c[libSel];
+  el.innerHTML = `<div class="card lb-hd"><div><div class="eyebrow">${t("lbEy")}</div><h2>${t("lbT")}</h2><p class="sub">${t("lbS")}</p></div>
+    <div class="lb-use"><b>${used}</b> / ${L.d} ${t("lbDesigns")} · ${lib.c.length} / ${L.c} ${t("lbCats")}${plan === "free" || plan === "none" ? `<a href="#" data-tab-go="plan">${t("lbMore")}</a>` : ""}</div></div>
+  <div class="card">
+    <div class="lb-cats">${lib.c.map((c, i) => `<button class="chip-b ${i === libSel ? "on" : ""}" data-lb-cat="${i}">${esc(c.n)} <em>${c.d.length}</em></button>`).join("")}
+      ${libNewOpen ? `<span class="lb-new"><input id="lbName" maxlength="40" placeholder="${t("lbNamePh")}"><button class="btn pri" data-lb-create ${libBusy ? "disabled" : ""}>${t("lbCreate")}</button><button class="btn ghost" data-lb-cancel>✕</button></span>` : `<button class="btn" data-lb-newcat ${lib.c.length >= L.c ? "disabled" : ""}>+ ${t("lbNew")}</button>`}</div>
+    ${!lib.c.length ? `<div class="empty"><div class="empty-ic">${LB_IC.grid}</div><b>${t("lbEmptyT")}</b>${t("lbEmptyS")}</div>` : `
+    <div class="lb-bar"><b>${esc(cat.n)}</b><span class="sp"></span>
+      <label class="btn pri ${libBusy || used >= L.d ? "dis" : ""}">${LB_IC.up} ${libUp ? `${t("lbUploading")} ${libUp.i}/${libUp.n}` : t("lbUpload")}<input type="file" id="lbFile" accept="image/png,image/jpeg,image/webp" multiple hidden ${libBusy || used >= L.d ? "disabled" : ""}></label>
+      <button class="btn ghost" data-lb-delcat="${libSel}">${t("lbDelCat")}</button></div>
+    ${cat.d.length ? `<div class="lb-grid">${cat.d.map((d, j) => `<div class="lb-it"><div class="lb-th"><img loading="lazy" src="${esc(d.u + (d.u.includes("?") ? "&" : "?") + "width=300")}" alt=""></div>
+      <input class="lb-n" data-lb-name="${j}" value="${esc(d.n)}" maxlength="40">
+      <label class="lb-w" title="${t("lbW")}"><span>${t("lbWs")}</span><input type="number" min="0" max="22" step="0.25" data-lb-w="${j}" value="${d.w || ""}" placeholder="auto"><span>in</span></label>
+      <button class="btn icon ghost lb-x" data-lb-del="${j}" title="${t("lbDel")}" aria-label="${t("lbDel")}">✕</button></div>`).join("")}</div>`
+      : `<div class="lb-drop" id="lbDrop">${LB_IC.up}<b>${t("lbDropT")}</b><span>${t("lbDropS")}</span></div>`}
+    <p class="mu lb-note">${t("lbNote")}</p>`}
+  </div>`;
+  const fi = $("lbFile"); if (fi) fi.onchange = (e) => { libUpload(e.target.files); e.target.value = ""; };
+  const nm = $("lbName"); if (nm) { nm.focus(); nm.onkeydown = (e) => { if (e.key === "Enter") libNewCat(nm.value); if (e.key === "Escape") { libNewOpen = false; renderLib(); } }; }
+  const dr = el.querySelector(".lb-grid,.lb-drop"); if (dr) { dr.ondragover = (e) => { e.preventDefault(); dr.classList.add("ov"); }; dr.ondragleave = () => dr.classList.remove("ov"); dr.ondrop = (e) => { e.preventDefault(); dr.classList.remove("ov"); libUpload(e.dataTransfer.files); }; }
+  const dz = $("lbDrop"); if (dz) dz.onclick = () => { const f = $("lbFile"); if (f) f.click(); };
+}
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-lb-cat]"); if (c) { libSel = +c.dataset.lbCat; renderLib(); return; }
+  if (e.target.closest("[data-lb-newcat]")) { libNewOpen = true; renderLib(); return; }
+  if (e.target.closest("[data-lb-cancel]")) { libNewOpen = false; renderLib(); return; }
+  if (e.target.closest("[data-lb-create]")) { libNewCat(($("lbName") || {}).value); return; }
+  const d = e.target.closest("[data-lb-del]");
+  if (d) { if (!d.classList.contains("arm")) { d.classList.add("arm"); d.textContent = t("stDelQ2"); setTimeout(() => { if (d.isConnected) { d.classList.remove("arm"); d.textContent = "✕"; } }, 3500); return; } libDelDesign(libSel, +d.dataset.lbDel); return; }
+  const dc = e.target.closest("[data-lb-delcat]");
+  if (dc) { if (!dc.classList.contains("arm")) { dc.classList.add("arm"); dc.textContent = t("lbDelCatQ"); setTimeout(() => { if (dc.isConnected) { dc.classList.remove("arm"); dc.textContent = t("lbDelCat"); } }, 3500); return; } libDelCat(+dc.dataset.lbDelcat); }
+});
+document.addEventListener("click", (e) => { if (e.target.closest("[data-fee-guard]")) goAdmin("themes/current/editor?context=apps&activateAppId=9699d3ab216cb40e3635e61f083fca30/fee-guard"); });
+document.addEventListener("change", (e) => {
+  const n = e.target.closest("[data-lb-name]"); if (n && lib && lib.c[libSel]) { const d = lib.c[libSel].d[+n.dataset.lbName]; if (d) { d.n = n.value.trim().slice(0, 40) || d.n; libSave(); } return; }
+  const w = e.target.closest("[data-lb-w]"); if (w && lib && lib.c[libSel]) { const d = lib.c[libSel].d[+w.dataset.lbW]; if (d) { const v = Math.round(parseFloat(w.value) * 4) / 4; d.w = v > 0 ? Math.min(22, v) : 0; libSave(); } }
+});
+
+/* ---------- hoja de largo libre con precio por tramos ----------
+   Producto «DTF Gang Sheet · Largo libre» (etiquetas dekalo + dekalo-largo) con un tamaño por cada largo (máx. 240):
+   precio = largo × precio por pulgada del tramo (más largo, más barato) y nunca menos del mínimo.
+   El builder escoge solo el largo justo donde cabe todo. La configuración vive en el metafield dekalo.largo. */
+let ll = null, llBusy = false, llOpen = false;
+const LL_DEF = { w: 22, min: 12, max: 120, step: 1, minP: 5, rates: [{ from: 0, r: 0.35 }, { from: 60, r: 0.3 }, { from: 120, r: 0.25 }] };
+function llPrice(c, L) { let r = c.rates[0].r; for (const t of c.rates) if (L >= t.from) r = t.r; return Math.max(c.minP || 0, Math.round(L * r * 100) / 100); }
+function llLengths(c) { const out = []; for (let L = c.min; L <= c.max + 1e-9 && out.length < 240; L += c.step) out.push(Math.round(L * 100) / 100); return out; }
+async function llLoad() {
+  try { const d = await gql(`query{currentAppInstallation{ll:metafield(namespace:"dekalo",key:"largo"){value}}}`); const v = JSON.parse(d.currentAppInstallation.ll?.value || "null"); ll = v && v.pid ? v : { off: true, ...LL_DEF }; }
+  catch (e) { ll = { off: true, ...LL_DEF }; }
+  renderLL();
+}
+function llRead() {
+  const n = (id, d) => { const v = parseFloat(String(($(id) || {}).value || "").replace(",", ".")); return isFinite(v) ? v : d; };
+  const c = { w: Math.min(60, Math.max(1, n("llW", 22))), min: Math.max(1, n("llMin", 12)), max: Math.min(600, n("llMax", 120)), step: Math.max(0.5, n("llStep", 1)), minP: Math.max(0, n("llMinP", 0)), rates: [] };
+  document.querySelectorAll("[data-ll-rate]").forEach((r) => { const from = parseFloat(r.querySelector("[data-ll-from]").value), rate = parseFloat(r.querySelector("[data-ll-r]").value); if (rate > 0) c.rates.push({ from: isFinite(from) ? Math.max(0, from) : 0, r: rate }); });
+  c.rates.sort((a, b) => a.from - b.from); if (!c.rates.length) c.rates = [{ from: 0, r: 0.35 }]; c.rates[0].from = 0;
+  if (c.max < c.min) c.max = c.min;
+  return c;
+}
+async function llSave() {
+  const c = llRead(), Ls = llLengths(c);
+  if (Ls.length > 240 || (c.max - c.min) / c.step + 1 > 240) return toast(t("llMany"), true);
+  if (!instId) return;
+  llBusy = true; renderLL();
+  try {
+    const opt = lang === "es" ? "Tamaño" : "Size", base = products.find((p) => !(p.tags || []).includes("dekalo-largo")) || products[0] || {};
+    const variants = Ls.map((L) => ({ optionValues: [{ optionName: opt, name: `${c.w} x ${L}` }], price: llPrice(c, L).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false, requiresShipping: true } }));
+    const input = { title: lang === "es" ? "DTF Gang Sheet · Largo libre" : "DTF Gang Sheet · Any length", status: "ACTIVE", productType: "DTF Gang Sheet", tags: [TAG, "dekalo-largo"], templateSuffix: base.templateSuffix || null,
+      productOptions: [{ name: opt, values: variants.map((v) => ({ name: v.optionValues[0].name })) }], variants };
+    if (ll && ll.pid) input.id = ll.pid;
+    else input.descriptionHtml = lang === "es" ? "<p>Arma tu hoja y paga solo el largo que usas.</p>" : "<p>Build your sheet and pay only for the length you use.</p>";
+    const r = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id handle onlineStoreUrl} userErrors{field message}}}`, { input });
+    const e = r.productSet.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
+    const pid = r.productSet.product.id; if (!ll || !ll.pid) await publishOnline(pid);
+    const cfg = { pid, handle: r.productSet.product.handle, url: r.productSet.product.onlineStoreUrl || "", ...c };
+    await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`, { m: [{ ownerId: instId, namespace: "dekalo", key: "largo", type: "json", value: JSON.stringify(cfg) }] });
+    ll = cfg; llOpen = false; toast(t("llSaved")); loadSetup();
+  } catch (e) { showErr(e); }
+  llBusy = false; renderLL();
+}
+function renderLL() {
+  const el = $("ll"); if (!el) return;
+  if (ll === null) { ll = false; llLoad(); }
+  if (!ll) { el.innerHTML = ""; return; }
+  const c = ll, ex = [c.min, Math.round((c.min + c.max) / 2), c.max].filter((v, i, a) => a.indexOf(v) === i);
+  const head = `<div class="sec-h"><div><h2>${t("llT")} ${estNewDate() ? `<span class="nw">${t("isNew")}</span>` : ""}</h2><p class="sub">${t("llS")}</p></div>${!llOpen ? `<button class="btn ${c.off ? "pri" : ""}" data-ll-edit>${c.off ? t("llOn") : t("llEdit")}</button>` : ""}</div>`;
+  if (!llOpen) {
+    el.innerHTML = head + (c.off ? "" : `<div class="ll-sum"><span>${c.w} in × ${c.min}–${c.max} in</span>${c.rates.map((r, i) => `<span>${i ? `${t("llFrom")} ${r.from} in: ` : ""}${money(r.r)}/in</span>`).join("")}<span>${t("llEx")} ${ex.map((L) => `${L} in = ${money(llPrice(c, L))}`).join(" · ")}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${t("llSee")}</a>` : ""}</div>`);
+    return;
+  }
+  el.innerHTML = head + `<div class="ll-form">
+    <div class="g4"><label class="fld2"><span>${t("llW")}</span><input id="llW" type="number" min="1" max="60" step="0.5" value="${c.w}"></label>
+    <label class="fld2"><span>${t("llMin")}</span><input id="llMin" type="number" min="1" step="1" value="${c.min}"></label>
+    <label class="fld2"><span>${t("llMax")}</span><input id="llMax" type="number" min="1" max="600" step="1" value="${c.max}"></label>
+    <label class="fld2"><span>${t("llStep")}</span><input id="llStep" type="number" min="0.5" step="0.5" value="${c.step}"></label></div>
+    <h3>${t("llRates")}</h3><p class="mu" style="margin:0 0 8px;font-size:13px">${t("llRatesS")}</p>
+    ${c.rates.concat(c.rates.length < 4 ? [{ from: "", r: "" }] : []).map((r, i) => `<div class="ll-rate" data-ll-rate><span>${i ? t("llFrom") : t("llBase")}</span><input data-ll-from type="number" min="0" step="1" value="${i ? r.from : 0}" ${i ? "" : "disabled"} placeholder="in"><span>in →</span><input data-ll-r type="number" min="0" step="0.01" value="${r.r}" placeholder="0.30"><span>/in</span></div>`).join("")}
+    <label class="fld2" style="max-width:220px;margin-top:8px"><span>${t("llMinP")}</span><input id="llMinP" type="number" min="0" step="0.5" value="${c.minP || 0}"></label>
+    <div class="ll-prev" id="llPrev"></div>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-ll-cancel>${t("cancel") || "Cancelar"}</button><button class="btn pri" data-ll-save ${llBusy ? "disabled" : ""}>${llBusy ? t("llSaving") : c.off ? t("llCreate") : t("llUpdate")}</button></div></div>`;
+  llPrev();
+}
+function llPrev() { const el = $("llPrev"); if (!el) return; const c = llRead(), Ls = llLengths(c); const ex = [c.min, 24, 60, 120, c.max].filter((L) => L >= c.min && L <= c.max).filter((v, i, a) => a.indexOf(v) === i);
+  el.innerHTML = `${Ls.length} ${t("llSizes")}${Ls.length >= 240 ? ` · ${t("llMany")}` : ""}<br>${ex.map((L) => `<b>${c.w} × ${L}</b> ${money(llPrice(c, L))}`).join(" · ")}`; }
+document.addEventListener("click", (e) => {
+  if (e.target.closest("[data-ll-edit]")) { llOpen = true; renderLL(); return; }
+  if (e.target.closest("[data-ll-cancel]")) { llOpen = false; renderLL(); return; }
+  if (e.target.closest("[data-ll-save]")) { llSave(); }
+});
+document.addEventListener("input", (e) => { if (e.target.closest("#ll .ll-form")) llPrev(); });
+
 /* ---------- inicio ---------- */
-function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); renderTabs(); renderStudio(); }
+function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); renderTabs(); renderStudio(); renderLib(); renderLL(); }
 $("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; try { LS.setItem("dekalo_lang", lang); } catch (e) {} renderAll(); };
-renderHelp(); renderWelcome(); renderTabs(); renderStudio(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
+renderHelp(); renderWelcome(); renderTabs(); renderStudio(); renderLib(); renderLL(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
 loadPlan(); loadSetup(); loadOrders();
 
 /* ---------- sesión verificada (session token -> backend) ---------- */
