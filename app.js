@@ -81,7 +81,7 @@ const L = {
     stEdit: "Editar", stDl: "Descargar", stDel: "Quitar de la lista", stDelQ2: "¿Quitar?", stHere: "en este aparato", stOther: "Hojas del estudio hechas en otro aparato este mes:",
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
-    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
+    stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stPaid: "Pagada", stSeeProd: "Ver en Producción", stSoon: "Vence pronto", stResend: "Reenviar por WhatsApp", stResendS: "Reenviar", stExpired: "Enlace vencido", stRenew: "Renovar enlace", stDup: "Duplicar hoja", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
     q9: "¿Puedo mandarle la hoja a mi cliente para que la pague?", a9: "Sí. En el Estudio, al ponerle nombre a la hoja, toca «Enviar para que pague». Dekalo crea un enlace a tu tienda: tu cliente lo abre, ve la hoja montada en el builder y paga en tu checkout de siempre. La orden llega a Producción como cualquier otra. El enlace vence en 5 días y la hoja se borra sola. El tamaño tiene que ser uno de los que vendes en tu producto.",
     q8: "¿Puedo montar hojas para mis propios pedidos?", a8: "Sí. En la pestaña Estudio montas la hoja con el mismo builder de tus clientes y la descargas a 300 DPI sin pasar por el carrito. Cada hoja nueva cuenta una vez en el límite del mes de tu plan y queda guardada en Recientes en ese aparato.", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
@@ -144,7 +144,7 @@ const L = {
     stEdit: "Edit", stDl: "Download", stDel: "Remove from list", stDelQ2: "Remove?", stHere: "on this device", stOther: "Studio sheets made on another device this month:",
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
-    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stLinkOk: "Payment link created. Saved in Recent.",
+    stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stPaid: "Paid", stSeeProd: "View in Production", stSoon: "Expires soon", stResend: "Resend on WhatsApp", stResendS: "Resend", stExpired: "Link expired", stRenew: "Renew link", stDup: "Duplicate sheet", stLinkOk: "Payment link created. Saved in Recent.",
     q9: "Can I send the sheet to my customer to pay?", a9: "Yes. In the Studio, when you name the sheet, tap «Send for payment». Dekalo creates a link to your store: your customer opens it, sees the sheet ready in the builder and pays at your usual checkout. The order arrives in Production like any other. The link expires in 5 days and the sheet is deleted automatically. The size must be one you sell in your product.",
     q8: "Can I build sheets for my own orders?", a8: "Yes. In the Studio tab you build the sheet with the same builder your customers use and download it at 300 DPI without going through the cart. Each new sheet counts once toward your plan\u2019s monthly limit and is saved in Recent on that device.", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
@@ -626,6 +626,7 @@ async function loadOrders(reset = true) {
     cursor = o.pageInfo.hasNextPage ? o.pageInfo.endCursor : null;
   } catch (e) { showErr(e); }
   renderOrders(false); renderWelcome(); renderSetup(); renderTabs(); autoFocus();
+  if (tab === "studio") renderStudio(true);
 }
 function autoFocus() {
   if (!focusOrder || autoDone) return;
@@ -812,7 +813,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=4";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=5";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
@@ -846,14 +847,14 @@ async function refreshEstList() {
   try { const E = await loadEstudio(); estList = await E.list(shopDomain()); } catch (e) { estList = estList || []; }
   renderStudio(true);
 }
-async function openEstudio(edit) {
+async function openEstudio(edit, mode) {
   if (estBusy) return; estBusy = true;
   const b = document.querySelector("#studio [data-est-go]"); const old = b ? b.innerHTML : "";
   if (b) { b.disabled = true; b.textContent = t("stLoading"); }
   try {
     const E = await loadEstudio();
     await E.open({
-      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, currency, getToken: () => SB().idToken(),
+      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, mode, currency, getToken: () => SB().idToken(),
       products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
       onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
       customVariant,
@@ -912,7 +913,18 @@ const EST_IC = {
   del: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   link: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   plus: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  dup: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.9L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>',
+  renew: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.9 3.5L20 15"/><path d="M20 20v-5h-5"/></svg>',
 };
+/* Estado del enlace de cada hoja de Recientes: pagada (hay orden con su _dekalo_hoja), vence pronto (<24 h) o vencido. */
+function estState(r, paidBy) {
+  const ord = r.hoja && paidBy.get(r.hoja);
+  if (ord) return { k: "paid", ord };
+  if (r.link && r.linkExp - Date.now() < 864e5) return { k: "soon" };
+  if (r.sent && !r.link) return { k: "exp" };
+  return { k: r.link ? "live" : "" };
+}
 function estArt() {
   // Mini hoja de muestra: diseños acomodados en una tira de film.
   return `<div class="st-art" aria-hidden="true"><div class="st-film">
@@ -933,6 +945,7 @@ function renderStudio(fromList) {
   const ids = new Set((estList || []).map((r) => r.id));
   const other = mine.filter(([k]) => !ids.has(k.slice(4))).length;
   const list = estList || [];
+  const paidBy = new Map(); (typeof sheets !== "undefined" ? sheets : []).forEach((x) => { const h = x.files && x.files._dekalo_hoja; if (h && !paidBy.has(h)) paidBy.set(h, x.ord); });
   const lkSince = Date.now() - 30 * 864e5, lk = (typeof sheets !== "undefined" ? sheets : []).filter((x) => x.files && x.files._dekalo_hoja && +new Date(x.ord.createdAt) >= lkSince);
   el.innerHTML = `<div class="st-hero">
      <div class="st-copy"><div class="eyebrow">${t("stEy")}${estNewDate() ? ` <span class="nw dark">${t("isNew")}</span>` : ""}</div>
@@ -949,15 +962,25 @@ function renderStudio(fromList) {
    <div class="card st-rec"><div class="sec-h"><div><h2>${t("stRecent")}</h2><p class="sub">${t("stRecentS")}</p></div></div>
    ${estList === null ? `<div class="skel" style="height:56px"></div>` : list.length ? `<div class="st-list">${list.map((r) => `<div class="st-row">
        <div class="st-th" aria-hidden="true">${/^data:image\/png;base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
-       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${r.link ? ` · <em class="st-lk">${t("stLinkTag")} · ${t("stVence")} ${new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" })}</em>` : ""}</span></div>
-       <span class="tag">${t("stEy")}</span>
-       <div class="st-a">${r.link ? `<button class="btn st-cp" data-est-link="${esc(r.link)}" title="${t("stCopyLink")}">${EST_IC.link}<span>${t("stCopyLink")}</span></button>` : ""}${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : ""}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
+       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${(() => { const st = estState(r, paidBy), dt = new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" });
+         return st.k === "paid" ? ` · <em class="st-st ok">✓ ${t("stPaid")} · ${esc(st.ord.name)}</em>` : st.k === "soon" ? ` · <em class="st-st wa">${t("stSoon")} · ${dt}</em>` : st.k === "exp" ? ` · <em class="st-st">${t("stExpired")}</em>` : st.k === "live" ? ` · <em class="st-lk">${t("stLinkTag")} · ${t("stVence")} ${dt}</em>` : ""; })()}</span></div>
+       ${(() => { const st = estState(r, paidBy); return st.k === "paid" ? `<span class="tag ok">${t("stPaid")}</span>` : st.k === "soon" ? `<span class="tag wa">${t("stSoon")}</span>` : `<span class="tag">${t("stEy")}</span>`; })()}
+       <div class="st-a">${(() => { const st = estState(r, paidBy);
+         if (st.k === "paid") return `<button class="btn st-cp" data-est-paid="${esc(st.ord.name)}" title="${t("stSeeProd")}">${ICO.ok}<span>${t("stSeeProd")}</span></button>`;
+         if (st.k === "soon") return `<button class="btn st-cp" data-est-wa="${esc(((r.msg ? r.msg + " " : "") + r.link))}" title="${t("stResend")}">${EST_IC.wa}<span>${t("stResendS")}</span></button>`;
+         if (st.k === "exp" && r.editable) return `<button class="btn st-cp" data-est-renew="${esc(r.id)}" title="${t("stRenew")}">${EST_IC.renew}<span>${t("stRenew")}</span></button>`;
+         if (st.k === "live") return `<button class="btn st-cp" data-est-link="${esc(r.link)}" title="${t("stCopyLink")}">${EST_IC.link}<span>${t("stCopyLink")}</span></button>`;
+         return ""; })()}${r.editable ? `<button class="btn icon" data-est-edit="${esc(r.id)}" title="${t("stEdit")}" aria-label="${t("stEdit")}">${EST_IC.edit}</button><button class="btn icon" data-est-dup="${esc(r.id)}" title="${t("stDup")}" aria-label="${t("stDup")}">${EST_IC.dup}</button>` : ""}${/^blob:/.test(r.url || "") ? `<a class="btn icon pri" href="${esc(r.url)}" download="${esc(r.file || "hoja_300dpi.png")}" title="${t("stDl")}" aria-label="${t("stDl")}">${EST_IC.dl}</a>` : ""}<button class="btn icon ghost" data-est-del="${esc(r.id)}" title="${t("stDel")}" aria-label="${t("stDel")}">${EST_IC.del}</button></div>
      </div>`).join("")}</div>` : `<div class="empty"><div class="empty-ic">${EST_IC.plus}</div><b>${t("stEmptyT")}</b>${t("stEmptyS")}<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-est-go>${t("stGo")}</button></div></div>`}
    ${other ? `<p class="mu" style="margin:10px 0 0">${t("stOther")} ${other}</p>` : ""}</div>`;
 }
 document.addEventListener("click", async (e) => {
   const go = e.target.closest("[data-est-go]"); if (go) { e.preventDefault(); openEstudio(); return; }
   const ed = e.target.closest("[data-est-edit]"); if (ed) { e.preventDefault(); openEstudio(ed.dataset.estEdit); return; }
+  const du = e.target.closest("[data-est-dup]"); if (du) { e.preventDefault(); openEstudio(du.dataset.estDup, "copy"); return; }
+  const rn = e.target.closest("[data-est-renew]"); if (rn) { e.preventDefault(); openEstudio(rn.dataset.estRenew, "send"); return; }
+  const wa = e.target.closest("[data-est-wa]"); if (wa) { e.preventDefault(); window.open("https://wa.me/?text=" + encodeURIComponent(wa.dataset.estWa), "_blank", "noopener"); return; }
+  const pd = e.target.closest("[data-est-paid]"); if (pd) { e.preventDefault(); filter = "all"; query = pd.dataset.estPaid; setTab("prod"); renderOrders(false); return; }
   const lk = e.target.closest("[data-est-link]");
   if (lk) { e.preventDefault(); const v = lk.dataset.estLink; const done = () => toast(t("stCopied")); try { await navigator.clipboard.writeText(v); done(); } catch (er) { const i = document.createElement("textarea"); i.value = v; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); } catch (e2) {} i.remove(); done(); } return; }
   const dl = e.target.closest("[data-est-dl]");
