@@ -180,6 +180,12 @@ const money = (v, cur) => { try { return new Intl.NumberFormat(lang === "es" ? "
 const DEF_SIZES = [{ w: 22, h: 12, p: 7 }, { w: 22, h: 24, p: 12 }, { w: 22, h: 36, p: 17 }, { w: 22, h: 48, p: 22 }, { w: 22, h: 60, p: 27 }, { w: 22, h: 120, p: 50 }];
 let sizes = DEF_SIZES.map((s) => ({ ...s }));
 let product = null, currency = "USD", shopName = "", ownerName = "", themeDone = false;
+// Carga estable (CLS): hasta que respondan las consultas de inicio no se enseñan las secciones; luego entran todas juntas.
+let booting = true;
+function bootDone() {
+  if (!booting) return; booting = false;
+  renderWelcome(); renderTabs(); document.body.classList.remove("boot", "js");
+}
 let plan = "none", instId = null, billed = {}, subActive = false;
 
 /* ---------- bienvenida ---------- */
@@ -191,6 +197,7 @@ function proFreeLeft() { return Math.max(0, PRO_FREE_ORDERS - (billed._proFree |
 function usedThisMonth() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(typeof prod === "object" ? prod : {}).filter((e) => (e.d || 0) >= +m).length; }
 function monthFee() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0); return Object.values(billed).filter((b) => b.t >= +m).reduce((a, b) => a + b.f, 0); }
 function renderWelcome() {
+  if (booting && $("welcome").firstChild) return; // se vuelve a dibujar una sola vez, con todos los datos
   try { renderReview(); } catch (e) {}
   try { if (tab === "studio") renderStudio(true); } catch (e) {}
   const done = stepsDone(), pct = Math.round(done / 3 * 100);
@@ -581,7 +588,7 @@ function paidMark() { try { const ids = paidIds(), old = paidSeen() || []; LS.se
 function renderTabs() {
   const pend = sheets.filter(isPending).length, paid = tab === "studio" ? 0 : paidNew();
   const lbl = { home: t("tabHome"), prod: t("tabProd"), studio: t("tabStudio"), lib: t("tabLib"), plan: t("tabPlan"), help: t("tabHelp") };
-  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" && pend ? `<span class="cnt">${pend}</span>` : ""}${k === "studio" && paid ? `<span class="cnt ok" title="${t("stPaidNew")}">${paid}</span>` : k === "studio" && estNew() ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
+  $("tabs").innerHTML = TABS.map((k) => `<button role="tab" data-tab-go="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${lbl[k]}${k === "prod" ? `<span class="cnt${pend ? "" : " hold"}"${pend ? "" : " aria-hidden=\"true\""}>${pend}</span>` : ""}${k === "studio" && paid ? `<span class="cnt ok" title="${t("stPaidNew")}">${paid}</span>` : k === "studio" && estNew() ? `<span class="nw">${t("isNew")}</span>` : ""}</button>`).join("");
   document.querySelectorAll("[data-tab]").forEach((el) => el.classList.toggle("tab-on", el.dataset.tab === tab));
 }
 let filter = "todo", cursor = null, sheets = [], view = "grid", query = "", prod = {}, prodLoaded = false;
@@ -1195,7 +1202,7 @@ document.addEventListener("change", (e) => {
    Producto «DTF Gang Sheet · Largo libre» (etiquetas dekalo + dekalo-largo) con un tamaño por cada largo (máx. 240):
    precio = largo × precio por pulgada del tramo (más largo, más barato) y nunca menos del mínimo.
    El builder escoge solo el largo justo donde cabe todo. La configuración vive en el metafield dekalo.largo. */
-let ll = null, llBusy = false, llOpen = false;
+let llReady = null, ll = null, llBusy = false, llOpen = false;
 const LL_DEF = { w: 22, min: 12, max: 120, step: 1, minP: 5, rates: [{ from: 0, r: 0.35 }, { from: 60, r: 0.3 }, { from: 120, r: 0.25 }] };
 function llPrice(c, L) { let r = c.rates[0].r; for (const t of c.rates) if (L >= t.from) r = t.r; return Math.max(c.minP || 0, Math.round(L * r * 100) / 100); }
 function llLengths(c) { const out = []; for (let L = c.min; L <= c.max + 1e-9 && out.length < 240; L += c.step) out.push(Math.round(L * 100) / 100); return out; }
@@ -1235,7 +1242,7 @@ async function llSave() {
 }
 function renderLL() {
   const el = $("ll"); if (!el) return;
-  if (ll === null) { ll = false; llLoad(); }
+  if (ll === null) { ll = false; llReady = llLoad(); }
   if (!ll) { el.innerHTML = ""; return; }
   const c = ll, ex = [c.min, Math.round((c.min + c.max) / 2), c.max].filter((v, i, a) => a.indexOf(v) === i);
   const head = `<div class="sec-h"><div><h2>${t("llT")} ${estNewDate() ? `<span class="nw">${t("isNew")}</span>` : ""}</h2><p class="sub">${t("llS")}</p></div>${!llOpen ? `<button class="btn ${c.off ? "pri" : ""}" data-ll-edit>${c.off ? t("llOn") : t("llEdit")}</button>` : ""}</div>`;
@@ -1267,8 +1274,9 @@ document.addEventListener("input", (e) => { if (e.target.closest("#ll .ll-form")
 /* ---------- inicio ---------- */
 function renderAll() { $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang; renderWelcome(); renderPlan(); renderNoPlan(); renderSetup(); renderOrders(false); renderHelp(); renderTabs(); renderStudio(); renderLib(); renderLL(); }
 $("langBtn").onclick = () => { lang = lang === "es" ? "en" : "es"; try { LS.setItem("dekalo_lang", lang); } catch (e) {} renderAll(); };
-renderHelp(); renderWelcome(); renderTabs(); renderStudio(); renderLib(); renderLL(); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
-loadPlan(); loadSetup(); loadOrders();
+renderHelp(); renderWelcome(); renderTabs(); renderStudio(); renderLib(); renderLL(); document.body.classList.add("js"); $("tagline").textContent = t("tagline"); $("langBtn").textContent = lang === "es" ? "EN" : "ES"; document.documentElement.lang = lang;
+Promise.allSettled([loadPlan(), loadSetup(), loadOrders(), llReady]).then(bootDone);
+setTimeout(bootDone, 4000); // si una consulta se tarda, se enseña lo que haya
 
 /* ---------- sesión verificada (session token -> backend) ---------- */
 const BACKEND = "https://dekalo.divine-dust-049c.workers.dev";
