@@ -84,6 +84,7 @@ const L = {
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
     stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stPaid: "Pagada", stPaidNew: "Hojas pagadas desde tus enlaces", stSeeProd: "Ver en Producción", stSoon: "Vence pronto", stResend: "Reenviar por WhatsApp", stResendS: "Reenviar", stExpired: "Enlace vencido", stRenew: "Renovar enlace", stDup: "Duplicar hoja", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
+    q10: "¿Puedo usar centímetros en vez de pulgadas?", a10: "Sí. En el editor de temas toca el bloque Dekalo Gang Sheet, busca «Unidad que ve el cliente», escoge Centímetros (cm) y guarda. El builder abre en cm y el cliente puede cambiar entre in y cm. En el Estudio usa el botón in / cm. Sigue nombrando los tamaños de tu producto en pulgadas: Dekalo los convierte solo.",
     q9: "¿Puedo mandarle la hoja a mi cliente para que la pague?", a9: "Sí. En el Estudio, al ponerle nombre a la hoja, toca «Enviar para que pague». Dekalo crea un enlace a tu tienda: tu cliente lo abre, ve la hoja montada en el builder y paga en tu checkout de siempre. La orden llega a Producción como cualquier otra. El enlace vence en 5 días y la hoja se borra sola. El tamaño tiene que ser uno de los que vendes en tu producto.",
     q8: "¿Puedo montar hojas para mis propios pedidos?", a8: "Sí. En la pestaña Estudio montas la hoja con el mismo builder de tus clientes y la descargas a 300 DPI sin pasar por el carrito. Cada hoja nueva cuenta una vez en el límite del mes de tu plan y queda guardada en Recientes en ese aparato.", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
@@ -149,6 +150,7 @@ const L = {
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
     stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stPaid: "Paid", stPaidNew: "Sheets paid from your links", stSeeProd: "View in Production", stSoon: "Expires soon", stResend: "Resend on WhatsApp", stResendS: "Resend", stExpired: "Link expired", stRenew: "Renew link", stDup: "Duplicate sheet", stLinkOk: "Payment link created. Saved in Recent.",
+    q10: "Can I use centimeters instead of inches?", a10: "Yes. In the theme editor click the Dekalo Gang Sheet block, find «Units shown to customers», choose Centimeters (cm) and save. The builder opens in cm and customers can switch between in and cm. In the Studio use the in / cm button. Keep naming your product sizes in inches: Dekalo converts them for you.",
     q9: "Can I send the sheet to my customer to pay?", a9: "Yes. In the Studio, when you name the sheet, tap «Send for payment». Dekalo creates a link to your store: your customer opens it, sees the sheet ready in the builder and pays at your usual checkout. The order arrives in Production like any other. The link expires in 5 days and the sheet is deleted automatically. The size must be one you sell in your product.",
     q8: "Can I build sheets for my own orders?", a8: "Yes. In the Studio tab you build the sheet with the same builder your customers use and download it at 300 DPI without going through the cart. Each new sheet counts once toward your plan\u2019s monthly limit and is saved in Recent on that device.", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
@@ -823,7 +825,7 @@ document.addEventListener("click", (e) => {
   else if (k === "later") { if (b.tagName !== "A") e.preventDefault(); revSave({ later: Date.now() }); revMode = ""; renderReview(); }
 });
 function renderHelp() {
-  $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[8, 9, 1, 2, 3, 4, 5, 6, 7].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
+  $("help").innerHTML = `<div class="help-grid"><div><h2>${t("helpT")}</h2>${[8, 9, 1, 2, 3, 4, 10, 5, 6, 7].map((n) => `<details><summary>${t("q" + n)}</summary><p>${t("a" + n)}</p></details>`).join("")}</div>
    <div class="contact"><div class="logo sm">${LOGO}</div><b>${t("contactT")}</b><p>${t("contactS")}</p><div class="row"><a class="btn" href="https://dekalo.divine-dust-049c.workers.dev/support" target="_blank" rel="noopener">${t("contactB")}</a><button class="btn" data-rev="ask">★ ${t("revBtn")}</button></div></div></div>`;
 }
 function showErr(e) { $("banner").innerHTML = `<div class="banner err">${t("apiErr")} ${esc(e.message || e)}</div>`; }
@@ -833,7 +835,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=6";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=7";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
