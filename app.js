@@ -675,6 +675,8 @@ function autoFocus() {
   autoDone = true; setTab("prod");
   (async () => { for (const i of idx) { const b = document.querySelector(`[data-dl="${i}"]`); if (b) await exportSheet(i, b); } })();
 }
+/* Un archivo muy pesado llega en tiras («Diseño 1 parte 2»): cuenta como un solo diseño. */
+function realN(s) { return s.lay.i.filter((x) => !/ (parte|part) ([2-9]|\d\d+)$/.test(x.f)).length; }
 function statusOf(s) {
   const p = prod[s.li.id] || {};
   if (s.ord.displayFulfillmentStatus === "FULFILLED") return ["ok", t("stShip")];
@@ -690,7 +692,7 @@ function renderOrders(loading) {
   const el = $("orders"); if (!el) return;
   const pend = sheets.filter(isPending);
   const filmIn = pend.reduce((a, s) => a + (+s.lay.s[1] || 0) * s.li.quantity, 0);
-  const nDes = pend.reduce((a, s) => a + s.lay.i.length * s.li.quantity, 0);
+  const nDes = pend.reduce((a, s) => a + realN(s) * s.li.quantity, 0);
   const vis = loading ? [] : visible();
   const empty = !sheets.length ? [t("none"), t("noneS")] : filter === "todo" ? [t("allDone"), t("allDoneS")] : filter === "hecho" ? [t("noneDone"), t("noneDoneS")] : [t("noMatch"), ""];
   el.innerHTML = `<div class="sec-h"><div><h2>${t("ordersT")}</h2><p class="sub">${t("ordersS")}</p></div>${pend.length > 1 ? `<button class="btn ${plan === "taller" ? "pri" : ""}" id="batchBtn" title="${t("batchOnly")}">${ICO.dl} ${t("batch")} (${pend.length})${plan === "taller" ? "" : " 🔒"}</button>` : ""}</div>
@@ -721,7 +723,7 @@ function sheetCard(s, i) {
   const [w, h] = s.lay.s; const b = billed[s.li.id]; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${dim(w, h, s.lay.u, "×")}</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
    <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="row" style="gap:6px">${s.files._dekalo_hoja ? `<span class="tag dark">${t("fromLink")}</span>` : ""}<span class="tag ${st[0]}">${st[1]}</span></span></div>
-   <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}</div>
+   <div class="mu">${ago(s.ord.createdAt)} · ${realN(s)} ${t("designs")} · ${money(s.total)}</div>
    ${s.files._calidad_aceptada ? `<div class="mu" title="${esc(s.files._calidad_aceptada)}">✓ ${t("ackOk")}</div>` : ""}
    ${thumbs(s)}
    <div class="prog" id="pg${i}"><i></i></div><div class="err" id="er${i}"></div>${saveLink(s)}
@@ -730,7 +732,7 @@ function sheetCard(s, i) {
 function sheetRow(s, i) {
   const [w, h] = s.lay.s; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="lrow ${pr ? "done" : ""}"><div class="lpv"><canvas id="pv${i}"></canvas></div>
-   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${dim(w, h, s.lay.u, "×")}${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}${s.files._dekalo_hoja ? ` · <b>${t("fromLink")}</b>` : ""}</span></div>
+   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${dim(w, h, s.lay.u, "×")}${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${realN(s)} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}${s.files._dekalo_hoja ? ` · <b>${t("fromLink")}</b>` : ""}</span></div>
    <span class="tag ${st[0]}">${st[1]}</span>
    <button class="btn pri" data-dl="${i}">${ICO.dl}<span class="hide-s">${t("download")}</span></button>
    <button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button>
@@ -752,6 +754,20 @@ function loadImg(url) {
   if (!imgCache.has(url)) imgCache.set(url, new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => rej(new Error("img")); im.src = url; }));
   return imgCache.get(url);
 }
+/* Para imprimir: el archivo original. Si se pide como <img>, la CDN de Shopify lo entrega comprimido (AVIF/WebP) y pierde calidad.
+   Con fetch (acepta cualquier tipo) llega tal como lo subió el cliente. La vista previa sí usa la versión liviana. */
+async function loadOrig(url) {
+  for (let k = 0; k < 3; k++) {
+    try {
+      const r = await fetch(url, { headers: { Accept: "*/*" }, cache: "no-store" }); if (!r.ok) throw new Error("img");
+      const b = await r.blob(); if (!b.size || /avif/i.test(b.type)) throw new Error("img");
+      const u = URL.createObjectURL(b);
+      try { const im = new Image(); im.src = u; await im.decode(); return im; } finally { setTimeout(() => URL.revokeObjectURL(u), 60000); }
+    } catch (e) { await new Promise((z) => setTimeout(z, 700 * (k + 1))); }
+  }
+  throw new Error("img");
+}
+async function origsFor(s) { const out = {}; for (const k of new Set(s.lay.i.map((x) => x.f))) { const u = s.files[k]; if (!u) throw new Error("missing " + k); out[k] = await loadOrig(u.startsWith("//") ? "https:" + u : u); } return out; }
 async function imagesFor(s) { const out = {}; for (const k of new Set(s.lay.i.map((x) => x.f))) { const u = s.files[k]; if (!u) throw new Error("missing " + k); out[k] = await loadImg(u.startsWith("//") ? "https:" + u : u); } return out; }
 function bbox(it) { const a = (it.r || 0) * Math.PI / 180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)); const bw = it.w * c + it.h * s, bh = it.w * s + it.h * c; return { y: it.y - bh / 2, h: bh }; }
 function drawItem(ctx, it, img, sc) { ctx.save(); ctx.translate(it.x * sc, it.y * sc); ctx.rotate((it.r || 0) * Math.PI / 180); ctx.scale(it.fx ? -1 : 1, it.fy ? -1 : 1); ctx.drawImage(img, -it.w * sc / 2, -it.h * sc / 2, it.w * sc, it.h * sc); ctx.restore(); }
@@ -784,7 +800,7 @@ async function exportSheet(i, btn) {
   if (!(prod[s.li.id] && prod[s.li.id].d) && usedThisMonth() >= LIMITS[plan]) { er.textContent = t("limitHit"); toast(t("limitHit"), true); return; }
   btn.disabled = true; const old = btn.textContent; btn.textContent = t("generating"); pg.classList.add("show"); bar.style.width = "0";
   try {
-    const imgs = await imagesFor(s);
+    const imgs = await origsFor(s);
     const dpi = 300, [w, h] = s.lay.s, W = Math.round(w * dpi), H = Math.round(h * dpi), sh = Math.max(16, Math.min(1024, Math.floor(16e6 / W)));
     const cv = document.createElement("canvas"); cv.width = W; cv.height = sh; const x = cv.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high";
     const B = s.lay.i.map((it) => [it, bbox(it)]);
