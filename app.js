@@ -47,12 +47,12 @@ const L = {
     styT: "Cómo se ve el botón en tu producto", styS: "Escoge entre 5 estilos y, si quieres, usa los colores y las esquinas de tu tema.", styB: "Cambiar cómo se ve", styHow: "En el editor, haz clic en el bloque «Dekalo Gang Sheet» y cambia «Estilo». Luego dale Guardar.", styList: "Botón simple|Botón + pasos|Dos botones|Franja compacta|Tarjeta|Barra fija en celular",
     liveT: "Tu builder", liveS: "Estos productos tienen el builder de gang sheets. Puedes conectar otro producto o quitar el builder de uno cuando quieras.", liveTag: "Activo", guideB: "Ver guía de configuración", guideHide: "Ocultar guía",
     modeNew: "Crear uno nuevo", modePick: "Usar uno que ya tengo", s1ok: "Productos con el builder",
-    pickT: "Escoge los productos que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24. Tus precios, fotos y descripción no cambian.",
+    pickT: "Escoge los productos que ya vendes como gang sheet. Cada variante debe tener la medida de la hoja en el nombre, por ejemplo 22 x 24 o 58 x 100 cm. Tus precios, fotos y descripción no cambian.",
     pickPh: "Buscar por nombre", pickSearch: "Buscar", pickLoading: "Buscando productos…", pickNone: "No encontramos productos con ese nombre.", variants: "variantes", variant1: "variante", withSize: "con medida", noSizes: "sin medidas en el nombre",
-    linked: "Ya conectado", choose1: "Escoger", change: "Cambiar", variant: "Variante", sizeIn: "Medida (in)", noSize1: "Sin medida",
+    linked: "Ya conectado", choose1: "Escoger", change: "Cambiar", variant: "Variante", sizeIn: "Medida", noSize1: "Sin medida",
     fixHelp: "Algunas variantes no tienen la medida en el nombre. Escribe ancho × largo y Dekalo les cambia el nombre a «ancho x largo». Las que dejes vacías no aparecerán en el builder.",
-    multiOpt: "Las variantes marcadas no tienen la medida en el nombre y no aparecerán en el builder. Como este producto tiene más de una opción, cámbiales el nombre en Shopify (por ejemplo 22 x 24) y vuelve a conectarlo.",
-    multiOpt0: "Ninguna variante tiene la medida en el nombre. Cámbiales el nombre en Shopify (por ejemplo 22 x 24) y vuelve aquí.",
+    multiOpt: "Las variantes marcadas no tienen la medida en el nombre y no aparecerán en el builder. Como este producto tiene más de una opción, cámbiales el nombre en Shopify (por ejemplo 22 x 24 o 58 x 100 cm) y vuelve a conectarlo.",
+    multiOpt0: "Ninguna variante tiene la medida en el nombre. Cámbiales el nombre en Shopify (por ejemplo 22 x 24 o 58 x 100 cm) y vuelve aquí.",
     allSizes: "Todas las variantes tienen medida. Listo para conectar.", notActive: "Este producto no está activo: tus clientes no lo verán hasta que lo actives en Shopify.",
     pubOnline: "Mostrarlo también en la Tienda online (ahora no está publicado ahí)", useThis: "Usar este producto", linking: "Conectando…", linkedOk: "Builder conectado a", needOne: "Escribe la medida de al menos una variante.",
     addMore: "+ Conectar otro producto", cancel: "Cancelar", unlink: "Quitar", unlinkT: "Quita el builder de este producto. No se borra nada.", unlinkSure: "Sí, quitar builder", unlinkedOk: "Builder quitado del producto",
@@ -65,7 +65,7 @@ const L = {
     corsErr: "No se pudo leer un archivo del pedido. Abre los archivos y descárgalos manualmente.", apiErr: "No se pudo conectar con Shopify:",
     unfulfilled: "Sin preparar", fulfilled: "Preparado", partial: "Parcial", charged: "Comisión",
     helpT: "Preguntas frecuentes", q1: "¿Dónde quedan los archivos de mis clientes?", a1: "Shopify los guarda con cada orden, igual que cualquier archivo subido en la página de producto. Dekalo no los guarda en ningún servidor.",
-    q2: "¿Cómo cambio tamaños o precios?", a2: "Edita las variantes de tu producto Gang Sheet en Shopify. También puedes conectar un producto que ya tengas desde el paso 1. El nombre de cada variante debe tener la medida, por ejemplo: 22 x 24.",
+    q2: "¿Cómo cambio tamaños o precios?", a2: "Edita las variantes de tu producto Gang Sheet en Shopify. También puedes conectar un producto que ya tengas desde el paso 1. El nombre de cada variante debe tener la medida, por ejemplo: 22 x 24 o 58 x 100 cm.",
     q3: "¿Puedo cambiar colores, textos y funciones del builder?", a3: "Sí. En el editor de temas, selecciona el bloque Dekalo Gang Sheet. Ahí cambias textos y funciones, y en los planes Pro y Master también subes tu logo y escoges el color de fondo y de acento del builder.",
     q4: "¿Qué formato es el archivo de impresión?", a4: "PNG con fondo transparente a 300 DPI, del tamaño exacto de la hoja, listo para tu software RIP.",
     q5: "¿Dekalo cobra comisión por orden?", a5: "No. Pagas solo tu plan, mensual o anual, y cada plan empieza con 14 días gratis. 0% de comisión en todos los planes. Shopify lo cobra en tu factura de siempre.",
@@ -75,7 +75,7 @@ const L = {
     payAsYouSell: "Paga solo cuando vendes", nm_none: "Sin plan", nm_free: "Básico", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Escoge tu plan para empezar", noPlanS: "Todavía no tienes un plan activo. Escoge uno en Shopify: todos tienen 14 días gratis y puedes cancelar cuando quieras.", noPlanB: "Escoger plan",
     f_builder: "Builder en tu página de producto", f_arrange: "Acomodo automático y hoja más barata", f_dpi: "Alertas de calidad (DPI y fondo)", f_png: "PNG 300 DPI listo para imprimir", f_sizesU: "Tamaños de hoja ilimitados", f_bg: "Recorte automático de bordes", f_text: "Herramienta de texto con fuentes",
     f_fee: "2% por hoja vendida", f_wm: "Marca pequeña «Hecho con Dekalo»", f_allFree: "Todo lo del plan Básico", f_allBasic: "Todo lo del plan Básico", f_lim150: "Hasta 150 hojas al mes", f_lim500: "Hasta 500 hojas al mes", f_limU: "Hojas ilimitadas", f_nofee: "0% de comisión", f_fee1: "1% por hoja vendida", f_free20: "Tus primeras 20 órdenes sin comisión", f_nowm: "Sin la insignia «Hecho con Dekalo»", f_custom: "Tu logo y tus colores en el builder", f_ai: "Quitar fondo con IA, limpiar diseño y mejorar resolución", f_studio: "Estudio: monta hojas para tus propios pedidos, sin pagar", isNew: "Nuevo",
-    llT: "Hoja de largo libre", llS: "Tu cliente paga solo el largo que usa. Mientras más largo, más barato por pulgada (descuento por volumen).", llOn: "Activar", llEdit: "Cambiar precios", llFrom: "Desde", llBase: "Precio base", llEx: "Ejemplos:", llSee: "Ver en la tienda", llW: "Ancho (in)", llMin: "Largo mínimo (in)", llMax: "Largo máximo (in)", llStep: "Cada (in)", llRates: "Precio por pulgada de largo", llRatesS: "Pon tramos para dar mejor precio a las hojas largas. Deja vacío lo que no uses.", llMinP: "Precio mínimo de una hoja", llSizes: "tamaños", llMany: "Máximo 240 tamaños: sube el «Cada» o baja el largo máximo.", llCreate: "Crear producto", llUpdate: "Guardar precios", llSaving: "Guardando…", llSaved: "Listo: la hoja de largo libre ya está en tu tienda.", lbWs: "Ancho",
+    llT: "Hoja de largo libre", llS: "Tu cliente paga solo el largo que usa. Mientras más largo, más barato por pulgada (descuento por volumen).", llOn: "Activar", llEdit: "Cambiar precios", llFrom: "Desde", llBase: "Precio base", llEx: "Ejemplos:", llSee: "Ver en la tienda", llW: "Ancho (in)", llMin: "Largo mínimo (in)", llMax: "Largo máximo (in)", llStep: "Cada (in)", llRates: "Precio por pulgada de largo", llRatesCm: "Precio por centímetro de largo", llRatesS: "Pon tramos para dar mejor precio a las hojas largas. Deja vacío lo que no uses.", llMinP: "Precio mínimo de una hoja", llSizes: "tamaños", llMany: "Máximo 240 tamaños: sube el «Cada» o baja el largo máximo.", llCreate: "Crear producto", llUpdate: "Guardar precios", llSaving: "Guardando…", llSaved: "Listo: la hoja de largo libre ya está en tu tienda.", lbWs: "Ancho",
     tabLib: "Biblioteca", lbEy: "Biblioteca", lbT: "Tus diseños para tus clientes", lbS: "Crea catálogos y sube tus diseños. Tus clientes los añaden a su hoja con un toque desde el builder, y tú también los tienes en tu Estudio.", lbDesigns: "diseños", lbCats: "catálogos", lbMore: "Más espacio con Pro y Master", lbNew: "Nuevo catálogo", lbNamePh: "Nombre del catálogo (ej. Equipos)", lbCreate: "Crear", lbEmptyT: "Crea tu primer catálogo", lbEmptyS: "Por ejemplo «Equipos», «Navidad» o «Logos de clientes».", lbUpload: "Subir diseños", lbUploading: "Subiendo", lbDelCat: "Borrar catálogo", lbDelCatQ: "¿Borrar todo el catálogo?", lbW: "Ancho al añadir", lbDel: "Quitar diseño", lbDropT: "Sube tus diseños aquí", lbDropS: "PNG transparente a 300 DPI es lo ideal. Puedes subir varios a la vez.", lbNote: "Sube solo diseños que tengas derecho a usar. Se guardan en tu Shopify como un producto en borrador «Dekalo · Biblioteca»: no lo borres.", lbLimC: "Llegaste al máximo de catálogos de tu plan.", lbLimD: "Llegaste al máximo de diseños de tu plan.", lbOnly: "Tu plan solo deja subir", lbType: "Sube imágenes PNG, JPG o WEBP.", lbBig: "El diseño es demasiado grande.", lbFail: "Shopify no pudo procesar la imagen.", lbAdded: "diseños añadidos a tu biblioteca", lbDesign: "Diseño", lbFull: "La biblioteca está llena. Quita algunos diseños.", f_lib: "Biblioteca: 2 catálogos y 30 diseños", f_libP: "Biblioteca: 10 catálogos y 300 diseños", f_libM: "Biblioteca: 30 catálogos y 600 diseños",
     tabStudio: "Estudio", stEy: "Estudio", stT: "Tu estudio de hojas", stS: "Monta hojas para tus propios pedidos con el mismo builder de tus clientes. Bajas el PNG a 300 DPI al momento, o le mandas un enlace a tu cliente para que pague la hoja en tu tienda.",
     stGo: "Montar hoja", stLoading: "Abriendo el estudio…", stMonth: "Del estudio este mes", stPlanUse: "Hojas del plan este mes", stUnl: "Ilimitadas", stRecent: "Recientes",
@@ -84,7 +84,7 @@ const L = {
     stSaved: "Hoja lista. Se guardó en Recientes.", stLoadErr: "No se pudo abrir el estudio. Revisa tu conexión e intenta de nuevo.", stNoFile: "Esta hoja ya no está guardada en este aparato.",
     prT: "Estudio: monta hojas para tus propios pedidos", prS: "Sin carrito y sin pagar. Bajas el PNG a 300 DPI al momento.", prB: "Ir al Estudio",
     stB1: "Mismo builder", stB2: "PNG 300 DPI al momento", stB3: "Con el nombre del pedido", stB4: "Enlace de pago para tu cliente", stLinkTag: "Enlace de pago", stVence: "vence", stCopyLink: "Copiar enlace", stCopied: "Enlace copiado", stPaid: "Pagada", stPaidNew: "Hojas pagadas desde tus enlaces", stSeeProd: "Ver en Producción", stSoon: "Vence pronto", stResend: "Reenviar por WhatsApp", stResendS: "Reenviar", stExpired: "Enlace vencido", stRenew: "Renovar enlace", stDup: "Duplicar hoja", stLinkOk: "Enlace de pago creado. Se guardó en Recientes.",
-    q10: "¿Puedo usar centímetros en vez de pulgadas?", a10: "Sí. En el editor de temas toca el bloque Dekalo Gang Sheet, busca «Unidad que ve el cliente», escoge Centímetros (cm) y guarda. El builder abre en cm y el cliente puede cambiar entre in y cm. En el Estudio usa el botón in / cm. Sigue nombrando los tamaños de tu producto en pulgadas: Dekalo los convierte solo.",
+    q10: "¿Puedo usar centímetros en vez de pulgadas?", a10: "Sí. En el editor de temas toca el bloque Dekalo Gang Sheet, busca «Unidad que ve el cliente», escoge Centímetros (cm) y guarda. El builder abre en cm y el cliente puede cambiar entre in y cm. En el Estudio usa el botón in / cm. Los tamaños de tu producto pueden ir en pulgadas (22 x 24) o en centímetros (58 x 100 cm).",
     q9: "¿Puedo mandarle la hoja a mi cliente para que la pague?", a9: "Sí. En el Estudio, al ponerle nombre a la hoja, toca «Enviar para que pague». Dekalo crea un enlace a tu tienda: tu cliente lo abre, ve la hoja montada en el builder y paga en tu checkout de siempre. La orden llega a Producción como cualquier otra. El enlace vence en 5 días y la hoja se borra sola. El tamaño tiene que ser uno de los que vendes en tu producto.",
     q8: "¿Puedo montar hojas para mis propios pedidos?", a8: "Sí. En la pestaña Estudio montas la hoja con el mismo builder de tus clientes y la descargas a 300 DPI sin pasar por el carrito. Cada hoja nueva cuenta una vez en el límite del mes de tu plan y queda guardada en Recientes en ese aparato.", f_support: "Soporte por email",
     f_all: "Todo lo del plan Pro", f_white: "Marca blanca: sin Dekalo en ningún lado", f_batch: "Descargar todas las hojas pendientes", f_priority: "Soporte prioritario",
@@ -113,12 +113,12 @@ const L = {
     styT: "How the button looks on your product", styS: "Pick from 5 styles and, if you like, use your theme's colors and corners.", styB: "Change how it looks", styHow: "In the editor, click the «Dekalo Gang Sheet» block and change «Estilo» (Style). Then click Save.", styList: "Simple button|Button + steps|Two buttons|Compact strip|Card|Sticky bar on mobile",
     liveT: "Your builder", liveS: "These products have the gang sheet builder. You can connect another product or remove the builder from one anytime.", liveTag: "Active", guideB: "View setup guide", guideHide: "Hide guide",
     modeNew: "Create a new one", modePick: "Use one I already have", s1ok: "Products with the builder",
-    pickT: "Pick the products you already sell as gang sheets. Each variant needs the sheet size in its name, for example 22 x 24. Your prices, photos and description stay the same.",
+    pickT: "Pick the products you already sell as gang sheets. Each variant needs the sheet size in its name, for example 22 x 24 or 58 x 100 cm. Your prices, photos and description stay the same.",
     pickPh: "Search by name", pickSearch: "Search", pickLoading: "Searching products…", pickNone: "No products found with that name.", variants: "variants", variant1: "variant", withSize: "with size", noSizes: "no sizes in the name",
-    linked: "Connected", choose1: "Choose", change: "Change", variant: "Variant", sizeIn: "Size (in)", noSize1: "No size",
+    linked: "Connected", choose1: "Choose", change: "Change", variant: "Variant", sizeIn: "Size", noSize1: "No size",
     fixHelp: "Some variants don't have the size in their name. Type width × length and Dekalo renames them to «width x length». Variants left empty won't show in the builder.",
-    multiOpt: "The marked variants don't have the size in their name and won't show in the builder. This product has more than one option, so rename them in Shopify (for example 22 x 24) and connect it again.",
-    multiOpt0: "No variant has the size in its name. Rename them in Shopify (for example 22 x 24) and come back.",
+    multiOpt: "The marked variants don't have the size in their name and won't show in the builder. This product has more than one option, so rename them in Shopify (for example 22 x 24 or 58 x 100 cm) and connect it again.",
+    multiOpt0: "No variant has the size in its name. Rename them in Shopify (for example 22 x 24 or 58 x 100 cm) and come back.",
     allSizes: "Every variant has a size. Ready to connect.", notActive: "This product isn't active: customers won't see it until you activate it in Shopify.",
     pubOnline: "Also show it in the Online Store (it isn't published there now)", useThis: "Use this product", linking: "Connecting…", linkedOk: "Builder connected to", needOne: "Enter the size of at least one variant.",
     addMore: "+ Connect another product", cancel: "Cancel", unlink: "Remove", unlinkT: "Removes the builder from this product. Nothing is deleted.", unlinkSure: "Yes, remove builder", unlinkedOk: "Builder removed from product",
@@ -131,7 +131,7 @@ const L = {
     corsErr: "Couldn't read a file from the order. Open the files and download them manually.", apiErr: "Couldn't connect to Shopify:",
     unfulfilled: "Unfulfilled", fulfilled: "Fulfilled", partial: "Partial", charged: "Fee",
     helpT: "FAQ", q1: "Where are my customers' files stored?", a1: "Shopify stores them with each order, like any file uploaded on a product page. Dekalo doesn't store them on any server.",
-    q2: "How do I change sizes or prices?", a2: "Edit your Gang Sheet product variants in Shopify. You can also connect a product you already have from step 1. Each variant name must include the size, for example: 22 x 24.",
+    q2: "How do I change sizes or prices?", a2: "Edit your Gang Sheet product variants in Shopify. You can also connect a product you already have from step 1. Each variant name must include the size, for example: 22 x 24 or 58 x 100 cm.",
     q3: "Can I change the builder's colors, texts and features?", a3: "Yes. In the theme editor, select the Dekalo Gang Sheet block. There you change texts and features, and on Pro and Master you can also upload your logo and pick the builder background and accent colors.",
     q4: "What format is the print file?", a4: "Transparent PNG at 300 DPI, at the exact sheet size, ready for your RIP software.",
     q5: "Does Dekalo charge a fee per order?", a5: "No. You only pay your plan, monthly or yearly, and every plan starts with a 14-day free trial. 0% fees on every plan. Shopify bills it on your usual invoice.",
@@ -141,7 +141,7 @@ const L = {
     payAsYouSell: "Pay only when you sell", nm_none: "No plan", nm_free: "Basic", nm_pro: "Pro", nm_taller: "Master", noPlanT: "Choose your plan to get started", noPlanS: "You don\u2019t have an active plan yet. Pick one in Shopify: every plan has a 14-day free trial and you can cancel anytime.", noPlanB: "Choose plan",
     f_builder: "Builder on your product page", f_arrange: "Auto-arrange and cheapest sheet", f_dpi: "Quality alerts (DPI and background)", f_png: "Print-ready 300 DPI PNG", f_sizesU: "Unlimited sheet sizes", f_bg: "Automatic edge trimming", f_text: "Text tool with fonts",
     f_fee: "2% per sheet sold", f_wm: "Small «Made with Dekalo» badge", f_allFree: "Everything in Basic", f_allBasic: "Everything in Basic", f_lim150: "Up to 150 sheets a month", f_lim500: "Up to 500 sheets a month", f_limU: "Unlimited sheets", f_nofee: "0% fees", f_fee1: "1% per sheet sold", f_free20: "Your first 20 orders fee-free", f_nowm: "No «Made with Dekalo» badge", f_custom: "Your logo and colors in the builder", f_ai: "AI background removal, clean-up and resolution boost", f_studio: "Studio: build sheets for your own orders, no checkout", isNew: "New",
-    llT: "Any-length sheet", llS: "Your customer pays only for the length they use. The longer the sheet, the cheaper per inch (volume discount).", llOn: "Turn on", llEdit: "Change prices", llFrom: "From", llBase: "Base price", llEx: "Examples:", llSee: "View in store", llW: "Width (in)", llMin: "Minimum length (in)", llMax: "Maximum length (in)", llStep: "Every (in)", llRates: "Price per inch of length", llRatesS: "Add tiers to give long sheets a better price. Leave unused rows empty.", llMinP: "Minimum sheet price", llSizes: "sizes", llMany: "Maximum 240 sizes: raise «Every» or lower the maximum length.", llCreate: "Create product", llUpdate: "Save prices", llSaving: "Saving…", llSaved: "Done: the any-length sheet is in your store.", lbWs: "Width",
+    llT: "Any-length sheet", llS: "Your customer pays only for the length they use. The longer the sheet, the cheaper per inch (volume discount).", llOn: "Turn on", llEdit: "Change prices", llFrom: "From", llBase: "Base price", llEx: "Examples:", llSee: "View in store", llW: "Width (in)", llMin: "Minimum length (in)", llMax: "Maximum length (in)", llStep: "Every (in)", llRates: "Price per inch of length", llRatesCm: "Price per centimeter of length", llRatesS: "Add tiers to give long sheets a better price. Leave unused rows empty.", llMinP: "Minimum sheet price", llSizes: "sizes", llMany: "Maximum 240 sizes: raise «Every» or lower the maximum length.", llCreate: "Create product", llUpdate: "Save prices", llSaving: "Saving…", llSaved: "Done: the any-length sheet is in your store.", lbWs: "Width",
     tabLib: "Library", lbEy: "Library", lbT: "Your designs for your customers", lbS: "Create catalogs and upload your designs. Customers add them to their sheet with one tap in the builder, and you have them in your Studio too.", lbDesigns: "designs", lbCats: "catalogs", lbMore: "More room with Pro and Master", lbNew: "New catalog", lbNamePh: "Catalog name (e.g. Teams)", lbCreate: "Create", lbEmptyT: "Create your first catalog", lbEmptyS: "For example «Teams», «Christmas» or «Customer logos».", lbUpload: "Upload designs", lbUploading: "Uploading", lbDelCat: "Delete catalog", lbDelCatQ: "Delete the whole catalog?", lbW: "Width when added", lbDel: "Remove design", lbDropT: "Upload your designs here", lbDropS: "Transparent 300 DPI PNG is ideal. You can upload several at once.", lbNote: "Only upload designs you have the right to use. They're stored in your Shopify as a draft product «Dekalo · Library»: don't delete it.", lbLimC: "You reached your plan's catalog limit.", lbLimD: "You reached your plan's design limit.", lbOnly: "Your plan only allows uploading", lbType: "Upload PNG, JPG or WEBP images.", lbBig: "The design is too large.", lbFail: "Shopify couldn't process the image.", lbAdded: "designs added to your library", lbDesign: "Design", lbFull: "The library is full. Remove some designs.", f_lib: "Library: 2 catalogs and 30 designs", f_libP: "Library: 10 catalogs and 300 designs", f_libM: "Library: 30 catalogs and 600 designs",
     tabStudio: "Studio", stEy: "Studio", stT: "Your sheet studio", stS: "Build sheets for your own orders with the same builder your customers use. Download the 300 DPI PNG right away, or send your customer a link to pay for the sheet in your store.",
     stGo: "Build a sheet", stLoading: "Opening the studio…", stMonth: "From the studio this month", stPlanUse: "Plan sheets this month", stUnl: "Unlimited", stRecent: "Recent",
@@ -150,7 +150,7 @@ const L = {
     stSaved: "Sheet ready. Saved in Recent.", stLoadErr: "Couldn\u2019t open the studio. Check your connection and try again.", stNoFile: "This sheet isn\u2019t saved on this device anymore.",
     prT: "Studio: build sheets for your own orders", prS: "No cart, no checkout. Download the 300 DPI PNG right away.", prB: "Go to Studio",
     stB1: "Same builder", stB2: "300 DPI PNG right away", stB3: "Named after the order", stB4: "Payment link for your customer", stLinkTag: "Payment link", stVence: "expires", stCopyLink: "Copy link", stCopied: "Link copied", stPaid: "Paid", stPaidNew: "Sheets paid from your links", stSeeProd: "View in Production", stSoon: "Expires soon", stResend: "Resend on WhatsApp", stResendS: "Resend", stExpired: "Link expired", stRenew: "Renew link", stDup: "Duplicate sheet", stLinkOk: "Payment link created. Saved in Recent.",
-    q10: "Can I use centimeters instead of inches?", a10: "Yes. In the theme editor click the Dekalo Gang Sheet block, find «Units shown to customers», choose Centimeters (cm) and save. The builder opens in cm and customers can switch between in and cm. In the Studio use the in / cm button. Keep naming your product sizes in inches: Dekalo converts them for you.",
+    q10: "Can I use centimeters instead of inches?", a10: "Yes. In the theme editor click the Dekalo Gang Sheet block, find «Units shown to customers», choose Centimeters (cm) and save. The builder opens in cm and customers can switch between in and cm. In the Studio use the in / cm button. Your product sizes can be named in inches (22 x 24) or centimeters (58 x 100 cm).",
     q9: "Can I send the sheet to my customer to pay?", a9: "Yes. In the Studio, when you name the sheet, tap «Send for payment». Dekalo creates a link to your store: your customer opens it, sees the sheet ready in the builder and pays at your usual checkout. The order arrives in Production like any other. The link expires in 5 days and the sheet is deleted automatically. The size must be one you sell in your product.",
     q8: "Can I build sheets for my own orders?", a8: "Yes. In the Studio tab you build the sheet with the same builder your customers use and download it at 300 DPI without going through the cart. Each new sheet counts once toward your plan\u2019s monthly limit and is saved in Recent on that device.", f_support: "Email support",
     f_all: "Everything in Pro", f_white: "White label: no Dekalo anywhere", f_batch: "Download all pending sheets", f_priority: "Priority support",
@@ -221,9 +221,25 @@ function renderWelcome() {
 }
 
 /* ---------- configuración ---------- */
-// Medida en el nombre de la variante: "22 x 24", "22x24", '22" x 24"', "22 × 24 in"…
-const SZ = /(\d+(?:[.,]\d+)?)\s*(?:"|”|''|in\b|pulg\.?)?\s*[x×X*]\s*(\d+(?:[.,]\d+)?)/i;
-const sizeOf = (title) => { const m = SZ.exec(title || ""); return m ? { w: +m[1].replace(",", "."), h: +m[2].replace(",", ".") } : null; };
+// Medida en el nombre de la variante: "22 x 24", '22" x 24"', "22 × 24 in", "58 x 100 cm", "58 cm x 1 m". Sin unidad = pulgadas.
+// Por dentro todo va en pulgadas (igual que el builder); u = "cm" si la tienda la nombró en centímetros.
+const SZ = /(\d+(?:[.,]\d+)?)\s*(in\b|"|”|''|pulg\.?|cm|mm|m(?![a-z]))?\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(in\b|"|”|''|pulg\.?|cm|mm|m(?![a-z]))?/i;
+const MET = { cm: 2.54, mm: 25.4, m: 0.0254 };
+const r2i = (cm) => Math.round(cm / 2.54 * 100) / 100, cm1 = (v) => Math.round(v * 25.4) / 10;
+const sizeOf = (title) => {
+  const m = SZ.exec(title || ""); if (!m) return null;
+  const a = (m[2] || m[4] || "").toLowerCase(), b = (m[4] || m[2] || "").toLowerCase();
+  const f = (n, u) => { n = +n.replace(",", "."); return MET[u] ? Math.round(n / MET[u] * 100) / 100 : n; };
+  return { w: f(m[1], a), h: f(m[3], b), u: MET[a] && MET[b] ? "cm" : "in" };
+};
+const dim = (w, h, u, sep = " × ") => (u === "cm" ? `${cm1(w)}${sep}${cm1(h)} cm` : `${w}${sep}${h} in`);
+// La tienda trabaja en cm si algún producto conectado tiene sus tamaños en cm.
+const shopU = () => ((products || []).some((p) => (p.variants?.nodes || []).some((v) => sizeOf(v.title)?.u === "cm")) ? "cm" : "in");
+const DEF_SIZES_CM = [30, 60, 90, 120, 150, 300].map((h, i) => ({ w: 58, h, p: DEF_SIZES[i].p }));
+let newU = "";
+const formU = () => newU || shopU();
+const inU = (txt, u) => (u === "cm" ? txt.replace("(in)", "(cm)") : txt);
+const unitSeg = (u, attr) => `<div class="seg" style="width:fit-content;margin:4px 0 8px"><button type="button" ${attr}="in" class="${u === "in" ? "on" : ""}">in</button><button type="button" ${attr}="cm" class="${u === "cm" ? "on" : ""}">cm</button></div>`;
 const PFIELDS = `id title handle status onlineStoreUrl templateSuffix tags featuredMedia{preview{image{url(transform:{maxWidth:96,maxHeight:96})}}} options{id name optionValues{id name}} variants(first:50){nodes{id title price selectedOptions{name value}}}`;
 let products = [], setupMode = "new", adding = false, pickQ = "", pickRes = null, picked = null, pickFix = {}, pickPub = true, pickBusy = false, unlinkAsk = null, showGuide = false, pickSel = new Set();
 async function loadSetup() {
@@ -240,7 +256,8 @@ const thumb = (p) => { const u = p.featuredMedia?.preview?.image?.url; return u 
 const ICO_SHEET = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h4v4H8zM13 13h3v4h-3z"/></svg>`;
 const sizeChips = (p) => p.variants.nodes.map((v) => { const z = sizeOf(v.title); return `<span class="tag ${z ? "" : "wa"}">${esc(v.title)} · ${money(v.price)}</span>`; }).join(" ");
 function newForm() {
-  return `<div class="txt">${t("s1t")}</div><table><tr><th>${t("w")}</th><th>${t("h")}</th><th>${t("p")}</th><th></th></tr>${sizes.map((s, i) => `<tr><td><input type="number" step="0.5" min="1" data-i="${i}" data-k="w" value="${s.w}"></td><td><input type="number" min="1" data-i="${i}" data-k="h" value="${s.h}"></td><td><input type="number" step="0.5" min="0" data-i="${i}" data-k="p" value="${s.p}"></td><td><button class="btn ghost" data-del="${i}" aria-label="x">✕</button></td></tr>`).join("")}</table>
+  const u = formU(); if (u === "cm" && JSON.stringify(sizes) === JSON.stringify(DEF_SIZES)) sizes = DEF_SIZES_CM.map((s) => ({ ...s }));
+  return `<div class="txt">${t("s1t")}</div>${unitSeg(u, "data-newu")}<table><tr><th>${inU(t("w"), u)}</th><th>${inU(t("h"), u)}</th><th>${t("p")}</th><th></th></tr>${sizes.map((s, i) => `<tr><td><input type="number" step="0.5" min="1" data-i="${i}" data-k="w" value="${s.w}"></td><td><input type="number" min="1" data-i="${i}" data-k="h" value="${s.h}"></td><td><input type="number" step="0.5" min="0" data-i="${i}" data-k="p" value="${s.p}"></td><td><button class="btn ghost" data-del="${i}" aria-label="x">✕</button></td></tr>`).join("")}</table>
    <div class="row"><button class="btn" id="addRow">${t("addRow")}</button><button class="btn pri" id="createProd">${t("create")}</button></div>`;
 }
 function pickForm() {
@@ -259,14 +276,15 @@ function pickForm() {
 function pickedView() {
   const p = picked, one = p.options.length === 1;
   const rows = p.variants.nodes.map((v) => { const z = sizeOf(v.title), f = pickFix[v.id];
-    return `<tr><td>${esc(v.title)}</td><td>${money(v.price)}</td><td>${z ? `<span class="tag ok">${z.w} × ${z.h} in</span>`
-      : one ? `<span class="fix"><input type="number" step="0.5" min="1" placeholder="${t("w")}" data-fx="${v.id}" data-k="w" value="${f?.w ?? ""}"> × <input type="number" step="0.5" min="1" placeholder="${t("h")}" data-fx="${v.id}" data-k="h" value="${f?.h ?? ""}"></span>`
+    return `<tr><td>${esc(v.title)}</td><td>${money(v.price)}</td><td>${z ? `<span class="tag ok">${dim(z.w, z.h, z.u)}</span>`
+      : one ? `<span class="fix"><input type="number" step="0.5" min="1" placeholder="${inU(t("w"), formU())}" data-fx="${v.id}" data-k="w" value="${f?.w ?? ""}"> × <input type="number" step="0.5" min="1" placeholder="${inU(t("h"), formU())}" data-fx="${v.id}" data-k="h" value="${f?.h ?? ""}"></span>`
       : `<span class="tag wa">${t("noSize1")}</span>`}</td></tr>`; }).join("");
   const missing = p.variants.nodes.filter((v) => !sizeOf(v.title));
   const ok = p.variants.nodes.length - missing.length;
   const fixable = one && missing.length;
   return `<div class="picked"><div class="row">${thumb(p)}<b style="flex:1">${esc(p.title)}</b><button class="btn ghost" id="pickBack">${t("change")}</button></div>
     <table class="vt"><tr><th>${t("variant")}</th><th>${t("p")}</th><th>${t("sizeIn")}</th></tr>${rows}</table>
+    ${fixable ? unitSeg(formU(), "data-newu") : ""}
     ${missing.length ? `<div class="banner warn" style="margin:0">${fixable ? t("fixHelp") : ok ? t("multiOpt") : t("multiOpt0")}</div>` : `<div class="txt">${t("allSizes")}</div>`}
     ${p.status !== "ACTIVE" ? `<div class="banner warn" style="margin:0">${t("notActive")}</div>` : ""}
     ${!p.onlineStoreUrl && p.status === "ACTIVE" ? `<label class="chk"><input type="checkbox" id="pickPub" ${pickPub ? "checked" : ""}> ${t("pubOnline")}</label>` : ""}
@@ -425,7 +443,7 @@ async function linkProduct() {
   try {
     if (fixes.length) {
       const opt = p.options[0];
-      const upd = fixes.map(({ v, f }) => { const cur = v.selectedOptions[0]?.value; const ov = opt.optionValues.find((o) => o.name === cur); return ov && { id: ov.id, name: `${f.w} x ${f.h}` }; }).filter(Boolean);
+      const upd = fixes.map(({ v, f }) => { const cur = v.selectedOptions[0]?.value; const ov = opt.optionValues.find((o) => o.name === cur); return ov && { id: ov.id, name: `${f.w} x ${f.h}${formU() === "cm" ? " cm" : ""}` }; }).filter(Boolean);
       if (upd.length) {
         const r = await gql(`mutation($pid:ID!,$o:OptionUpdateInput!,$u:[OptionValueUpdateInput!]){productOptionUpdate(productId:$pid,option:$o,optionValuesToUpdate:$u){userErrors{field message}}}`, { pid: p.id, o: { id: opt.id }, u: upd });
         const e = r.productOptionUpdate.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
@@ -471,7 +489,7 @@ async function unlinkProduct(id, b) {
 async function createProduct() {
   const b = $("createProd"); b.disabled = true; b.textContent = t("creating");
   const clean = sizes.filter((s) => s.w > 0 && s.h > 0).sort((a, b) => a.w * a.h - b.w * b.h);
-  const names = clean.map((s) => `${s.w} x ${s.h}`);
+  const names = clean.map((s) => `${s.w} x ${s.h}${formU() === "cm" ? " cm" : ""}`);
   const optName = lang === "es" ? "Tamaño" : "Size";
   try {
     const d = await gql(`mutation($input:ProductSetInput!){productSet(synchronous:true,input:$input){product{id} userErrors{field message}}}`, {
@@ -615,7 +633,7 @@ function ago(d) {
   } catch (e) {}
   return new Date(d).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short", year: "numeric" });
 }
-const fmtLen = (inch) => (inch >= 12 ? `${(inch / 12).toFixed(1)} ft` : `${Math.round(inch)} in`);
+const fmtLen = (inch, u) => u === "cm" ? `${(inch * 0.0254).toFixed(1)} m` : (inch >= 12 ? `${(inch / 12).toFixed(1)} ft` : `${Math.round(inch)} in`);
 async function loadProd() {
   try {
     const d = await gql(`query{currentAppInstallation{prod:metafield(namespace:"dekalo",key:"prod"){value} est:metafield(namespace:"dekalo",key:"estudio"){value}}}`);
@@ -676,7 +694,7 @@ function renderOrders(loading) {
   const vis = loading ? [] : visible();
   const empty = !sheets.length ? [t("none"), t("noneS")] : filter === "todo" ? [t("allDone"), t("allDoneS")] : filter === "hecho" ? [t("noneDone"), t("noneDoneS")] : [t("noMatch"), ""];
   el.innerHTML = `<div class="sec-h"><div><h2>${t("ordersT")}</h2><p class="sub">${t("ordersS")}</p></div>${pend.length > 1 ? `<button class="btn ${plan === "taller" ? "pri" : ""}" id="batchBtn" title="${t("batchOnly")}">${ICO.dl} ${t("batch")} (${pend.length})${plan === "taller" ? "" : " 🔒"}</button>` : ""}</div>
-   <div class="kpis"><div><span>${t("kPend")}</span><b>${pend.length}</b></div><div><span>${t("kFilm")}</span><b>${fmtLen(filmIn)}</b></div><div><span>${t("kDes")}</span><b>${nDes}</b></div></div>
+   <div class="kpis"><div><span>${t("kPend")}</span><b>${pend.length}</b></div><div><span>${t("kFilm")}</span><b>${fmtLen(filmIn, pend.length && pend.every((s) => s.lay.u === "cm") ? "cm" : "in")}</b></div><div><span>${t("kDes")}</span><b>${nDes}</b></div></div>
    ${focusOrder ? `<div class="focus">${t("focusT")} <b>${esc((sheets.find((s) => numId(s.ord.id) === focusOrder) || { ord: { name: "#" + focusOrder } }).ord.name)}</b> · <a href="#" id="allOrders">${t("focusAll")}</a></div>` : ""}
    <div class="toolbar"><div class="seg" id="fseg">${[["todo", `${t("fTodo")} <em>${pend.length}</em>`], ["hecho", t("fHecho")], ["all", t("all")]].map(([k, l]) => `<button data-f="${k}" class="${filter === k ? "on" : ""}">${l}</button>`).join("")}</div>
      <label class="search">${ICO.search}<input id="q" type="search" placeholder="${t("search")}" value="${esc(query)}" autocomplete="off"></label><span class="sp"></span>
@@ -701,7 +719,7 @@ function thumbs(s) {
 }
 function sheetCard(s, i) {
   const [w, h] = s.lay.s; const b = billed[s.li.id]; const st = statusOf(s); const pr = isPrinted(s);
-  return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${w}×${h} in</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
+  return `<div class="sheet ${pr ? "done" : ""}"><div class="pv"><canvas id="pv${i}"></canvas><span class="chip">${dim(w, h, s.lay.u, "×")}</span>${s.li.quantity > 1 ? `<span class="chip q">×${s.li.quantity}</span>` : ""}</div>
    <div class="meta"><div class="t"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="row" style="gap:6px">${s.files._dekalo_hoja ? `<span class="tag dark">${t("fromLink")}</span>` : ""}<span class="tag ${st[0]}">${st[1]}</span></span></div>
    <div class="mu">${ago(s.ord.createdAt)} · ${s.lay.i.length} ${t("designs")} · ${money(s.total)}</div>
    ${s.files._calidad_aceptada ? `<div class="mu" title="${esc(s.files._calidad_aceptada)}">✓ ${t("ackOk")}</div>` : ""}
@@ -712,7 +730,7 @@ function sheetCard(s, i) {
 function sheetRow(s, i) {
   const [w, h] = s.lay.s; const st = statusOf(s); const pr = isPrinted(s);
   return `<div class="lrow ${pr ? "done" : ""}"><div class="lpv"><canvas id="pv${i}"></canvas></div>
-   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${w}×${h} in${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}${s.files._dekalo_hoja ? ` · <b>${t("fromLink")}</b>` : ""}</span></div>
+   <div class="lmain"><a href="#" data-order="${numId(s.ord.id)}">${esc(s.ord.name)}</a><span class="mu">${dim(w, h, s.lay.u, "×")}${s.li.quantity > 1 ? ` ×${s.li.quantity}` : ""} · ${s.lay.i.length} ${t("designs")} · ${ago(s.ord.createdAt)}${s.files._calidad_aceptada ? ` · ✓ ${t("ackOk")}` : ""}${s.files._dekalo_hoja ? ` · <b>${t("fromLink")}</b>` : ""}</span></div>
    <span class="tag ${st[0]}">${st[1]}</span>
    <button class="btn pri" data-dl="${i}">${ICO.dl}<span class="hide-s">${t("download")}</span></button>
    <button class="btn icon ${pr ? "on" : ""}" data-pr="${i}" title="${pr ? t("unmark") : t("mark")}" aria-label="${pr ? t("unmark") : t("mark")}">${ICO.ok}</button>
@@ -775,7 +793,7 @@ async function exportSheet(i, btn) {
       for (const [it, b] of B) { if ((b.y + b.h) * dpi < y0 || b.y * dpi > y0 + hh) continue; x.setTransform(1, 0, 0, 1, 0, -y0); drawItem(x, it, imgs[it.f], dpi); }
       x.setTransform(1, 0, 0, 1, 0, 0); return x.getImageData(0, 0, W, hh).data;
     }, (p) => { bar.style.width = Math.round(p * 100) + "%"; });
-    const name = `${s.ord.name.replace(/[^\w-]/g, "")}_${w}x${h}in_300dpi${s.li.quantity > 1 ? "_x" + s.li.quantity : ""}.png`;
+    const name = `${s.ord.name.replace(/[^\w-]/g, "")}_${dim(w, h, s.lay.u, "x").replace(" ", "")}_300dpi${s.li.quantity > 1 ? "_x" + s.li.quantity : ""}.png`;
     const url = URL.createObjectURL(blob); if (ready[s.li.id]) URL.revokeObjectURL(ready[s.li.id].url); ready[s.li.id] = { url, name };
     try { const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); } catch (er2) {}
     toast(t("saveT"));
@@ -835,7 +853,7 @@ const LOGO = document.querySelector(".logo")?.innerHTML || "";
 /* ---------- estudio: la tienda monta hojas para sus propios pedidos ---------- */
 // El builder del estudio vive en el servidor de Dekalo (estudio.js) y se carga solo al usarlo.
 // Cada hoja nueva cuenta una vez en el límite del mes (se guarda en `prod` con la clave "est:<id>").
-const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=7";
+const ESTUDIO_JS = "https://dekalo.divine-dust-049c.workers.dev/estudio.js?v=8";
 let estLoad = null, estList = null, estBusy = false, estFetch = false;
 // «Nuevo»: sale hasta que la tienda entra al Estudio, y en todos lados se quita el 1-feb-2027.
 const EST_NEW_END = Date.parse("2027-02-01T00:00:00-04:00");
@@ -857,7 +875,7 @@ function estMonth() { const m = new Date(); m.setDate(1); m.setHours(0, 0, 0, 0)
 function estSizes() {
   const out = [];
   (products || []).forEach((p) => (p.variants?.nodes || []).forEach((v) => { const z = sizeOf(v.title); if (z) out.push(z); }));
-  return out.length ? out.concat([12, 24, 36, 48, 60, 120].map((h) => ({ w: out[0].w, h }))) : [];
+  return out.length ? out.concat((shopU() === "cm" ? [30, 60, 90, 120, 150, 300].map(r2i) : [12, 24, 36, 48, 60, 120]).map((h) => ({ w: out[0].w, h }))) : [];
 }
 function estCanDownload(info) {
   if (PLANS_LIVE && !subActive) return { ok: false, msg: t("needPlan") };
@@ -933,7 +951,7 @@ async function openEstudio(edit, mode, remote) {
     if (lib === null) { lib = false; await libLoad(); }
     const E = await loadEstudio();
     await E.open({
-      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), edit, mode, remote, currency, getToken: () => SB().idToken(),
+      shop: shopDomain(), lang, plan: plan === "none" ? "free" : plan, shopName: shopName || "Dekalo", sizes: estSizes(), unit: shopU(), edit, mode, remote, currency, getToken: () => SB().idToken(),
       products: (products || []).map((p) => ({ title: p.title, url: p.onlineStoreUrl || `https://${shopDomain()}/products/${p.handle}`, variants: (p.variants?.nodes || []).map((v) => ({ id: numId(v.id), price: v.price, ...(sizeOf(v.title) || {}) })).filter((v) => v.w) })),
       onLink: () => { toast(t("stLinkOk")); refreshEstList(); },
       customVariant,
@@ -980,7 +998,7 @@ async function customVariant({ w, h, price }) {
   const m = await medidaProduct();
   const tag = Math.random().toString(36).slice(2, 7);
   const r = await gql(`mutation($p:ID!,$v:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$p,variants:$v){productVariants{id} userErrors{field message}}}`,
-    { p: m.id, v: [{ optionValues: [{ optionName: m.opt, name: `${w} x ${h} · ${tag}` }], price: (+price).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false } }] });
+    { p: m.id, v: [{ optionValues: [{ optionName: m.opt, name: `${shopU() === "cm" ? `${cm1(w)} x ${cm1(h)} cm` : `${w} x ${h}`} · ${tag}` }], price: (+price).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false } }] });
   const e = r.productVariantsBulkCreate.userErrors; if (e.length) throw new Error(e.map((x) => x.message).join("; "));
   const nv = r.productVariantsBulkCreate.productVariants[0].id;
   const old = m.variants.filter((v) => Date.now() - new Date(v.createdAt) > 6 * 864e5).map((v) => v.id).filter((id) => id !== nv);
@@ -1050,7 +1068,7 @@ function renderStudio(fromList) {
    <div class="card st-rec"><div class="sec-h"><div><h2>${t("stRecent")}</h2><p class="sub">${t("stRecentS")}</p></div></div>
    ${estList === null ? `<div class="skel" style="height:56px"></div>` : list.length ? `<div class="st-list">${list.map((r) => `<div class="st-row">
        <div class="st-th" aria-hidden="true">${/^data:image\/(png|webp);base64,/.test(r.thumb || "") ? `<img src="${r.thumb}" alt="">` : `<i></i>`}</div>
-       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${r.w} × ${r.h} in · ${ago(r.d)}${r.remote ? ` · ${t("stElse")}` : ""}${(() => { const st = estState(r, paidBy), dt = new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" });
+       <div class="st-m"><b>${esc(r.name || "—")}</b><span>${dim(r.w, r.h, shopU())} · ${ago(r.d)}${r.remote ? ` · ${t("stElse")}` : ""}${(() => { const st = estState(r, paidBy), dt = new Date(r.linkExp).toLocaleDateString(lang === "es" ? "es-PR" : "en-US", { day: "numeric", month: "short" });
          return st.k === "paid" ? ` · <em class="st-st ok">✓ ${t("stPaid")} · ${esc(st.ord.name)}</em>` : st.k === "soon" ? ` · <em class="st-st wa">${t("stSoon")} · ${dt}</em>` : st.k === "exp" ? ` · <em class="st-st">${t("stExpired")}</em>` : st.k === "live" ? ` · <em class="st-lk">${t("stLinkTag")} · ${t("stVence")} ${dt}</em>` : ""; })()}</span></div>
        ${(() => { const st = estState(r, paidBy); return st.k === "paid" ? `<span class="tag ok">${t("stPaid")}</span>` : st.k === "soon" ? `<span class="tag wa">${t("stSoon")}</span>` : `<span class="tag">${t("stEy")}</span>`; })()}
        <div class="st-a">${(() => { const st = estState(r, paidBy);
@@ -1174,7 +1192,7 @@ function renderLib() {
       <button class="btn ghost" data-lb-delcat="${libSel}">${t("lbDelCat")}</button></div>
     ${cat.d.length ? `<div class="lb-grid">${cat.d.map((d, j) => `<div class="lb-it"><div class="lb-th"><img loading="lazy" src="${esc(d.u + (d.u.includes("?") ? "&" : "?") + "width=300")}" alt=""></div>
       <input class="lb-n" data-lb-name="${j}" value="${esc(d.n)}" maxlength="40">
-      <label class="lb-w" title="${t("lbW")}"><span>${t("lbWs")}</span><input type="number" min="0" max="22" step="0.25" data-lb-w="${j}" value="${d.w || ""}" placeholder="auto"><span>in</span></label>
+      <label class="lb-w" title="${t("lbW")}"><span>${t("lbWs")}</span><input type="number" min="0" max="${shopU() === "cm" ? 58 : 22}" step="${shopU() === "cm" ? 0.5 : 0.25}" data-lb-w="${j}" value="${d.w ? (shopU() === "cm" ? cm1(d.w) : d.w) : ""}" placeholder="auto"><span>${shopU()}</span></label>
       <button class="btn icon ghost lb-x" data-lb-del="${j}" title="${t("lbDel")}" aria-label="${t("lbDel")}">✕</button></div>`).join("")}</div>`
       : `<div class="lb-drop" id="lbDrop">${LB_IC.up}<b>${t("lbDropT")}</b><span>${t("lbDropS")}</span></div>`}
     <p class="mu lb-note">${t("lbNote")}</p>`}
@@ -1197,16 +1215,27 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => { if (e.target.closest("[data-fee-guard]")) goAdmin("themes/current/editor?context=apps&activateAppId=9699d3ab216cb40e3635e61f083fca30/fee-guard"); });
 document.addEventListener("change", (e) => {
   const n = e.target.closest("[data-lb-name]"); if (n && lib && lib.c[libSel]) { const d = lib.c[libSel].d[+n.dataset.lbName]; if (d) { d.n = n.value.trim().slice(0, 40) || d.n; libSave(); } return; }
-  const w = e.target.closest("[data-lb-w]"); if (w && lib && lib.c[libSel]) { const d = lib.c[libSel].d[+w.dataset.lbW]; if (d) { const v = Math.round(parseFloat(w.value) * 4) / 4; d.w = v > 0 ? Math.min(22, v) : 0; libSave(); } }
+  const w = e.target.closest("[data-lb-w]"); if (w && lib && lib.c[libSel]) { const d = lib.c[libSel].d[+w.dataset.lbW]; if (d) { const cmU = shopU() === "cm", v = cmU ? r2i(parseFloat(w.value)) : Math.round(parseFloat(w.value) * 4) / 4; d.w = v > 0 ? Math.min(cmU ? 22.84 : 22, v) : 0; libSave(); } }
 });
 
 /* ---------- hoja de largo libre con precio por tramos ----------
    Producto «DTF Gang Sheet · Largo libre» (etiquetas dekalo + dekalo-largo) con un tamaño por cada largo (máx. 240):
    precio = largo × precio por pulgada del tramo (más largo, más barato) y nunca menos del mínimo.
    El builder escoge solo el largo justo donde cabe todo. La configuración vive en el metafield dekalo.largo. */
-let llReady = null, ll = null, llBusy = false, llOpen = false;
+let llReady = null, ll = null, llBusy = false, llOpen = false, llDraft = null;
 const LL_DEF = { w: 22, min: 12, max: 120, step: 1, minP: 5, rates: [{ from: 0, r: 0.35 }, { from: 60, r: 0.3 }, { from: 120, r: 0.25 }] };
+const LL_DEF_CM = { u: "cm", w: 58, min: 30, max: 300, step: 2, minP: 5, rates: [{ from: 0, r: 0.14 }, { from: 150, r: 0.12 }, { from: 300, r: 0.1 }] };
+const llU = (c) => (c && c.u === "cm" ? "cm" : "in");
+// Cambia la unidad del formulario. El precio por pulgada se convierte a precio por cm (y al revés).
+function llConv(c, u) {
+  if (llU(c) === u) return c; if (c.off) return { off: true, ...(u === "cm" ? LL_DEF_CM : LL_DEF) };
+  const k = u === "cm" ? 2.54 : 1 / 2.54, n = (v) => Math.max(1, Math.round(v * k));
+  const o = { ...c, u, w: u === "cm" ? Math.round(c.w * k * 2) / 2 : Math.round(c.w * k * 10) / 10, min: n(c.min), max: n(c.max), step: n(c.step), rates: c.rates.map((r) => ({ from: Math.round(r.from * k), r: Math.round(r.r / k * 1000) / 1000 })) };
+  while ((o.max - o.min) / o.step + 1 > 240) o.step++; return o;
+}
 function llPrice(c, L) { let r = c.rates[0].r; for (const t of c.rates) if (L >= t.from) r = t.r; return Math.max(c.minP || 0, Math.round(L * r * 100) / 100); }
+const llRate = (r) => (Math.round(r * 100) / 100 === r ? money(r) : money(r).replace(/[\d.,]+/, String(r)));
+const llTouched = () => { const d = llDraft || ll, c = llRead(); return ["w", "min", "max", "step"].some((k) => c[k] !== d[k]) || JSON.stringify(c.rates) !== JSON.stringify(d.rates); };
 function llLengths(c) { const out = []; for (let L = c.min; L <= c.max + 1e-9 && out.length < 240; L += c.step) out.push(Math.round(L * 100) / 100); return out; }
 async function llLoad() {
   try { const d = await gql(`query{currentAppInstallation{ll:metafield(namespace:"dekalo",key:"largo"){value}}}`); const v = JSON.parse(d.currentAppInstallation.ll?.value || "null"); ll = v && v.pid ? v : { off: true, ...LL_DEF }; }
@@ -1215,7 +1244,8 @@ async function llLoad() {
 }
 function llRead() {
   const n = (id, d) => { const v = parseFloat(String(($(id) || {}).value || "").replace(",", ".")); return isFinite(v) ? v : d; };
-  const c = { w: Math.min(60, Math.max(1, n("llW", 22))), min: Math.max(1, n("llMin", 12)), max: Math.min(600, n("llMax", 120)), step: Math.max(0.5, n("llStep", 1)), minP: Math.max(0, n("llMinP", 0)), rates: [] };
+  const u = llU(llDraft || ll), M = u === "cm" ? 2.54 : 1;
+  const c = { u, w: Math.min(Math.round(60 * M), Math.max(1, n("llW", 22))), min: Math.max(1, n("llMin", 12)), max: Math.min(Math.round(600 * M), n("llMax", 120)), step: Math.max(0.5, n("llStep", 1)), minP: Math.max(0, n("llMinP", 0)), rates: [] };
   document.querySelectorAll("[data-ll-rate]").forEach((r) => { const from = parseFloat(r.querySelector("[data-ll-from]").value), rate = parseFloat(r.querySelector("[data-ll-r]").value); if (rate > 0) c.rates.push({ from: isFinite(from) ? Math.max(0, from) : 0, r: rate }); });
   c.rates.sort((a, b) => a.from - b.from); if (!c.rates.length) c.rates = [{ from: 0, r: 0.35 }]; c.rates[0].from = 0;
   if (c.max < c.min) c.max = c.min;
@@ -1225,10 +1255,10 @@ async function llSave() {
   const c = llRead(), Ls = llLengths(c);
   if (Ls.length > 240 || (c.max - c.min) / c.step + 1 > 240) return toast(t("llMany"), true);
   if (!instId) return;
-  llBusy = true; renderLL();
+  llDraft = { ...(ll && ll.off ? { off: true } : {}), ...c }; llBusy = true; renderLL();
   try {
     const opt = lang === "es" ? "Tamaño" : "Size", base = products.find((p) => !(p.tags || []).includes("dekalo-largo")) || products[0] || {};
-    const variants = Ls.map((L) => ({ optionValues: [{ optionName: opt, name: `${c.w} x ${L}` }], price: llPrice(c, L).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false, requiresShipping: true } }));
+    const variants = Ls.map((L) => ({ optionValues: [{ optionName: opt, name: `${c.w} x ${L}${c.u === "cm" ? " cm" : ""}` }], price: llPrice(c, L).toFixed(2), inventoryPolicy: "CONTINUE", inventoryItem: { tracked: false, requiresShipping: true } }));
     const input = { title: lang === "es" ? "DTF Gang Sheet · Largo libre" : "DTF Gang Sheet · Any length", status: "ACTIVE", productType: "DTF Gang Sheet", tags: [TAG, "dekalo-largo"], templateSuffix: base.templateSuffix || null,
       productOptions: [{ name: opt, values: variants.map((v) => ({ name: v.optionValues[0].name })) }], variants };
     if (ll && ll.pid) input.id = ll.pid;
@@ -1238,7 +1268,7 @@ async function llSave() {
     const pid = r.productSet.product.id; if (!ll || !ll.pid) await publishOnline(pid);
     const cfg = { pid, handle: r.productSet.product.handle, url: r.productSet.product.onlineStoreUrl || "", ...c };
     await gql(`mutation($m:[MetafieldsSetInput!]!){metafieldsSet(metafields:$m){userErrors{message}}}`, { m: [{ ownerId: instId, namespace: "dekalo", key: "largo", type: "json", value: JSON.stringify(cfg) }] });
-    ll = cfg; llOpen = false; toast(t("llSaved")); loadSetup();
+    ll = cfg; llOpen = false; llDraft = null; toast(t("llSaved")); loadSetup();
   } catch (e) { showErr(e); }
   llBusy = false; renderLL();
 }
@@ -1246,29 +1276,31 @@ function renderLL() {
   const el = $("ll"); if (!el) return;
   if (ll === null) { ll = false; llReady = llLoad(); }
   if (!ll) { el.innerHTML = ""; return; }
-  const c = ll, ex = [c.min, Math.round((c.min + c.max) / 2), c.max].filter((v, i, a) => a.indexOf(v) === i);
+  const c = (llOpen && llDraft) || ll, u = llU(c), ex = [c.min, Math.round((c.min + c.max) / 2), c.max].filter((v, i, a) => a.indexOf(v) === i);
   const head = `<div class="sec-h"><div><h2>${t("llT")} ${estNewDate() ? `<span class="nw">${t("isNew")}</span>` : ""}</h2><p class="sub">${t("llS")}</p></div>${!llOpen ? `<button class="btn ${c.off ? "pri" : ""}" data-ll-edit>${c.off ? t("llOn") : t("llEdit")}</button>` : ""}</div>`;
   if (!llOpen) {
-    el.innerHTML = head + (c.off ? "" : `<div class="ll-sum"><span>${c.w} in × ${c.min}–${c.max} in</span>${c.rates.map((r, i) => `<span>${i ? `${t("llFrom")} ${r.from} in: ` : ""}${money(r.r)}/in</span>`).join("")}<span>${t("llEx")} ${ex.map((L) => `${L} in = ${money(llPrice(c, L))}`).join(" · ")}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${t("llSee")}</a>` : ""}</div>`);
+    el.innerHTML = head + (c.off ? "" : `<div class="ll-sum"><span>${c.w} ${u} × ${c.min}–${c.max} ${u}</span>${c.rates.map((r, i) => `<span>${i ? `${t("llFrom")} ${r.from} ${u}: ` : ""}${llRate(r.r)}/${u}</span>`).join("")}<span>${t("llEx")} ${ex.map((L) => `${L} ${u} = ${money(llPrice(c, L))}`).join(" · ")}</span>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${t("llSee")}</a>` : ""}</div>`);
     return;
   }
-  el.innerHTML = head + `<div class="ll-form">
-    <div class="g4"><label class="fld2"><span>${t("llW")}</span><input id="llW" type="number" min="1" max="60" step="0.5" value="${c.w}"></label>
-    <label class="fld2"><span>${t("llMin")}</span><input id="llMin" type="number" min="1" step="1" value="${c.min}"></label>
-    <label class="fld2"><span>${t("llMax")}</span><input id="llMax" type="number" min="1" max="600" step="1" value="${c.max}"></label>
-    <label class="fld2"><span>${t("llStep")}</span><input id="llStep" type="number" min="0.5" step="0.5" value="${c.step}"></label></div>
-    <h3>${t("llRates")}</h3><p class="mu" style="margin:0 0 8px;font-size:13px">${t("llRatesS")}</p>
-    ${c.rates.concat(c.rates.length < 4 ? [{ from: "", r: "" }] : []).map((r, i) => `<div class="ll-rate" data-ll-rate><span>${i ? t("llFrom") : t("llBase")}</span><input data-ll-from type="number" min="0" step="1" value="${i ? r.from : 0}" ${i ? "" : "disabled"} placeholder="in"><span>in →</span><input data-ll-r type="number" min="0" step="0.01" value="${r.r}" placeholder="0.30"><span>/in</span></div>`).join("")}
+  el.innerHTML = head + `<div class="ll-form">${unitSeg(u, "data-llu")}
+    <div class="g4"><label class="fld2"><span>${inU(t("llW"), u)}</span><input id="llW" type="number" min="1" max="${u === "cm" ? 152 : 60}" step="0.5" value="${c.w}"></label>
+    <label class="fld2"><span>${inU(t("llMin"), u)}</span><input id="llMin" type="number" min="1" step="1" value="${c.min}"></label>
+    <label class="fld2"><span>${inU(t("llMax"), u)}</span><input id="llMax" type="number" min="1" max="${u === "cm" ? 1524 : 600}" step="1" value="${c.max}"></label>
+    <label class="fld2"><span>${inU(t("llStep"), u)}</span><input id="llStep" type="number" min="0.5" step="0.5" value="${c.step}"></label></div>
+    <h3>${t(u === "cm" ? "llRatesCm" : "llRates")}</h3><p class="mu" style="margin:0 0 8px;font-size:13px">${t("llRatesS")}</p>
+    ${c.rates.concat(c.rates.length < 4 ? [{ from: "", r: "" }] : []).map((r, i) => `<div class="ll-rate" data-ll-rate><span>${i ? t("llFrom") : t("llBase")}</span><input data-ll-from type="number" min="0" step="1" value="${i ? r.from : 0}" ${i ? "" : "disabled"} placeholder="${u}"><span>${u} →</span><input data-ll-r type="number" min="0" step="${u === "cm" ? 0.001 : 0.01}" value="${r.r}" placeholder="${u === "cm" ? "0.12" : "0.30"}"><span>/${u}</span></div>`).join("")}
     <label class="fld2" style="max-width:220px;margin-top:8px"><span>${t("llMinP")}</span><input id="llMinP" type="number" min="0" step="0.5" value="${c.minP || 0}"></label>
     <div class="ll-prev" id="llPrev"></div>
     <div class="row" style="justify-content:flex-end;gap:8px"><button class="btn ghost" data-ll-cancel>${t("cancel") || "Cancelar"}</button><button class="btn pri" data-ll-save ${llBusy ? "disabled" : ""}>${llBusy ? t("llSaving") : c.off ? t("llCreate") : t("llUpdate")}</button></div></div>`;
   llPrev();
 }
-function llPrev() { const el = $("llPrev"); if (!el) return; const c = llRead(), Ls = llLengths(c); const ex = [c.min, 24, 60, 120, c.max].filter((L) => L >= c.min && L <= c.max).filter((v, i, a) => a.indexOf(v) === i);
-  el.innerHTML = `${Ls.length} ${t("llSizes")}${Ls.length >= 240 ? ` · ${t("llMany")}` : ""}<br>${ex.map((L) => `<b>${c.w} × ${L}</b> ${money(llPrice(c, L))}`).join(" · ")}`; }
+function llPrev() { const el = $("llPrev"); if (!el) return; const c = llRead(), Ls = llLengths(c); const ex = [c.min, ...(c.u === "cm" ? [60, 150, 300] : [24, 60, 120]), c.max].filter((L) => L >= c.min && L <= c.max).filter((v, i, a) => a.indexOf(v) === i);
+  el.innerHTML = `${Ls.length} ${t("llSizes")}${Ls.length >= 240 ? ` · ${t("llMany")}` : ""}<br>${ex.map((L) => `<b>${c.w} × ${L}${c.u === "cm" ? " cm" : ""}</b> ${money(llPrice(c, L))}`).join(" · ")}`; }
 document.addEventListener("click", (e) => {
-  if (e.target.closest("[data-ll-edit]")) { llOpen = true; renderLL(); return; }
-  if (e.target.closest("[data-ll-cancel]")) { llOpen = false; renderLL(); return; }
+  if (e.target.closest("[data-ll-edit]")) { llOpen = true; llDraft = ll && ll.off && shopU() === "cm" ? { off: true, ...LL_DEF_CM } : null; renderLL(); return; }
+  const lu = e.target.closest("[data-llu]"); if (lu) { const b = llDraft || ll, off = !!b.off, o = llConv({ ...b, ...llRead(), off: off && !llTouched() }, lu.dataset.llu); llDraft = { ...o, off }; renderLL(); return; }
+  const nu = e.target.closest("[data-newu]"); if (nu) { const a = formU(), b = nu.dataset.newu; if (a !== b) { const D = a === "cm" ? DEF_SIZES_CM : DEF_SIZES; sizes = JSON.stringify(sizes) === JSON.stringify(D) ? (b === "cm" ? DEF_SIZES_CM : DEF_SIZES).map((s) => ({ ...s })) : sizes.map((s) => ({ ...s, w: b === "cm" ? Math.round(s.w * 5.08) / 2 : Math.round(s.w / 2.54 * 2) / 2, h: b === "cm" ? Math.round(s.h * 2.54) : Math.round(s.h / 2.54) })); newU = b; renderSetup(); } return; }
+  if (e.target.closest("[data-ll-cancel]")) { llOpen = false; llDraft = null; renderLL(); return; }
   if (e.target.closest("[data-ll-save]")) { llSave(); }
 });
 document.addEventListener("input", (e) => { if (e.target.closest("#ll .ll-form")) llPrev(); });
