@@ -652,6 +652,8 @@ function markProd(s, k, on = true) {
   saveProd(); renderOrders(false); renderWelcome();
   if (k === "p") toast(on ? t("markedP") : t("markedU"));
 }
+/* Hojas con muchísimas copias llegan agrupadas: { f, w, h, p: [x, y, x, y…] }. Aquí se abren a una pieza por copia. */
+function expandLay(l) { l.i = l.i.flatMap((o) => { if (!Array.isArray(o.p)) return [o]; const { p, ...a } = o, r = []; for (let k = 0; k + 1 < p.length; k += 2) r.push({ ...a, x: p[k], y: p[k + 1] }); return r; }); return l; }
 async function loadOrders(reset = true) {
   if (reset) { cursor = null; sheets = []; renderOrders(true); if (!prodLoaded) await loadProd(); }
   try {
@@ -660,7 +662,7 @@ async function loadOrders(reset = true) {
     for (const ord of o.nodes) for (const li of ord.lineItems.nodes) {
       const attrs = Object.fromEntries((li.customAttributes || []).map((a) => [a.key, a.value]));
       if (!attrs._layout) continue;
-      let lay; try { lay = JSON.parse(attrs._layout); } catch (e) { continue; }
+      let lay; try { lay = expandLay(JSON.parse(attrs._layout)); } catch (e) { continue; }
       sheets.push({ ord, li, lay, files: attrs, total: +(li.originalTotalSet?.shopMoney?.amount || 0) });
     }
     cursor = o.pageInfo.hasNextPage ? o.pageInfo.endCursor : null;
