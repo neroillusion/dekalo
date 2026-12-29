@@ -1,2 +1,2 @@
-# dekalo
-Dekalo · panel del taller (app de gang sheets DTF paa Shopify)
+# Dekalo
+Panel de la tienda. App de gang sheets DTF para Shopify.
